@@ -1,0 +1,1 @@
+HOLDOC.shard("da",[["DARBOUX_AND_REGULATED_IMP_CONTINUOUS","DARBOUX_AND_REGULATED_IMP_CONTINUOUS","theorem","hol-light/Multivariate/paths.ml.html#L3891","HOL Light: Multivariate/paths.ml"],["Database","Database","module","hol-light/thecops.ml.html#L228","HOL Light: thecops.ml"]]);

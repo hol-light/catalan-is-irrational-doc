@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>make.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-root="..">
+<header>
+<a class="home" href="../index.html">catalan-is-irrational</a>
+<span class="path">make.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/make.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../hol-light/100/pnt.ml.html">100/pnt.ml</a></li><li><a href="src/catalan_main.ml.html">src/catalan_main.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="32"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* HOL Light proof that Catalan's constant is irrational.                    *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Start HOL Light (hol.sh) in this directory, then                          *)</c>
+<c>(*   loadt "make.ml";;                                                       *)</c>
+<c>(* This loads the development, prints the headline theorems and checks that  *)</c>
+<c>(* no axioms beyond HOL Light's three standard ones are used.                *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="../hol-light/100/pnt.ml.html"><g>"100/pnt.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/catalan_main.ml.html"><g>"src/catalan_main.ml"</g></a>;;
+
+<c>(* Expected output:
+- : thm =
+|- (exists G. ((\j. -- &amp;1 pow j / &amp;(2 * j + 1) pow 2) real_sums G) (from 0)) /\
+   (forall G.
+        ((\j. -- &amp;1 pow j / &amp;(2 * j + 1) pow 2) real_sums G) (from 0)
+        ==&gt; ~(exists m n. integer m /\ integer n /\ ~(n = &amp;0) /\ G = m / n))
+*)</c>
+<a s=1>CATALAN_CONSTANT_IRRATIONAL_HEADLINE</a>;;
+
+<c>(* Expected output:
+- : thm = |- ~rational catalan_constant
+*)</c>
+<a s=2>CATALAN_CONSTANT_IRRATIONAL</a>;;
+
+<c>(* Expected output:
+- : thm = |- CATALAN_IRRATIONAL_STATEMENT
+*)</c>
+<a s=3>CATALAN_IRRATIONAL</a>;;
+
+<a s=4>check_axioms</a> ();;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../hol-light/hol_loader.ml.html"],[25,"src/catalan_main.ml.html"],[176,"../hol-light/hol_lib.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,62,2],[1,54,1],[1,48,0],[2,111,2]];window.HOLDOC_SETS=[];</script>
+<script src="../static/app.js"></script>
+</body>
+</html>

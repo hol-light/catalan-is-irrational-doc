@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_en_defs.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_en_defs.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_en_defs.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (16)</summary><ul class="outline"><li class="k-definition"><a href="#L10" title="rp_en_P">rp_en_P</a></li>
+<li class="k-constant"><a href="#L11" title="rp_en_P">rp_en_P</a></li>
+<li class="k-definition"><a href="#L16" title="rp_en_L">rp_en_L</a></li>
+<li class="k-constant"><a href="#L17" title="rp_en_L">rp_en_L</a></li>
+<li class="k-definition"><a href="#L20" title="rp_en_rho">rp_en_rho</a></li>
+<li class="k-constant"><a href="#L21" title="rp_en_rho">rp_en_rho</a></li>
+<li class="k-definition"><a href="#L23" title="rp_en_sig">rp_en_sig</a></li>
+<li class="k-constant"><a href="#L24" title="rp_en_sig">rp_en_sig</a></li>
+<li class="k-definition"><a href="#L27" title="rp_en_psum">rp_en_psum</a></li>
+<li class="k-constant"><a href="#L28" title="rp_en_psum">rp_en_psum</a></li>
+<li class="k-definition"><a href="#L32" title="rp_en_W">rp_en_W</a></li>
+<li class="k-constant"><a href="#L33" title="rp_en_W">rp_en_W</a></li>
+<li class="k-definition"><a href="#L37" title="rp_en_Ws">rp_en_Ws</a></li>
+<li class="k-constant"><a href="#L38" title="rp_en_Ws">rp_en_Ws</a></li>
+<li class="k-definition"><a href="#L41" title="rp_en_F">rp_en_F</a></li>
+<li class="k-constant"><a href="#L42" title="rp_en_F">rp_en_F</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_defs.ml.html">src/catalan_rp_defs.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="catalan_rp_en_base.ml.html">src/catalan_rp_en_base.ml</a></li><li><a href="catalan_rp_en_dmp.ml.html">src/catalan_rp_en_dmp.ml</a></li><li><a href="catalan_rp_en_ker.ml.html">src/catalan_rp_en_ker.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="54"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* EN part (Section 6, Proposition 6.1): internal definitions shared by the *)</c>
+<c>(* EN sub-agents.  Owned by the EN worker; FROZEN for EN sub-agents.         *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_defs.ml.html"><g>"src/catalan_rp_defs.ml"</g></a>;;
+
+<c>(* P_r(u,v) = |1 - r e^{i(a+b)}|^2 |1 - r e^{i(a-b)}|^2 for u = cos a,      *)</c>
+<c>(* v = cos b, written as a polynomial in u, v                                *)</c>
+<k>let</k> <d s=1>rp_en_P</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>rp_en_P</d> r u v =
+    (<m c=1>&amp;</m>1 <m c=2>+</m> r <m c=3>pow</m> 2) <m c=3>pow</m> 2 <m c=4>-</m> <m c=1>&amp;</m>4 <m c=5>*</m> r <m c=5>*</m> (<m c=1>&amp;</m>1 <m c=2>+</m> r <m c=3>pow</m> 2) <m c=5>*</m> u <m c=5>*</m> v <m c=2>+</m>
+    <m c=1>&amp;</m>4 <m c=5>*</m> r <m c=3>pow</m> 2 <m c=5>*</m> (u <m c=3>pow</m> 2 <m c=2>+</m> v <m c=3>pow</m> 2 <m c=4>-</m> <m c=1>&amp;</m>1)`</t>;;
+
+<c>(* damped cosine kernel L_r(u,v), Equation (81) *)</c>
+<k>let</k> <d s=20>rp_en_L</d> = <m c=0>new_definition</m>
+ <t>`<d s=21>rp_en_L</d> r u v = <m c=6>--</m><a s=24>log</a>(<m c=1>&amp;</m>2) <m c=2>+</m> <a s=24>log</a>(<a s=4>rp_en_P</a> r u v) <m c=7>/</m> <m c=1>&amp;</m>2`</t>;;
+
+<c>(* damping factors, Equation (83); tau = 1 - e is written inline *)</c>
+<k>let</k> <d s=27>rp_en_rho</d> = <m c=0>new_definition</m>
+ <t>`<d s=28>rp_en_rho</d> e x = <m c=1>&amp;</m>1 <m c=4>-</m> e <m c=5>*</m> (<m c=1>&amp;</m>1 <m c=4>-</m> x)`</t>;;
+
+<k>let</k> <d s=29>rp_en_sig</d> = <m c=0>new_definition</m>
+ <t>`<d s=30>rp_en_sig</d> e s = <m c=1>&amp;</m>1 <m c=4>-</m> e <m c=5>*</m> <a s=31>sqrt</a>(<m c=1>&amp;</m>1 <m c=4>-</m> s)`</t>;;
+
+<c>(* sum over pairs i &lt; j &lt; n *)</c>
+<k>let</k> <d s=32>rp_en_psum</d> = <m c=0>new_definition</m>
+ <t>`<d s=33>rp_en_psum</d> n (f:num-&gt;num-&gt;<a s=34>real</a>) =
+    <a s=35>sum</a> {j | j <m c=8>&lt;</m> n} (\<v>j</v>. <a s=35>sum</a> {i | i <m c=8>&lt;</m> <v>j</v>} (\<v>i</v>. f <v>i</v> <v>j</v>))`</t>;;
+
+<c>(* one-variable weights W_kappa, W_s of Equation (76) *)</c>
+<k>let</k> <d s=39>rp_en_W</d> = <m c=0>new_definition</m>
+ <t>`<d s=40>rp_en_W</d> kappa x =
+    <m c=1>&amp;</m>19 <m c=7>/</m> <m c=1>&amp;</m>48 <m c=5>*</m> <a s=24>log</a>(<m c=9>abs</m> x) <m c=2>+</m> <m c=1>&amp;</m>1 <m c=7>/</m> <m c=1>&amp;</m>12 <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> x) <m c=4>-</m>
+    (kappa <m c=7>/</m> <m c=1>&amp;</m>2 <m c=2>+</m> <m c=1>&amp;</m>17 <m c=7>/</m> <m c=1>&amp;</m>48) <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=2>+</m> x <m c=3>pow</m> 2)`</t>;;
+
+<k>let</k> <d s=43>rp_en_Ws</d> = <m c=0>new_definition</m>
+ <t>`<d s=44>rp_en_Ws</d> s = <m c=1>&amp;</m>7 <m c=7>/</m> <m c=1>&amp;</m>48 <m c=5>*</m> <a s=24>log</a> s <m c=2>+</m> <m c=1>&amp;</m>1 <m c=7>/</m> <m c=1>&amp;</m>12 <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> s)`</t>;;
+
+<c>(* right side of the exact identity (80) *)</c>
+<k>let</k> <d s=45>rp_en_F</d> = <m c=0>new_definition</m>
+ <t>`<d s=46>rp_en_F</d> kappa N (x:num-&gt;<a s=34>real</a>) (s:num-&gt;<a s=34>real</a>) =
+    (<m c=1>&amp;</m>(63 <m c=5>*</m> N) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m> (kappa <m c=4>-</m> <m c=1>&amp;</m>2) <m c=7>/</m> <m c=1>&amp;</m>2 <m c=4>-</m>
+     (kappa <m c=2>+</m> <m c=1>&amp;</m>1) <m c=7>/</m> (<m c=1>&amp;</m>2 <m c=5>*</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N))) <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>2) <m c=2>+</m>
+    <a s=35>sum</a> {i | i <m c=8>&lt;</m> 48 <m c=5>*</m> N}
+      (\<v>i</v>. <a s=40>rp_en_W</a> kappa (x <v>i</v>) <m c=2>+</m>
+           (kappa <m c=2>+</m> <m c=1>&amp;</m>2) <m c=7>/</m> (<m c=1>&amp;</m>2 <m c=5>*</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N)) <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=2>+</m> x <v>i</v> <m c=3>pow</m> 2)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m>
+    <a s=35>sum</a> {j | j <m c=8>&lt;</m> 48 <m c=5>*</m> N} (\<v>j</v>. <a s=44>rp_en_Ws</a> (s <v>j</v>)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m>
+    kappa <m c=5>*</m> <a s=33>rp_en_psum</a> (48 <m c=5>*</m> N) (\<v>i</v> <v>j</v>. <a s=24>log</a>(<m c=9>abs</m>(x <v>j</v> <m c=4>-</m> x <v>i</v>))) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2 <m c=2>+</m>
+    <a s=33>rp_en_psum</a> (48 <m c=5>*</m> N) (\<v>i</v> <v>j</v>. <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> x <v>i</v> <m c=5>*</m> x <v>j</v>)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2 <m c=2>+</m>
+    <m c=1>&amp;</m>2 <m c=5>*</m> <a s=33>rp_en_psum</a> (48 <m c=5>*</m> N) (\<v>i</v> <v>j</v>. <a s=24>log</a>(<m c=9>abs</m>(s <v>j</v> <m c=4>-</m> s <v>i</v>))) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2 <m c=4>-</m>
+    <a s=35>sum</a> {i | i <m c=8>&lt;</m> 48 <m c=5>*</m> N}
+      (\<v>i</v>. <a s=35>sum</a> {j | j <m c=8>&lt;</m> 48 <m c=5>*</m> N}
+             (\<v>j</v>. <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> <m c=1>&amp;</m>2 <m c=5>*</m> x <v>i</v> <m c=5>*</m> s <v>j</v> <m c=2>+</m> x <v>i</v> <m c=3>pow</m> 2))) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2`</t>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[77,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[201,"../../hol-light/real.ml.html"],[185,"../../hol-light/iterate.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,575,19],[3,150,27],[1,11,8],[4,87,568],[5,397,242],[4,105,570],[6,49,270],[7,2659,1253],[4,173,577],[5,1779,260],[8,65,376],[4,122,571],[5,1764,255],[6,842,281],[7,2662,1254],[4,130,572],[6,146,271],[8,54,373],[1,16,1],[1,17,9],[4,95,569],[7,2656,1252],[9,954,780],[5,1783,261],[8,62,375],[1,20,2],[1,21,10],[1,23,3],[1,24,11],[10,1618,335],[1,27,4],[1,28,12],[8,1556,379],[11,2070,351],[4,78,565],[5,1767,256],[6,278,274],[1,32,5],[1,33,13],[4,142,573],[5,1776,259],[1,37,6],[1,38,14],[1,41,7],[1,42,15]];window.HOLDOC_SETS=[[2,3],[5,6],[7,8,9],[10,11,12],[13,14,15,16],[17,18,19],[22,23],[25,26],[36,37,38],[41,42]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

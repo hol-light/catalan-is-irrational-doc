@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_fin_final.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_fin_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_fin_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-theorem"><a href="#L10" title="CAT_FINITE_PLACE_THM">CAT_FINITE_PLACE_THM</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_fin_asm.ml.html">src/catalan_fin_asm.ml</a></li><li><a href="catalan_fin_loss.ml.html">src/catalan_fin_loss.ml</a></li><li><a href="catalan_fin_two.ml.html">src/catalan_fin_two.ml</a></li><li><a href="catalan_fin_col.ml.html">src/catalan_fin_col.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_main.ml.html">src/catalan_main.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="15"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_FINITE_PLACE (paper Proposition 3.4 with Proposition 2.2).            *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_fin_asm.ml.html"><g>"src/catalan_fin_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_fin_loss.ml.html"><g>"src/catalan_fin_loss.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_fin_two.ml.html"><g>"src/catalan_fin_two.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_fin_col.ml.html"><g>"src/catalan_fin_col.ml"</g></a>;;
+
+<k>let</k> <d s=1>CAT_FINITE_PLACE_THM</d> = <a s=2>prove</a>
+ (<t>`<a s=3>CAT_FINITE_PLACE</a>`</t>,
+  <a s=4>MATCH_MP_TAC</a> <a s=5>FIN_ASSEMBLY</a> <a s=6>THEN</a> <a s=7>REPEAT</a> <a s=8>CONJ_TAC</a> <a s=9>THENL</a>
+   [<a s=10>MATCH_ACCEPT_TAC</a> <a s=11>FIN_TWO_ADIC</a>;
+    <a s=10>MATCH_ACCEPT_TAC</a> <a s=12>FIN_COL_ODD_BOUND</a>;
+    <a s=10>MATCH_ACCEPT_TAC</a> <a s=13>FIN_LOSS_LE_DFUN</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[16,""],[210,"../../hol-light/tactics.ml.html"],[1,"catalan_components.ml.html"],[3,"catalan_fin_asm.ml.html"],[20,"catalan_fin_two.ml.html"],[6,"catalan_fin_col.ml.html"],[17,"catalan_fin_loss.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,907,115],[3,20,6],[2,582,73],[4,326,7],[2,134,8],[2,183,16],[2,538,67],[2,134,9],[2,574,72],[5,185,15],[6,15,1],[7,41,2]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

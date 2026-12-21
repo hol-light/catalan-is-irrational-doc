@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_nv_final.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_nv_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_nv_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-theorem"><a href="#L14" title="CAT_NONVANISHING_THM">CAT_NONVANISHING_THM</a></li></ul></details>
+<details open><summary>Loads (9)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_defs.ml.html">src/catalan_defs.ml</a></li><li><a href="catalan_components.ml.html">src/catalan_components.ml</a></li><li><a href="catalan_nv_assemble.ml.html">src/catalan_nv_assemble.ml</a></li><li><a href="catalan_nv_pal_final.ml.html">src/catalan_nv_pal_final.ml</a></li><li><a href="catalan_nv_dig.ml.html">src/catalan_nv_dig.ml</a></li><li><a href="catalan_nv_mz.ml.html">src/catalan_nv_mz.ml</a></li><li><a href="catalan_nv_mz_m0.ml.html">src/catalan_nv_mz_m0.ml</a></li><li><a href="catalan_nv_cert.ml.html">src/catalan_nv_cert.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_main.ml.html">src/catalan_main.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="19"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_NONVANISHING (paper, Proposition 4.1): final theorem.                 *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_defs.ml.html"><g>"src/catalan_defs.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_components.ml.html"><g>"src/catalan_components.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_assemble.ml.html"><g>"src/catalan_nv_assemble.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_pal_final.ml.html"><g>"src/catalan_nv_pal_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_dig.ml.html"><g>"src/catalan_nv_dig.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_mz.ml.html"><g>"src/catalan_nv_mz.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_mz_m0.ml.html"><g>"src/catalan_nv_mz_m0.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_cert.ml.html"><g>"src/catalan_nv_cert.ml"</g></a>;;
+
+<k>let</k> <d s=1>CAT_NONVANISHING_THM</d> = <a s=2>prove</a>
+ (<t>`<a s=3>CAT_NONVANISHING</a>`</t>,
+  <a s=4>MATCH_MP_TAC</a> <a s=5>NV_G_FINAL</a> <a s=6>THEN</a>
+  <a s=7>REWRITE_TAC</a>[<a s=8>NV_G_IFACES</a>; <a s=9>NV_PAL_IF_P</a>; <a s=10>NV_PAL_IF_D</a>; <a s=11>NV_PAL_IF_BINOM</a>;
+              <a s=12>NV_DIG_IF_C_PINT</a>; <a s=13>NV_DIG_IF_ECOEF</a>; <a s=14>NV_MZ_IF_M0</a>; <a s=15>NV_MZ_IF_Z0</a>;
+              <a s=16>NV_CERT_IF</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[37,""],[210,"../../hol-light/tactics.ml.html"],[1,"catalan_components.ml.html"],[26,"catalan_nv_assemble.ml.html"],[207,"../../hol-light/simp.ml.html"],[38,"catalan_nv_gather.ml.html"],[45,"catalan_nv_pal_final.ml.html"],[33,"catalan_nv_dig.ml.html"],[42,"catalan_nv_mz_m0.ml.html"],[41,"catalan_nv_mz.ml.html"],[28,"catalan_nv_cert.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,14,0],[2,907,115],[3,26,7],[2,582,73],[4,46,2],[2,134,8],[5,666,55],[6,396,15],[7,194,8],[7,197,9],[7,200,10],[8,85,6],[8,89,7],[9,8,1],[10,621,22],[11,134,14]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

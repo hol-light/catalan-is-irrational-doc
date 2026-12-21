@@ -1,0 +1,1 @@
+HOLDOC.shard("du",[["DUGUNDJI","DUGUNDJI","theorem","hol-light/Multivariate/convex.ml.html#L9550","HOL Light: Multivariate/convex.ml"],["dummy","Type_annoted_term.dummy","value","hol-light/impconv.ml.html#L321","HOL Light: impconv.ml"],["dump","dump","value","src/tools/rp_cert/rp_cert_dump.ml.html#L5","tools/rp_cert/rp_cert_dump.ml"]]);

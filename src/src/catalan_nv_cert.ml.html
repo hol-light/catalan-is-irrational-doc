@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_nv_cert.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_nv_cert.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_nv_cert.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (15)</summary><ul class="outline"><li class="k-value"><a href="#L12" title="nv_cert_t0">nv_cert_t0</a></li>
+<li class="k-value"><a href="#L15" title="nv_cert_B">nv_cert_B</a></li>
+<li class="k-value"><a href="#L23" title="nv_cert_inverse">nv_cert_inverse</a></li>
+<li class="k-value"><a href="#L42" title="nv_cert_cmat">nv_cert_cmat</a></li>
+<li class="k-value"><a href="#L47" title="nv_cert_tree">nv_cert_tree</a></li>
+<li class="k-value"><a href="#L53" title="nv_cert_define">nv_cert_define</a></li>
+<li class="k-value"><a href="#L59" title="nv_cert_cev">nv_cert_cev</a></li>
+<li class="k-value"><a href="#L69" title="nv_cert_lookups">nv_cert_lookups</a></li>
+<li class="k-value"><a href="#L83" title="nv_cert_trans_th">nv_cert_trans_th</a></li>
+<li class="k-value"><a href="#L85" title="nv_cert_det_proof">nv_cert_det_proof</a></li>
+<li class="k-value"><a href="#L119" title="NV_CERT_DET0">NV_CERT_DET0</a></li>
+<li class="k-value"><a href="#L122" title="NV_CERT_DETP">NV_CERT_DETP</a></li>
+<li class="k-value"><a href="#L125" title="NV_CERT_DETM">NV_CERT_DETM</a></li>
+<li class="k-theorem"><a href="#L128" title="NV_CERT_DETS">NV_CERT_DETS</a></li>
+<li class="k-theorem"><a href="#L134" title="NV_CERT_IF">NV_CERT_IF</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_nv_cert_tab.ml.html">src/catalan_nv_cert_tab.ml</a></li><li><a href="catalan_nv_iface.ml.html">src/catalan_nv_iface.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_nv_final.ml.html">src/catalan_nv_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="138"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_NONVANISHING, part C: the three fixed 48x48 determinants (paper,      *)</c>
+<c>(* Section 4.4, Table 1) are nonzero.  Certificate: modulo 101 each matrix   *)</c>
+<c>(* is congruent to an integer matrix C, and an explicit integer matrix X     *)</c>
+<c>(* (computed below by Gauss-Jordan elimination mod 101, then checked in HOL) *)</c>
+<c>(* satisfies X * C == I (mod 101).                                           *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_nv_cert_tab.ml.html"><g>"src/catalan_nv_cert_tab.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_iface.ml.html"><g>"src/catalan_nv_iface.ml"</g></a>;;
+
+<k>let</k> <d s=1>nv_cert_t0</d> = Sys.time();;
+
+<c>(* Residues of B r k = cat_entryq (&amp;0) 1 r k, r &lt;= 48, k &lt;= 47 (with proofs). *)</c>
+<k>let</k> <d s=2>nv_cert_B</d> =
+  Array.init 49 (<k>fun</k> r -&gt; Array.init 48 (<k>fun</k> k -&gt;
+    <a s=3>nv_cert_res</a> (<a s=4>nv_cert_cong</a> (<a s=5>list_mk_comb</a>(<t>`<a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1`</t>,
+                  [<a s=9>nv_cert_mk_num</a> <a href="#L16">r</a>; <a s=9>nv_cert_mk_num</a> <a href="#L16">k</a>])))));;
+
+Printf.printf <g>"nv_cert: entries done, %f s\n%!"</g> (Sys.time() -. <a s=1>nv_cert_t0</a>);;
+
+<c>(* inverse modulo 101 by Gauss-Jordan elimination *)</c>
+<k>let</k> <d s=10>nv_cert_inverse</d> (c:int array array) =
+  <k>let</k> n = Array.length <a href="#L23">c</a> <k>in</k>
+  <k>let</k> m = Array.init <a href="#L24">n</a> (<k>fun</k> i -&gt; Array.init (2 * <a href="#L24">n</a>) (<k>fun</k> j -&gt;
+            <k>if</k> <a href="#L25">j</a> &lt; <a href="#L24">n</a> <k>then</k> c.(<a href="#L25">i</a>).(<a href="#L25">j</a>) <k>else</k> <k>if</k> <a href="#L25">j</a> - <a href="#L24">n</a> = <a href="#L25">i</a> <k>then</k> 1 <k>else</k> 0)) <k>in</k>
+  <k>let</k> inv x = <k>let</k> <k>rec</k> go k = <k>if</k> (<a href="#L27">x</a> * <a href="#L27">k</a>) <k>mod</k> 101 = 1 <k>then</k> <a href="#L27">k</a> <k>else</k> <a href="#L27">go</a> (<a href="#L27">k</a> + 1) <k>in</k> <a href="#L27">go</a> 1 <k>in</k>
+  <k>for</k> col = 0 <k>to</k> <a href="#L24">n</a> - 1 <k>do</k>
+    <k>let</k> piv = <k>let</k> <k>rec</k> f i = <k>if</k> <a href="#L29">i</a> &gt;= <a href="#L24">n</a> <k>then</k> failwith <g>"nv_cert_inverse: singular"</g>
+                            <k>else</k> <k>if</k> m.(<a href="#L29">i</a>).(<a href="#L28">col</a>) &lt;&gt; 0 <k>then</k> <a href="#L29">i</a> <k>else</k> <a href="#L29">f</a> (<a href="#L29">i</a> + 1) <k>in</k> <a href="#L29">f</a> <a href="#L28">col</a> <k>in</k>
+    <k>let</k> t = m.(<a href="#L29">piv</a>) <k>in</k> m.(<a href="#L29">piv</a>) &lt;- m.(<a href="#L28">col</a>); m.(<a href="#L28">col</a>) &lt;- <a href="#L31">t</a>;
+    <k>let</k> iv = <a href="#L27">inv</a> m.(<a href="#L28">col</a>).(<a href="#L28">col</a>) <k>in</k>
+    m.(<a href="#L28">col</a>) &lt;- Array.map (<k>fun</k> x -&gt; (<a href="#L33">x</a> * <a href="#L32">iv</a>) <k>mod</k> 101) m.(<a href="#L28">col</a>);
+    <k>for</k> i = 0 <k>to</k> <a href="#L24">n</a> - 1 <k>do</k>
+      <k>if</k> <a href="#L34">i</a> &lt;&gt; <a href="#L28">col</a> &amp;&amp; m.(<a href="#L34">i</a>).(<a href="#L28">col</a>) &lt;&gt; 0 <k>then</k>
+        <k>let</k> f = m.(<a href="#L34">i</a>).(<a href="#L28">col</a>) <k>in</k>
+        m.(<a href="#L34">i</a>) &lt;- Array.mapi (<k>fun</k> j x -&gt; <a s=11>nv_cert_mod</a> (<a href="#L37">x</a> - <a href="#L36">f</a> * m.(<a href="#L28">col</a>).(<a href="#L37">j</a>))) m.(<a href="#L34">i</a>)
+    <k>done</k>
+  <k>done</k>;
+  Array.init <a href="#L24">n</a> (<k>fun</k> i -&gt; Array.sub m.(<a href="#L40">i</a>) <a href="#L24">n</a> <a href="#L24">n</a>);;
+
+<k>let</k> <d s=12>nv_cert_cmat</d> sigma =
+  Array.init 48 (<k>fun</k> r -&gt; Array.init 48 (<k>fun</k> k -&gt;
+    <a s=11>nv_cert_mod</a> (nv_cert_B.(<a href="#L43">r</a>).(<a href="#L43">k</a>) + <a href="#L42">sigma</a> * nv_cert_B.(<a href="#L43">r</a> + 1).(<a href="#L43">k</a>))));;
+
+<c>(* binary decision tree term for a table *)</c>
+<k>let</k> <k>rec</k> <d s=13>nv_cert_tree</d> v lo hi leaf =
+  <k>if</k> <a href="#L47">hi</a> - <a href="#L47">lo</a> = 1 <k>then</k> <a href="#L47">leaf</a> <a href="#L47">lo</a> <k>else</k>
+  <k>let</k> mid = (<a href="#L47">lo</a> + <a href="#L47">hi</a>) / 2 <k>in</k>
+  <a s=14>mk_cond</a>(<a s=15>mk_binop</a> <t>`(<m c=1>&lt;</m>):num-&gt;num-&gt;bool`</t> <a href="#L47">v</a> (<a s=9>nv_cert_mk_num</a> <a href="#L49">mid</a>),
+          <a s=13>nv_cert_tree</a> <a href="#L47">v</a> <a href="#L47">lo</a> <a href="#L49">mid</a> <a href="#L47">leaf</a>, <a s=13>nv_cert_tree</a> <a href="#L47">v</a> <a href="#L49">mid</a> <a href="#L47">hi</a> <a href="#L47">leaf</a>);;
+
+<k>let</k> <d s=19>nv_cert_define</d> name (x:int array array) =
+  <k>let</k> iv = <t>`i:num`</t> <k>and</k> jv = <t>`j:num`</t> <k>in</k>
+  <k>let</k> body = <a s=20>mk_abs</a>(<a href="#L54">iv</a>, <a s=13>nv_cert_tree</a> <a href="#L54">iv</a> 0 48 (<k>fun</k> i -&gt;
+               <a s=20>mk_abs</a>(<a href="#L54">jv</a>, <a s=13>nv_cert_tree</a> <a href="#L54">jv</a> 0 48 (<k>fun</k> j -&gt; <a s=9>nv_cert_mk_num</a> x.(<a href="#L55">i</a>).(<a href="#L56">j</a>))))) <k>in</k>
+  <m c=2>new_definition</m> (<a s=23>mk_eq</a>(<a s=24>mk_var</a>(<a href="#L53">name</a>,<t>`:num-&gt;num-&gt;num`</t>), <a href="#L55">body</a>));;
+
+<k>let</k> <d s=25>nv_cert_cev</d> =
+  <k>let</k> ct = <a s=26>CONJUNCT1</a>(<a s=27>SPEC_ALL</a> <a s=28>COND_CLAUSES</a>) <k>and</k> cf = <a s=29>CONJUNCT2</a>(<a s=27>SPEC_ALL</a> <a s=28>COND_CLAUSES</a>) <k>in</k>
+  <k>let</k> <k>rec</k> cev tm =
+    <k>if</k> <a s=30>is_cond</a> <a href="#L61">tm</a> <k>then</k>
+      (<a s=31>RATOR_CONV</a>(<a s=31>RATOR_CONV</a>(<a s=32>RAND_CONV</a> <a s=33>NUM_LT_CONV</a>)) <a s=34>THENC</a>
+       (<a s=35>REWR_CONV</a> <a href="#L60">ct</a> <a s=36>ORELSEC</a> <a s=35>REWR_CONV</a> <a href="#L60">cf</a>) <a s=34>THENC</a> <a href="#L61">cev</a>) <a href="#L61">tm</a>
+    <k>else</k> <a s=37>REFL</a> <a href="#L61">tm</a> <k>in</k>
+  <a href="#L61">cev</a>;;
+
+<c>(* store cong theorems for all &amp;(c i j) *)</c>
+<k>let</k> <d s=38>nv_cert_lookups</d> defth =
+  <k>let</k> c = <a s=39>lhs</a>(<a s=40>concl</a> <a href="#L69">defth</a>) <k>in</k>
+  <k>for</k> i = 0 <k>to</k> 47 <k>do</k>
+    <k>let</k> rowth = <a s=41>CONV_RULE</a> (<a s=32>RAND_CONV</a> (<a s=42>BETA_CONV</a> <a s=34>THENC</a> <a s=25>nv_cert_cev</a>))
+                  (<a s=43>AP_THM</a> <a href="#L69">defth</a> (<a s=9>nv_cert_mk_num</a> <a href="#L71">i</a>)) <k>in</k>
+    <k>for</k> j = 0 <k>to</k> 47 <k>do</k>
+      <k>let</k> eth = <a s=41>CONV_RULE</a> (<a s=32>RAND_CONV</a> (<a s=42>BETA_CONV</a> <a s=34>THENC</a> <a s=25>nv_cert_cev</a>))
+                  (<a s=43>AP_THM</a> <a href="#L72">rowth</a> (<a s=9>nv_cert_mk_num</a> <a href="#L74">j</a>)) <k>in</k>
+      <k>let</k> eth' = <a s=44>AP_TERM</a> <t>`real_of_num`</t> <a href="#L75">eth</a> <k>in</k>
+      <a s=45>nv_cert_store</a> (<a s=39>lhs</a>(<a s=40>concl</a> <a href="#L77">eth'</a>)) (<a s=46>nv_cert_eq</a> <a href="#L77">eth'</a> (<a s=47>nv_cert_refl</a> (<a s=48>rand</a>(<a s=40>concl</a> <a href="#L75">eth</a>))))
+    <k>done</k>
+  <k>done</k>;
+  ignore <a href="#L70">c</a>;;
+
+<k>let</k> <d s=49>nv_cert_trans_th</d> = <a s=50>nv_cert_spec</a> <a s=51>NV_CERT_TRANS_MOD</a>;;
+
+<k>let</k> <d s=52>nv_cert_det_proof</d> atm sigma name =
+  <k>let</k> cm = <a s=12>nv_cert_cmat</a> <a href="#L85">sigma</a> <k>in</k>
+  <k>let</k> x = <a s=10>nv_cert_inverse</a> <a href="#L86">cm</a> <k>in</k>
+  <c>(* sanity check in OCaml *)</c>
+  <k>for</k> i = 0 <k>to</k> 47 <k>do</k> <k>for</k> j = 0 <k>to</k> 47 <k>do</k>
+    <k>let</k> s = ref 0 <k>in</k>
+    <k>for</k> k = 0 <k>to</k> 47 <k>do</k> <a href="#L90">s</a> := (!<a href="#L90">s</a> + x.(<a href="#L89">i</a>).(<a href="#L91">k</a>) * cm.(<a href="#L91">k</a>).(<a href="#L89">j</a>)) <k>mod</k> 101 <k>done</k>;
+    <k>if</k> !<a href="#L90">s</a> &lt;&gt; (<k>if</k> <a href="#L89">i</a> = <a href="#L89">j</a> <k>then</k> 1 <k>else</k> 0) <k>then</k> failwith <g>"nv_cert: bad inverse"</g>
+  <k>done</k> <k>done</k>;
+  <k>let</k> defth = <a s=19>nv_cert_define</a> <a href="#L85">name</a> <a href="#L87">x</a> <k>in</k>
+  <a s=38>nv_cert_lookups</a> <a href="#L94">defth</a>;
+  <k>let</k> fin = <a s=53>BETA_RULE</a> (<a s=54>ISPECL</a> [<a href="#L85">atm</a>; <a s=39>lhs</a>(<a s=40>concl</a> <a href="#L94">defth</a>)] <a s=55>NV_CERT_FINAL</a>) <k>in</k>
+  <k>let</k> hyp = <a s=56>lhand</a>(<a s=40>concl</a> <a href="#L96">fin</a>) <k>in</k>
+  <k>let</k> iv,b1 = <a s=57>dest_forall</a> <a href="#L97">hyp</a> <k>in</k>
+  <k>let</k> q = <a s=48>rand</a> b1 <k>in</k>
+  <k>let</k> jv,b2 = <a s=57>dest_forall</a> <a href="#L99">q</a> <k>in</k>
+  <k>let</k> r = <a s=48>rand</a> b2 <k>in</k>
+  <k>let</k> rows = Array.init 48 (<k>fun</k> i -&gt;
+    <k>let</k> itm = <a s=9>nv_cert_mk_num</a> <a href="#L102">i</a> <k>in</k>
+    <k>let</k> ths = Array.init 48 (<k>fun</k> j -&gt;
+      <k>let</k> rij = <a s=58>vsubst</a> [<a href="#L103">itm</a>,<a href="#L98">iv</a>; <a s=9>nv_cert_mk_num</a> <a href="#L104">j</a>,<a href="#L100">jv</a>] <a href="#L101">r</a> <k>in</k>
+      <k>let</k> s = <a s=48>rand</a>(<a s=59>rator</a> <a href="#L105">rij</a>) <k>in</k>
+      <k>let</k> c = <a s=60>nv_cert_fold</a> 0 47 (<a s=48>rand</a> <a href="#L106">s</a>) <k>in</k>
+      <k>let</k> tgt = <a s=48>rand</a>(<a s=48>rand</a> <a href="#L105">rij</a>) <k>in</k>
+      <k>let</k> th = <a s=61>INST</a> [<a href="#L106">s</a>,<a s=62>nv_cert_vx</a>; <a s=48>rand</a>(<a s=48>rand</a>(<a s=40>concl</a> <a href="#L107">c</a>)),<a s=63>nv_cert_va</a>; <a href="#L108">tgt</a>,<a s=64>nv_cert_vb</a>]
+                 <a s=49>nv_cert_trans_th</a> <k>in</k>
+      <k>let</k> ar = <a s=48>rand</a>(<a s=56>lhand</a>(<a s=40>concl</a> <a href="#L109">th</a>)) <k>in</k>
+      <k>let</k> ath = <a s=65>EQT_ELIM</a>((<a s=66>NUM_REDUCE_CONV</a> <a s=34>THENC</a> <a s=67>REWRITE_CONV</a>[] <a s=34>THENC</a> <a s=66>NUM_REDUCE_CONV</a>) <a href="#L111">ar</a>) <k>in</k>
+      <a s=68>MP</a> <a href="#L109">th</a> (<a s=69>CONJ</a> <a href="#L107">c</a> <a href="#L112">ath</a>)) <k>in</k>
+    <a s=70>nv_cert_forall</a> (<a s=20>mk_abs</a>(<a href="#L100">jv</a>, <a s=58>vsubst</a> [<a href="#L103">itm</a>,<a href="#L98">iv</a>] <a href="#L101">r</a>)) <a href="#L104">ths</a>) <k>in</k>
+  <k>let</k> res = <a s=68>MP</a> <a href="#L96">fin</a> (<a s=70>nv_cert_forall</a> (<a s=20>mk_abs</a>(<a href="#L98">iv</a>, <a href="#L99">q</a>)) <a href="#L102">rows</a>) <k>in</k>
+  Printf.printf <g>"nv_cert: %s done, %f s\n%!"</g> <a href="#L85">name</a> (Sys.time() -. <a s=1>nv_cert_t0</a>);
+  <a href="#L115">res</a>;;
+
+<k>let</k> <d s=71>NV_CERT_DET0</d> = <a s=52>nv_cert_det_proof</a>
+  <t>`\<v>r</v> <v>k</v>. <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 <v>r</v> <v>k</v>`</t> 0 <g>"nv_cert_x0"</g>;;
+
+<k>let</k> <d s=72>NV_CERT_DETP</d> = <a s=52>nv_cert_det_proof</a>
+  <t>`\<v>r</v> <v>k</v>. <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 <v>r</v> <v>k</v> <m c=3>+</m> <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 (<v>r</v> <m c=3>+</m> 1) <v>k</v>`</t> 1 <g>"nv_cert_xp"</g>;;
+
+<k>let</k> <d s=76>NV_CERT_DETM</d> = <a s=52>nv_cert_det_proof</a>
+  <t>`\<v>r</v> <v>k</v>. <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 <v>r</v> <v>k</v> <m c=4>-</m> <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 (<v>r</v> <m c=3>+</m> 1) <v>k</v>`</t> (-1) <g>"nv_cert_xm"</g>;;
+
+<k>let</k> <d s=81>NV_CERT_DETS</d> = <a s=82>prove</a>
+ (<t>`<a s=83>~</a>(<a s=84>ndet</a> (0<a s=85>..</a>47) (\<v>r</v> <v>k</v>. <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 <v>r</v> <v>k</v>) = <m c=0>&amp;</m>0) <a s=86>/\</a>
+   <a s=83>~</a>(<a s=84>ndet</a> (0<a s=85>..</a>47) (\<v>r</v> <v>k</v>. <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 <v>r</v> <v>k</v> <m c=3>+</m> <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 (<v>r</v> <m c=3>+</m> 1) <v>k</v>) = <m c=0>&amp;</m>0) <a s=86>/\</a>
+   <a s=83>~</a>(<a s=84>ndet</a> (0<a s=85>..</a>47) (\<v>r</v> <v>k</v>. <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 <v>r</v> <v>k</v> <m c=4>-</m> <a s=6>cat_entryq</a> (<m c=0>&amp;</m>0) 1 (<v>r</v> <m c=3>+</m> 1) <v>k</v>) = <m c=0>&amp;</m>0)`</t>,
+  <a s=87>REWRITE_TAC</a>[<a s=71>NV_CERT_DET0</a>; <a s=72>NV_CERT_DETP</a>; <a s=76>NV_CERT_DETM</a>]);;
+
+<k>let</k> <d s=88>NV_CERT_IF</d> = <a s=82>prove</a>
+ (<t>`<a s=89>nv_if_cert</a>`</t>,
+  <a s=87>REWRITE_TAC</a>[<a s=90>nv_if_cert</a>; <a s=81>NV_CERT_DETS</a>]);;
+
+Printf.printf <g>"nv_cert: total %f s\n%!"</g> (Sys.time() -. <a s=1>nv_cert_t0</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[28,""],[29,"catalan_nv_cert_base.ml.html"],[31,"catalan_nv_cert_tab.ml.html"],[156,"../../hol-light/basics.ml.html"],[2,"catalan_defs.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[164,"../../hol-light/class.ml.html"],[155,"../../hol-light/arith.ml.html"],[170,"../../hol-light/fusion.ml.html"],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[158,"../../hol-light/bool.ml.html"],[168,"../../hol-light/equal.ml.html"],[160,"../../hol-light/calc_num.ml.html"],[207,"../../hol-light/simp.ml.html"],[30,"catalan_nv_cert_lem.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[210,"../../hol-light/tactics.ml.html"],[185,"../../hol-light/iterate.ml.html"],[39,"catalan_nv_iface.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,12,0],[1,15,1],[2,143,40],[3,61,16],[4,102,10],[5,165,55],[6,87,568],[7,397,242],[2,139,38],[1,23,2],[2,148,43],[1,42,3],[1,47,4],[8,328,44],[4,311,34],[6,78,565],[7,1767,256],[9,278,274],[1,53,5],[10,264,26],[11,575,19],[12,150,27],[10,657,72],[10,257,24],[1,59,6],[13,124,13],[13,277,34],[8,319,42],[13,136,14],[8,324,43],[14,133,21],[14,139,22],[15,220,25],[14,101,14],[16,22,0],[14,107,15],[10,498,53],[1,69,7],[14,24,1],[10,492,52],[14,344,40],[14,46,4],[14,62,6],[14,57,5],[3,23,5],[2,210,50],[2,216,51],[10,410,41],[1,83,8],[2,122,17],[2,30,2],[1,85,9],[14,371,42],[13,294,36],[17,305,37],[14,22,0],[4,331,43],[10,350,38],[10,405,40],[3,141,19],[10,563,61],[2,134,27],[2,136,32],[2,136,33],[13,81,7],[15,1478,40],[16,627,41],[13,163,19],[13,103,12],[17,345,41],[1,119,10],[1,122,11],[6,105,570],[9,49,270],[18,2659,1253],[1,125,12],[6,122,571],[7,1764,255],[9,842,281],[18,2662,1254],[1,128,13],[19,907,115],[13,429,74],[5,20,29],[20,19,341],[13,98,68],[16,666,55],[1,134,14],[21,51,15],[21,50,7]];window.HOLDOC_SETS=[[7,8],[16,17,18],[21,22],[73,74,75],[77,78,79,80]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

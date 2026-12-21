@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_cert_glue.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_cert_glue.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_cert_glue.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (16)</summary><ul class="outline"><li class="k-theorem"><a href="#L9" title="RP_CERT_GLUE_LOGABS">RP_CERT_GLUE_LOGABS</a></li>
+<li class="k-theorem"><a href="#L26" title="RP_CERT_GLUE_W_DERIV">RP_CERT_GLUE_W_DERIV</a></li>
+<li class="k-theorem"><a href="#L61" title="RP_CERT_GLUE_X_DERIV">RP_CERT_GLUE_X_DERIV</a></li>
+<li class="k-theorem"><a href="#L89" title="RP_CERT_GLUE_Y_DERIV">RP_CERT_GLUE_Y_DERIV</a></li>
+<li class="k-theorem"><a href="#L108" title="RP_CERT_GLUE_RE_TDIV">RP_CERT_GLUE_RE_TDIV</a></li>
+<li class="k-theorem"><a href="#L120" title="RP_CERT_GLUE_RE_SDIV">RP_CERT_GLUE_RE_SDIV</a></li>
+<li class="k-theorem"><a href="#L131" title="RP_CERT_GLUE_RE_TDIV_REAL">RP_CERT_GLUE_RE_TDIV_REAL</a></li>
+<li class="k-theorem"><a href="#L137" title="RP_CERT_GLUE_RE_SDIV_REAL">RP_CERT_GLUE_RE_SDIV_REAL</a></li>
+<li class="k-theorem"><a href="#L143" title="RP_CERT_GLUE_FRAC_TERM">RP_CERT_GLUE_FRAC_TERM</a></li>
+<li class="k-theorem"><a href="#L152" title="RP_CERT_GLUE_FRAC_ADD">RP_CERT_GLUE_FRAC_ADD</a></li>
+<li class="k-theorem"><a href="#L157" title="RP_CERT_GLUE_FRAC_CMUL">RP_CERT_GLUE_FRAC_CMUL</a></li>
+<li class="k-theorem"><a href="#L162" title="RP_CERT_GLUE_FRAC_POLY">RP_CERT_GLUE_FRAC_POLY</a></li>
+<li class="k-theorem"><a href="#L167" title="RP_CERT_GLUE_FRAC_SCALE">RP_CERT_GLUE_FRAC_SCALE</a></li>
+<li class="k-theorem"><a href="#L178" title="RP_CERT_GLUE_TSER_FIN">RP_CERT_GLUE_TSER_FIN</a></li>
+<li class="k-theorem"><a href="#L185" title="RP_CERT_GLUE_SSER_FIN">RP_CERT_GLUE_SSER_FIN</a></li>
+<li class="k-theorem"><a href="#L192" title="RP_CERT_GLUE_X_DERIV_FIN">RP_CERT_GLUE_X_DERIV_FIN</a></li></ul></details>
+<details open><summary>Loads (4)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_cert_ser.ml.html">src/catalan_rp_cert_ser.ml</a></li><li><a href="catalan_rp_cert_poly.ml.html">src/catalan_rp_cert_poly.ml</a></li><li><a href="catalan_rp_cert_sup.ml.html">src/catalan_rp_cert_sup.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_rp_cert_engine.ml.html">src/catalan_rp_cert_engine.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="219"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CERT / GLUE: derivatives of rp_X, rp_Y in rational form.                 *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_cert_ser.ml.html"><g>"src/catalan_rp_cert_ser.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_cert_poly.ml.html"><g>"src/catalan_rp_cert_poly.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_cert_sup.ml.html"><g>"src/catalan_rp_cert_sup.ml"</g></a>;;
+
+<k>let</k> <d s=1>RP_CERT_GLUE_LOGABS</d> = <a s=2>prove</a>
+ (<t>`forall <v>x</v>. <a s=3>~</a>(<v>x</v> = <m c=0>&amp;</m>0) <a s=6>==&gt;</a> ((\<v>x</v>. <a s=7>log</a>(<m c=1>abs</m> <v>x</v>)) <a s=10>has_real_derivative</a> <a s=11>inv</a> <v>x</v>) (<a s=12>atreal</a> <v>x</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=16>SUBGOAL_THEN</a> <t>`<m c=0>&amp;</m>0 <m c=2>&lt;</m> x <a s=20>\/</a> x <m c=2>&lt;</m> <m c=0>&amp;</m>0`</t> <a s=21>STRIP_ASSUME_TAC</a> <a s=22>THENL</a>
+   [<a s=23>ASM_REAL_ARITH_TAC</a>;
+    <a s=24>MATCH_MP_TAC</a> <a s=25>HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL</a> <a s=15>THEN</a>
+    <a s=26>EXISTS_TAC</a> <t>`\<v>x</v>. <a s=7>log</a> <v>x</v>`</t> <a s=15>THEN</a> <a s=26>EXISTS_TAC</a> <t>`x:<a s=27>real</a>`</t> <a s=15>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a>
+    <a s=29>CONJ_TAC</a> <a s=22>THENL</a> [<a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[] <a s=15>THEN</a> <a s=31>AP_TERM_TAC</a> <a s=15>THEN</a> <a s=23>ASM_REAL_ARITH_TAC</a>;
+                    <a s=30>REWRITE_TAC</a>[<a s=32>ETA_AX</a>] <a s=15>THEN</a> <a s=33>ASM_SIMP_TAC</a>[<a s=34>HAS_REAL_DERIVATIVE_LOG</a>]];
+    <a s=24>MATCH_MP_TAC</a> <a s=25>HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL</a> <a s=15>THEN</a>
+    <a s=26>EXISTS_TAC</a> <t>`\<v>x</v>. <a s=7>log</a>(<m c=3>--</m><v>x</v>)`</t> <a s=15>THEN</a> <a s=26>EXISTS_TAC</a> <t>`<m c=3>--</m>x:<a s=27>real</a>`</t> <a s=15>THEN</a>
+    <a s=29>CONJ_TAC</a> <a s=22>THENL</a> [<a s=23>ASM_REAL_ARITH_TAC</a>; <a s=37>ALL_TAC</a>] <a s=15>THEN</a>
+    <a s=29>CONJ_TAC</a> <a s=22>THENL</a> [<a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[] <a s=15>THEN</a> <a s=31>AP_TERM_TAC</a> <a s=15>THEN</a> <a s=23>ASM_REAL_ARITH_TAC</a>;
+                    <a s=37>ALL_TAC</a>] <a s=15>THEN</a>
+    <a s=38>REAL_DIFF_TAC</a> <a s=15>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[<m c=4>REAL_ARITH</m> <t>`<m c=0>&amp;</m>0 <m c=2>&lt;</m> <m c=3>--</m>x &lt;=&gt; x <m c=2>&lt;</m> <m c=0>&amp;</m>0`</t>] <a s=15>THEN</a>
+    <a s=30>REWRITE_TAC</a>[<a s=42>REAL_INV_NEG</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>]);;
+
+<k>let</k> <d s=45>RP_CERT_GLUE_W_DERIV</d> = <a s=2>prove</a>
+ (<t>`forall <v>kappa</v> <v>lam</v> <v>x</v>. <a s=3>~</a>(<v>x</v> = <m c=0>&amp;</m>0) <a s=46>/\</a> <v>x</v> <m c=2>&lt;</m> <m c=0>&amp;</m>1
+     <a s=6>==&gt;</a> ((\<v>x</v>. <m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=7>log</a>(<m c=1>abs</m> <v>x</v>) <m c=8>+</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+               (<v>kappa</v> <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=8>+</m>
+               <v>lam</v> <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>6 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=10>pow</m> 2 <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2)))
+          <a s=10>has_real_derivative</a>
+          (<m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=11>inv</a> <v>x</v> <m c=9>-</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=11>inv</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+           (<v>kappa</v> <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> (<m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2)) <m c=9>-</m>
+           <v>lam</v> <m c=7>*</m> (<m c=0>&amp;</m>4 <m c=7>*</m> <v>x</v> <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=10>pow</m> 2))) (<a s=12>atreal</a> <v>x</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=16>SUBGOAL_THEN</a> <t>`<m c=0>&amp;</m>0 <m c=2>&lt;</m> <m c=0>&amp;</m>1 <m c=8>+</m> x <m c=10>pow</m> 2`</t> <a s=62>ASSUME_TAC</a> <a s=22>THENL</a>
+   [<a s=63>MP_TAC</a>(<a s=64>SPEC</a> <t>`x:<a s=27>real</a>`</t> <a s=65>REAL_LE_POW_2</a>) <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>; <a s=37>ALL_TAC</a>] <a s=15>THEN</a>
+  <a s=16>SUBGOAL_THEN</a> <t>`<m c=0>&amp;</m>0 <m c=2>&lt;</m> x <a s=20>\/</a> x <m c=2>&lt;</m> <m c=0>&amp;</m>0`</t> <a s=21>STRIP_ASSUME_TAC</a> <a s=22>THENL</a>
+   [<a s=23>ASM_REAL_ARITH_TAC</a>;
+    <a s=24>MATCH_MP_TAC</a> <a s=25>HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL</a> <a s=15>THEN</a>
+    <a s=26>EXISTS_TAC</a> <t>`\<v>x</v>. <m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=7>log</a>(<v>x</v>) <m c=8>+</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+               (kappa <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=8>+</m>
+               lam <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>6 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=10>pow</m> 2 <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2))`</t> <a s=15>THEN</a>
+    <a s=26>EXISTS_TAC</a> <t>`x:<a s=27>real</a>`</t> <a s=15>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+     [<a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[] <a s=15>THEN</a>
+      <a s=16>SUBGOAL_THEN</a> <t>`<m c=1>abs</m> x' = x'`</t> (<k>fun</k> th -&gt; <a s=30>REWRITE_TAC</a>[<a href="#L46">th</a>]) <a s=15>THEN</a> <a s=23>ASM_REAL_ARITH_TAC</a>;
+      <a s=38>REAL_DIFF_TAC</a> <a s=15>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[<a s=66>REAL_SUB_LT</a>] <a s=15>THEN</a>
+      <a s=16>SUBGOAL_THEN</a> <t>`<a s=3>~</a>(<m c=0>&amp;</m>1 <m c=9>-</m> x = <m c=0>&amp;</m>0) <a s=46>/\</a> <a s=3>~</a>(<m c=0>&amp;</m>1 <m c=8>+</m> x <m c=10>pow</m> 2 = <m c=0>&amp;</m>0)`</t> <a s=63>MP_TAC</a> <a s=22>THENL</a>
+       [<a s=23>ASM_REAL_ARITH_TAC</a>; <a s=67>CONV_TAC</a> <a s=68>REAL_FIELD</a>]];
+    <a s=24>MATCH_MP_TAC</a> <a s=25>HAS_REAL_DERIVATIVE_TRANSFORM_ATREAL</a> <a s=15>THEN</a>
+    <a s=26>EXISTS_TAC</a> <t>`\<v>x</v>. <m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=7>log</a>(<m c=3>--</m><v>x</v>) <m c=8>+</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+               (kappa <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=8>+</m>
+               lam <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>6 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=10>pow</m> 2 <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2))`</t> <a s=15>THEN</a>
+    <a s=26>EXISTS_TAC</a> <t>`<m c=3>--</m>x:<a s=27>real</a>`</t> <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a> [<a s=23>ASM_REAL_ARITH_TAC</a>; <a s=37>ALL_TAC</a>] <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+     [<a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[] <a s=15>THEN</a>
+      <a s=16>SUBGOAL_THEN</a> <t>`<m c=1>abs</m> x' = <m c=3>--</m>x'`</t> (<k>fun</k> th -&gt; <a s=30>REWRITE_TAC</a>[<a href="#L56">th</a>]) <a s=15>THEN</a> <a s=23>ASM_REAL_ARITH_TAC</a>;
+      <a s=38>REAL_DIFF_TAC</a> <a s=15>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[<a s=66>REAL_SUB_LT</a>] <a s=15>THEN</a>
+      <a s=16>SUBGOAL_THEN</a> <t>`<m c=0>&amp;</m>0 <m c=2>&lt;</m> <m c=3>--</m>x <a s=46>/\</a> <a s=3>~</a>(x = <m c=0>&amp;</m>0) <a s=46>/\</a> <a s=3>~</a>(<m c=0>&amp;</m>1 <m c=9>-</m> x = <m c=0>&amp;</m>0) <a s=46>/\</a> <a s=3>~</a>(<m c=0>&amp;</m>1 <m c=8>+</m> x <m c=10>pow</m> 2 = <m c=0>&amp;</m>0)`</t> <a s=63>MP_TAC</a> <a s=22>THENL</a>
+       [<a s=23>ASM_REAL_ARITH_TAC</a>; <a s=67>CONV_TAC</a> <a s=68>REAL_FIELD</a>]]]);;
+
+<k>let</k> <d s=69>RP_CERT_GLUE_X_DERIV</d> = <a s=2>prove</a>
+ (<t>`forall <v>kappa</v> <v>lam</v> <v>lp</v> <v>tp</v> <v>lv</v> <v>tv</v> <v>x</v>.
+     <a s=70>rp_cert_ok</a> <v>tp</v> <a s=46>/\</a> <a s=70>rp_cert_ok</a> <v>tv</v> <a s=46>/\</a> <m c=3>--</m>(<m c=0>&amp;</m>1) <m c=2>&lt;</m> <v>x</v> <a s=46>/\</a> <v>x</v> <m c=2>&lt;</m> <m c=0>&amp;</m>1 <a s=46>/\</a> <a s=3>~</a>(<v>x</v> = <m c=0>&amp;</m>0)
+     <a s=6>==&gt;</a> (<a s=71>rp_X</a> <v>kappa</v> <v>lam</v> (<a s=72>rp_cert_seq</a> <v>lp</v> <v>tp</v>) (<a s=72>rp_cert_seq</a> <v>lv</v> <v>tv</v>) <a s=10>has_real_derivative</a>
+          ((<m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=11>inv</a> <v>x</v> <m c=9>-</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=11>inv</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+            (<v>kappa</v> <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> (<m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2)) <m c=9>-</m>
+            <v>lam</v> <m c=7>*</m> (<m c=0>&amp;</m>4 <m c=7>*</m> <v>x</v> <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=10>pow</m> 2)) <m c=9>-</m>
+           <m c=0>&amp;</m>2 <m c=7>*</m> <v>kappa</v> <m c=7>*</m> (<a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>lp</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>lp</v> <m c=7>*</m> <a s=77>rp_cert_chebu</a> (<v>k</v> <m c=9>-</m> 1) <v>x</v>) <m c=8>+</m>
+                         <a s=78>rp_cert_dttail</a> <v>tp</v> <v>x</v>) <m c=9>-</m>
+           (<a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>lv</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>lv</v> <m c=7>*</m> <v>x</v> <m c=10>pow</m> (<v>k</v> <m c=9>-</m> 1)) <m c=8>+</m> <a s=79>rp_cert_dstail</a> <v>tv</v> <v>x</v>)))
+         (<a s=12>atreal</a> <v>x</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=16>SUBGOAL_THEN</a> <t>`<a s=71>rp_X</a> kappa lam (<a s=72>rp_cert_seq</a> lp tp) (<a s=72>rp_cert_seq</a> lv tv) =
+     (\<v>x</v>. (<m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=7>log</a>(<m c=1>abs</m> <v>x</v>) <m c=8>+</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+               (kappa <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=8>+</m>
+               lam <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>6 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=10>pow</m> 2 <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2))) <m c=9>-</m>
+          <m c=0>&amp;</m>2 <m c=7>*</m> kappa <m c=7>*</m> <a s=80>rp_Tser</a> (<a s=72>rp_cert_seq</a> lp tp) <v>x</v> <m c=9>-</m> <a s=81>rp_Sser</a> (<a s=72>rp_cert_seq</a> lv tv) <v>x</v>)`</t>
+    <a s=82>SUBST1_TAC</a> <a s=22>THENL</a>
+   [<a s=30>REWRITE_TAC</a>[<a s=83>FUN_EQ_THM</a>; <a s=84>rp_X</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>; <a s=37>ALL_TAC</a>] <a s=15>THEN</a>
+  <a s=24>MATCH_MP_TAC</a> <a s=85>HAS_REAL_DERIVATIVE_SUB</a> <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+   [<a s=24>MATCH_MP_TAC</a> <a s=85>HAS_REAL_DERIVATIVE_SUB</a> <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+     [<a s=63>MP_TAC</a>(<a s=86>SPECL</a> [<t>`kappa:<a s=27>real</a>`</t>; <t>`lam:<a s=27>real</a>`</t>; <t>`x:<a s=27>real</a>`</t>] <a s=45>RP_CERT_GLUE_W_DERIV</a>) <a s=15>THEN</a>
+      <a s=28>ASM_REWRITE_TAC</a>[];
+      <a s=24>MATCH_MP_TAC</a> <a s=87>HAS_REAL_DERIVATIVE_LMUL_ATREAL</a> <a s=15>THEN</a>
+      <a s=24>MATCH_MP_TAC</a> <a s=87>HAS_REAL_DERIVATIVE_LMUL_ATREAL</a> <a s=15>THEN</a>
+      <a s=30>REWRITE_TAC</a>[<a s=32>ETA_AX</a>] <a s=15>THEN</a> <a s=33>ASM_SIMP_TAC</a>[<a s=88>RP_CERT_ST_DERIV_AT</a>]];
+    <a s=30>REWRITE_TAC</a>[<a s=32>ETA_AX</a>] <a s=15>THEN</a> <a s=33>ASM_SIMP_TAC</a>[<a s=89>RP_CERT_SS_DERIV_AT</a>]]);;
+
+<k>let</k> <d s=90>RP_CERT_GLUE_Y_DERIV</d> = <a s=2>prove</a>
+ (<t>`forall <v>lv</v> <v>tv</v> <v>s</v>.
+     <a s=70>rp_cert_ok</a> <v>tv</v> <a s=46>/\</a> <m c=0>&amp;</m>0 <m c=2>&lt;</m> <v>s</v> <a s=46>/\</a> <v>s</v> <m c=2>&lt;</m> <m c=0>&amp;</m>1
+     <a s=6>==&gt;</a> (<a s=91>rp_Y</a> (<a s=72>rp_cert_seq</a> <v>lv</v> <v>tv</v>) <a s=10>has_real_derivative</a>
+          ((<m c=0>&amp;</m>7 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=11>inv</a> <v>s</v> <m c=9>-</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=11>inv</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>s</v>)) <m c=8>+</m>
+           <m c=0>&amp;</m>2 <m c=7>*</m> (<a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>lv</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>lv</v> <m c=7>*</m> <a s=77>rp_cert_chebu</a> (<v>k</v> <m c=9>-</m> 1) <v>s</v>) <m c=8>+</m>
+                 <a s=78>rp_cert_dttail</a> <v>tv</v> <v>s</v>))) (<a s=12>atreal</a> <v>s</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=16>SUBGOAL_THEN</a> <t>`<a s=91>rp_Y</a> (<a s=72>rp_cert_seq</a> lv tv) =
+     (\<v>s</v>. (<m c=0>&amp;</m>7 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=7>log</a> <v>s</v> <m c=8>+</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>s</v>)) <m c=8>+</m> <m c=0>&amp;</m>2 <m c=7>*</m> <a s=80>rp_Tser</a> (<a s=72>rp_cert_seq</a> lv tv) <v>s</v>)`</t>
+    <a s=82>SUBST1_TAC</a> <a s=22>THENL</a>
+   [<a s=30>REWRITE_TAC</a>[<a s=83>FUN_EQ_THM</a>; <a s=92>rp_Y</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>; <a s=37>ALL_TAC</a>] <a s=15>THEN</a>
+  <a s=24>MATCH_MP_TAC</a> <a s=93>HAS_REAL_DERIVATIVE_ADD</a> <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+   [<a s=38>REAL_DIFF_TAC</a> <a s=15>THEN</a> <a s=28>ASM_REWRITE_TAC</a>[<a s=66>REAL_SUB_LT</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>;
+    <a s=24>MATCH_MP_TAC</a> <a s=87>HAS_REAL_DERIVATIVE_LMUL_ATREAL</a> <a s=15>THEN</a>
+    <a s=30>REWRITE_TAC</a>[<a s=32>ETA_AX</a>] <a s=15>THEN</a> <a s=24>MATCH_MP_TAC</a> <a s=88>RP_CERT_ST_DERIV_AT</a> <a s=15>THEN</a>
+    <a s=28>ASM_REWRITE_TAC</a>[] <a s=15>THEN</a> <a s=23>ASM_REAL_ARITH_TAC</a>]);;
+
+<c>(* rational forms of the tail derivative terms *)</c>
+<k>let</k> <d s=94>RP_CERT_GLUE_RE_TDIV</d> = <a s=2>prove</a>
+ (<t>`forall <v>c</v> <v>z</v> <v>x</v>. <a s=95>Re</a>(<v>c</v> <m c=7>*</m> <v>z</v> <m c=6>/</m> (<a s=96>Cx</a>(<m c=0>&amp;</m>1) <m c=9>-</m> <a s=96>Cx</a>(<m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v>) <m c=7>*</m> <v>z</v> <m c=8>+</m> <v>z</v> <m c=10>pow</m> 2)) =
+     (<a s=95>Re</a>(<v>c</v> <m c=7>*</m> <v>z</v>) <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=7>*</m> <a s=95>Re</a> <v>z</v> <m c=8>+</m> <a s=95>Re</a>(<v>z</v> <m c=10>pow</m> 2)) <m c=8>+</m>
+      <a s=97>Im</a>(<v>c</v> <m c=7>*</m> <v>z</v>) <m c=7>*</m> (<a s=97>Im</a>(<v>z</v> <m c=10>pow</m> 2) <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=7>*</m> <a s=97>Im</a> <v>z</v>)) <m c=6>/</m>
+     ((<m c=0>&amp;</m>1 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=7>*</m> <a s=95>Re</a> <v>z</v> <m c=8>+</m> <a s=95>Re</a>(<v>z</v> <m c=10>pow</m> 2)) <m c=10>pow</m> 2 <m c=8>+</m> (<a s=97>Im</a>(<v>z</v> <m c=10>pow</m> 2) <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=7>*</m> <a s=97>Im</a> <v>z</v>) <m c=10>pow</m> 2)`</t>,
+  <a s=13>REPEAT</a> <a s=98>GEN_TAC</a> <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=99>complex_div</a>; <a s=100>COMPLEX_MUL_ASSOC</a>] <a s=15>THEN</a>
+  <a s=101>GEN_REWRITE_TAC</a> (<a s=102>LAND_CONV</a> <a s=103>o</a> <a s=104>RAND_CONV</a>) [<a s=105>complex_mul</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=106>complex_inv</a>; <a s=107>RE</a>; <a s=108>IM</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=109>RE_ADD</a>; <a s=110>RE_SUB</a>; <a s=111>IM_ADD</a>; <a s=112>IM_SUB</a>; <a s=113>RE_CX</a>; <a s=114>IM_CX</a>; <a s=115>RE_MUL_CX</a>; <a s=116>IM_MUL_CX</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=117>real_div</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=118>RP_CERT_GLUE_RE_SDIV</d> = <a s=2>prove</a>
+ (<t>`forall <v>c</v> <v>z</v> <v>x</v>. <a s=95>Re</a>(<v>c</v> <m c=7>*</m> <v>z</v> <m c=6>/</m> (<a s=96>Cx</a>(<m c=0>&amp;</m>1) <m c=9>-</m> <a s=96>Cx</a> <v>x</v> <m c=7>*</m> <v>z</v>)) =
+     (<a s=95>Re</a>(<v>c</v> <m c=7>*</m> <v>z</v>) <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v> <m c=7>*</m> <a s=95>Re</a> <v>z</v>) <m c=8>+</m> <a s=97>Im</a>(<v>c</v> <m c=7>*</m> <v>z</v>) <m c=7>*</m> (<m c=3>--</m>(<v>x</v> <m c=7>*</m> <a s=97>Im</a> <v>z</v>))) <m c=6>/</m>
+     ((<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v> <m c=7>*</m> <a s=95>Re</a> <v>z</v>) <m c=10>pow</m> 2 <m c=8>+</m> (<m c=3>--</m>(<v>x</v> <m c=7>*</m> <a s=97>Im</a> <v>z</v>)) <m c=10>pow</m> 2)`</t>,
+  <a s=13>REPEAT</a> <a s=98>GEN_TAC</a> <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=99>complex_div</a>; <a s=100>COMPLEX_MUL_ASSOC</a>] <a s=15>THEN</a>
+  <a s=101>GEN_REWRITE_TAC</a> (<a s=102>LAND_CONV</a> <a s=103>o</a> <a s=104>RAND_CONV</a>) [<a s=105>complex_mul</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=106>complex_inv</a>; <a s=107>RE</a>; <a s=108>IM</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=109>RE_ADD</a>; <a s=110>RE_SUB</a>; <a s=111>IM_ADD</a>; <a s=112>IM_SUB</a>; <a s=113>RE_CX</a>; <a s=114>IM_CX</a>; <a s=115>RE_MUL_CX</a>; <a s=116>IM_MUL_CX</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=117>real_div</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=119>RP_CERT_GLUE_RE_TDIV_REAL</d> = <a s=2>prove</a>
+ (<t>`forall <v>a</v> <v>r</v> <v>x</v>. <a s=95>Re</a>(<a s=96>Cx</a> <v>a</v> <m c=7>*</m> <a s=96>Cx</a> <v>r</v> <m c=6>/</m> (<a s=96>Cx</a>(<m c=0>&amp;</m>1) <m c=9>-</m> <a s=96>Cx</a>(<m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v>) <m c=7>*</m> <a s=96>Cx</a> <v>r</v> <m c=8>+</m> <a s=96>Cx</a> <v>r</v> <m c=10>pow</m> 2)) =
+           (<v>a</v> <m c=7>*</m> <v>r</v>) <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=7>*</m> <v>r</v> <m c=8>+</m> <v>r</v> <m c=10>pow</m> 2)`</t>,
+  <a s=30>REWRITE_TAC</a>[<a s=120>GSYM</a> <a s=121>CX_MUL</a>; <a s=120>GSYM</a> <a s=122>CX_POW</a>; <a s=120>GSYM</a> <a s=123>CX_SUB</a>; <a s=120>GSYM</a> <a s=124>CX_ADD</a>; <a s=120>GSYM</a> <a s=125>CX_DIV</a>; <a s=113>RE_CX</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=117>real_div</a>; <a s=126>REAL_MUL_ASSOC</a>]);;
+
+<k>let</k> <d s=127>RP_CERT_GLUE_RE_SDIV_REAL</d> = <a s=2>prove</a>
+ (<t>`forall <v>a</v> <v>r</v> <v>x</v>. <a s=95>Re</a>(<a s=96>Cx</a> <v>a</v> <m c=7>*</m> <a s=96>Cx</a> <v>r</v> <m c=6>/</m> (<a s=96>Cx</a>(<m c=0>&amp;</m>1) <m c=9>-</m> <a s=96>Cx</a> <v>x</v> <m c=7>*</m> <a s=96>Cx</a> <v>r</v>)) = (<v>a</v> <m c=7>*</m> <v>r</v>) <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v> <m c=7>*</m> <v>r</v>)`</t>,
+  <a s=30>REWRITE_TAC</a>[<a s=120>GSYM</a> <a s=121>CX_MUL</a>; <a s=120>GSYM</a> <a s=123>CX_SUB</a>; <a s=120>GSYM</a> <a s=125>CX_DIV</a>; <a s=113>RE_CX</a>] <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=117>real_div</a>; <a s=126>REAL_MUL_ASSOC</a>]);;
+
+<c>(* fractions over a common denominator *)</c>
+<k>let</k> <d s=128>RP_CERT_GLUE_FRAC_TERM</d> = <a s=2>prove</a>
+ (<t>`forall <v>n</v> <v>d</v> <v>r</v> <v>q</v> <v>x</v>. <a s=129>rp_cert_poly_mul</a> <v>d</v> <v>r</v> = <v>q</v> <a s=46>/\</a> <a s=3>~</a>(<a s=130>rp_cert_peval</a> <v>q</v> <v>x</v> = <m c=0>&amp;</m>0)
+     <a s=6>==&gt;</a> <a s=130>rp_cert_peval</a> <v>n</v> <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>d</v> <v>x</v> =
+         <a s=130>rp_cert_peval</a> (<a s=129>rp_cert_poly_mul</a> <v>n</v> <v>r</v>) <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v>`</t>,
+  <a s=13>REPEAT</a> <a s=98>GEN_TAC</a> <a s=15>THEN</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=131>UNDISCH_TAC</a> <t>`<a s=3>~</a>(<a s=130>rp_cert_peval</a> q x = <m c=0>&amp;</m>0)`</t> <a s=15>THEN</a>
+  <a s=132>FIRST_X_ASSUM</a>(<a s=82>SUBST1_TAC</a> <a s=103>o</a> <a s=133>SYM</a>) <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[<a s=134>RP_CERT_POLY_EVAL_MUL</a>; <a s=135>REAL_ENTIRE</a>; <a s=136>DE_MORGAN_THM</a>] <a s=15>THEN</a> <a s=67>CONV_TAC</a> <a s=68>REAL_FIELD</a>);;
+
+<k>let</k> <d s=137>RP_CERT_GLUE_FRAC_ADD</d> = <a s=2>prove</a>
+ (<t>`forall <v>a</v> <v>b</v> <v>q</v> <v>x</v>. <a s=130>rp_cert_peval</a> <v>a</v> <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v> <m c=8>+</m> <a s=130>rp_cert_peval</a> <v>b</v> <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v> =
+             <a s=130>rp_cert_peval</a> (<a s=138>rp_cert_poly_add</a> <v>a</v> <v>b</v>) <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v>`</t>,
+  <a s=30>REWRITE_TAC</a>[<a s=139>RP_CERT_POLY_EVAL_ADD</a>; <a s=117>real_div</a>] <a s=15>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=140>RP_CERT_GLUE_FRAC_CMUL</d> = <a s=2>prove</a>
+ (<t>`forall <v>k</v> <v>n</v> <v>d</v> <v>x</v>. <v>k</v> <m c=7>*</m> (<a s=130>rp_cert_peval</a> <v>n</v> <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>d</v> <v>x</v>) =
+             <a s=130>rp_cert_peval</a> (<a s=141>rp_cert_poly_cmul</a> <v>k</v> <v>n</v>) <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>d</v> <v>x</v>`</t>,
+  <a s=30>REWRITE_TAC</a>[<a s=142>RP_CERT_POLY_EVAL_CMUL</a>; <a s=117>real_div</a>; <a s=126>REAL_MUL_ASSOC</a>]);;
+
+<k>let</k> <d s=143>RP_CERT_GLUE_FRAC_POLY</d> = <a s=2>prove</a>
+ (<t>`forall <v>p</v> <v>q</v> <v>x</v>. <a s=3>~</a>(<a s=130>rp_cert_peval</a> <v>q</v> <v>x</v> = <m c=0>&amp;</m>0)
+     <a s=6>==&gt;</a> <a s=130>rp_cert_peval</a> <v>p</v> <v>x</v> = <a s=130>rp_cert_peval</a> (<a s=129>rp_cert_poly_mul</a> <v>p</v> <v>q</v>) <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v>`</t>,
+  <a s=30>REWRITE_TAC</a>[<a s=134>RP_CERT_POLY_EVAL_MUL</a>] <a s=15>THEN</a> <a s=67>CONV_TAC</a> <a s=68>REAL_FIELD</a>);;
+
+<k>let</k> <d s=144>RP_CERT_GLUE_FRAC_SCALE</d> = <a s=2>prove</a>
+ (<t>`forall <v>a</v> <v>q</v> <v>s</v> <v>x</v>. <m c=0>&amp;</m>0 <m c=2>&lt;</m> <v>s</v>
+     <a s=6>==&gt;</a> <a s=130>rp_cert_peval</a> <v>a</v> <v>x</v> <m c=6>/</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v> =
+         <a s=130>rp_cert_peval</a> (<a s=141>rp_cert_poly_cmul</a> <v>s</v> <v>a</v>) <v>x</v> <m c=6>/</m> (<v>s</v> <m c=7>*</m> <a s=130>rp_cert_peval</a> <v>q</v> <v>x</v>)`</t>,
+  <a s=30>REWRITE_TAC</a>[<a s=142>RP_CERT_POLY_EVAL_CMUL</a>] <a s=15>THEN</a> <a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a>
+  <a s=145>ASM_CASES_TAC</a> <t>`<a s=130>rp_cert_peval</a> q x = <m c=0>&amp;</m>0`</t> <a s=15>THEN</a>
+  <a s=28>ASM_REWRITE_TAC</a>[<a s=117>real_div</a>; <a s=146>REAL_MUL_RZERO</a>; <a s=147>REAL_INV_0</a>] <a s=15>THEN</a>
+  <a s=131>UNDISCH_TAC</a> <t>`<m c=0>&amp;</m>0 <m c=2>&lt;</m> s`</t> <a s=15>THEN</a> <a s=131>UNDISCH_TAC</a> <t>`<a s=3>~</a>(<a s=130>rp_cert_peval</a> q x = <m c=0>&amp;</m>0)`</t> <a s=15>THEN</a>
+  <a s=67>CONV_TAC</a> <a s=68>REAL_FIELD</a>);;
+
+<c>(* finite trial sequences: closed forms and derivatives for every x *)</c>
+<k>let</k> <d s=148>RP_CERT_GLUE_TSER_FIN</d> = <a s=2>prove</a>
+ (<t>`forall <v>l</v> <v>x</v>. <a s=80>rp_Tser</a> (<a s=72>rp_cert_seq</a> <v>l</v> []) <v>x</v> = <a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>l</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>l</v> <m c=7>*</m> <a s=149>rp_cheb</a> <v>k</v> <v>x</v> <m c=6>/</m> <m c=0>&amp;</m><v>k</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=98>GEN_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[<a s=150>rp_Tser</a>; <a s=151>rp_cert_seq</a>; <a s=152>rp_cert_tail</a>; <a s=153>REAL_ADD_RID</a>] <a s=15>THEN</a>
+  <a s=24>MATCH_MP_TAC</a> <a s=154>REAL_INFSUM_UNIQUE</a> <a s=15>THEN</a>
+  <a s=63>MP_TAC</a>(<a s=155>ISPECL</a> [<t>`l:<a s=27>real</a> list`</t>; <t>`\<v>k</v>. <a s=149>rp_cheb</a> <v>k</v> x <m c=6>/</m> <m c=0>&amp;</m><v>k</v>`</t>] <a s=156>RP_CERT_SER_FIN_PART</a>) <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[]);;
+
+<k>let</k> <d s=157>RP_CERT_GLUE_SSER_FIN</d> = <a s=2>prove</a>
+ (<t>`forall <v>l</v> <v>x</v>. <a s=81>rp_Sser</a> (<a s=72>rp_cert_seq</a> <v>l</v> []) <v>x</v> = <a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>l</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>l</v> <m c=7>*</m> <v>x</v> <m c=10>pow</m> <v>k</v> <m c=6>/</m> <m c=0>&amp;</m><v>k</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=98>GEN_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[<a s=158>rp_Sser</a>; <a s=151>rp_cert_seq</a>; <a s=152>rp_cert_tail</a>; <a s=153>REAL_ADD_RID</a>] <a s=15>THEN</a>
+  <a s=24>MATCH_MP_TAC</a> <a s=154>REAL_INFSUM_UNIQUE</a> <a s=15>THEN</a>
+  <a s=63>MP_TAC</a>(<a s=155>ISPECL</a> [<t>`l:<a s=27>real</a> list`</t>; <t>`\<v>k</v>. x <m c=10>pow</m> <v>k</v> <m c=6>/</m> <m c=0>&amp;</m><v>k</v>`</t>] <a s=156>RP_CERT_SER_FIN_PART</a>) <a s=15>THEN</a>
+  <a s=30>REWRITE_TAC</a>[]);;
+
+<k>let</k> <d s=159>RP_CERT_GLUE_X_DERIV_FIN</d> = <a s=2>prove</a>
+ (<t>`forall <v>kappa</v> <v>lam</v> <v>lp</v> <v>lv</v> <v>x</v>. <v>x</v> <m c=2>&lt;</m> <m c=0>&amp;</m>1 <a s=46>/\</a> <a s=3>~</a>(<v>x</v> = <m c=0>&amp;</m>0)
+     <a s=6>==&gt;</a> (<a s=71>rp_X</a> <v>kappa</v> <v>lam</v> (<a s=72>rp_cert_seq</a> <v>lp</v> []) (<a s=72>rp_cert_seq</a> <v>lv</v> []) <a s=10>has_real_derivative</a>
+          ((<m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=11>inv</a> <v>x</v> <m c=9>-</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=11>inv</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+            (<v>kappa</v> <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> (<m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2)) <m c=9>-</m>
+            <v>lam</v> <m c=7>*</m> (<m c=0>&amp;</m>4 <m c=7>*</m> <v>x</v> <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=10>pow</m> 2)) <m c=9>-</m>
+           <m c=0>&amp;</m>2 <m c=7>*</m> <v>kappa</v> <m c=7>*</m> (<a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>lp</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>lp</v> <m c=7>*</m> <a s=77>rp_cert_chebu</a> (<v>k</v> <m c=9>-</m> 1) <v>x</v>) <m c=8>+</m>
+                         <a s=78>rp_cert_dttail</a> [] <v>x</v>) <m c=9>-</m>
+           (<a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> <v>lv</v>) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) <v>lv</v> <m c=7>*</m> <v>x</v> <m c=10>pow</m> (<v>k</v> <m c=9>-</m> 1)) <m c=8>+</m> <a s=79>rp_cert_dstail</a> [] <v>x</v>)))
+         (<a s=12>atreal</a> <v>x</v>)`</t>,
+  <a s=13>REPEAT</a> <a s=14>STRIP_TAC</a> <a s=15>THEN</a> <a s=30>REWRITE_TAC</a>[<a s=160>rp_cert_dttail</a>; <a s=161>rp_cert_dstail</a>; <a s=153>REAL_ADD_RID</a>] <a s=15>THEN</a>
+  <a s=16>SUBGOAL_THEN</a> <t>`<a s=71>rp_X</a> kappa lam (<a s=72>rp_cert_seq</a> lp []) (<a s=72>rp_cert_seq</a> lv []) =
+     (\<v>x</v>. (<m c=0>&amp;</m>19 <m c=6>/</m> <m c=0>&amp;</m>48 <m c=7>*</m> <a s=7>log</a>(<m c=1>abs</m> <v>x</v>) <m c=8>+</m> <m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>12 <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=9>-</m> <v>x</v>) <m c=9>-</m>
+               (kappa <m c=6>/</m> <m c=0>&amp;</m>2 <m c=8>+</m> <m c=0>&amp;</m>17 <m c=6>/</m> <m c=0>&amp;</m>48) <m c=7>*</m> <a s=7>log</a>(<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2) <m c=8>+</m>
+               lam <m c=7>*</m> (<m c=0>&amp;</m>1 <m c=6>/</m> <m c=0>&amp;</m>6 <m c=9>-</m> <m c=0>&amp;</m>2 <m c=7>*</m> <v>x</v> <m c=10>pow</m> 2 <m c=6>/</m> (<m c=0>&amp;</m>1 <m c=8>+</m> <v>x</v> <m c=10>pow</m> 2))) <m c=9>-</m>
+          <m c=0>&amp;</m>2 <m c=7>*</m> kappa <m c=7>*</m> <a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> lp) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) lp <m c=7>*</m> <a s=149>rp_cheb</a> <v>k</v> <v>x</v> <m c=6>/</m> <m c=0>&amp;</m><v>k</v>) <m c=9>-</m>
+          <a s=73>sum</a> (1<a s=74>..</a><a s=75>LENGTH</a> lv) (\<v>k</v>. <a s=76>EL</a> (<v>k</v> <m c=9>-</m> 1) lv <m c=7>*</m> <v>x</v> <m c=10>pow</m> <v>k</v> <m c=6>/</m> <m c=0>&amp;</m><v>k</v>))`</t>
+    <a s=82>SUBST1_TAC</a> <a s=22>THENL</a>
+   [<a s=30>REWRITE_TAC</a>[<a s=83>FUN_EQ_THM</a>; <a s=84>rp_X</a>; <a s=148>RP_CERT_GLUE_TSER_FIN</a>; <a s=157>RP_CERT_GLUE_SSER_FIN</a>] <a s=15>THEN</a>
+    <m c=5>REAL_ARITH_TAC</m>; <a s=37>ALL_TAC</a>] <a s=15>THEN</a>
+  <a s=24>MATCH_MP_TAC</a> <a s=85>HAS_REAL_DERIVATIVE_SUB</a> <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+   [<a s=24>MATCH_MP_TAC</a> <a s=85>HAS_REAL_DERIVATIVE_SUB</a> <a s=15>THEN</a> <a s=29>CONJ_TAC</a> <a s=22>THENL</a>
+     [<a s=63>MP_TAC</a>(<a s=86>SPECL</a> [<t>`kappa:<a s=27>real</a>`</t>; <t>`lam:<a s=27>real</a>`</t>; <t>`x:<a s=27>real</a>`</t>] <a s=45>RP_CERT_GLUE_W_DERIV</a>) <a s=15>THEN</a>
+      <a s=28>ASM_REWRITE_TAC</a>[];
+      <a s=24>MATCH_MP_TAC</a> <a s=87>HAS_REAL_DERIVATIVE_LMUL_ATREAL</a> <a s=15>THEN</a>
+      <a s=24>MATCH_MP_TAC</a> <a s=87>HAS_REAL_DERIVATIVE_LMUL_ATREAL</a> <a s=15>THEN</a>
+      <a s=30>REWRITE_TAC</a>[<a s=162>RP_CERT_SER_TFIN_DERIV</a>]];
+    <a s=30>REWRITE_TAC</a>[<a s=163>RP_CERT_SER_SFIN_DERIV</a>]]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[70,""],[210,"../../hol-light/tactics.ml.html"],[158,"../../hol-light/bool.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[155,"../../hol-light/arith.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[207,"../../hol-light/simp.ml.html"],[164,"../../hol-light/class.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[202,"../../hol-light/realarith.ml.html"],[201,"../../hol-light/real.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[75,"catalan_rp_defs.ml.html"],[185,"../../hol-light/iterate.ml.html"],[187,"../../hol-light/lists.ml.html"],[73,"catalan_rp_cert_ser.ml.html"],[168,"../../hol-light/equal.ml.html"],[186,"../../hol-light/lib.ml.html"],[72,"catalan_rp_cert_poly.ml.html"],[159,"../../hol-light/calc_int.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,9,0],[2,907,115],[3,429,74],[4,87,568],[5,397,242],[3,159,69],[6,954,780],[4,142,573],[5,1776,259],[7,2810,1420],[8,58,374],[7,1391,1416],[2,183,16],[2,688,89],[2,134,8],[2,705,92],[4,78,565],[5,1767,256],[9,278,274],[3,373,72],[2,671,85],[2,134,9],[10,617,43],[2,582,73],[7,3444,428],[2,474,64],[8,1556,379],[11,675,59],[2,538,67],[11,666,55],[2,392,50],[12,16,0],[11,738,76],[7,4082,513],[4,95,569],[13,2656,1252],[2,177,14],[7,4462,558],[10,557,40],[14,536,31],[14,690,33],[15,712,149],[10,566,41],[15,101,13],[1,26,1],[3,98,68],[5,1783,261],[8,62,375],[4,130,572],[9,146,271],[8,54,373],[4,105,570],[9,49,270],[13,2659,1253],[4,122,571],[5,1764,255],[9,842,281],[13,2662,1254],[4,173,577],[5,1779,260],[8,65,376],[2,249,32],[2,446,58],[3,249,31],[15,1209,233],[14,61,11],[2,350,46],[10,645,47],[1,61,2],[16,28,16],[17,136,51],[16,25,15],[18,2070,351],[18,19,341],[19,43,153],[19,104,165],[16,32,17],[16,53,20],[16,59,21],[17,124,48],[17,128,49],[2,404,53],[12,35,3],[17,135,18],[7,3617,448],[3,263,32],[7,3554,439],[20,579,44],[20,595,45],[1,89,3],[17,144,52],[17,143,19],[7,3606,447],[1,108,4],[8,31,368],[8,44,371],[8,34,369],[2,518,65],[8,61,8],[8,166,29],[11,662,53],[21,145,23],[22,28,7],[21,139,22],[8,53,6],[8,57,7],[8,72,10],[8,76,11],[8,526,110],[8,530,111],[8,542,114],[8,546,115],[8,518,108],[8,534,112],[8,599,125],[8,604,126],[5,1782,232],[1,120,5],[1,131,6],[21,373,43],[8,486,102],[8,491,103],[8,475,100],[8,471,99],[8,496,104],[5,1721,210],[1,137,7],[1,143,8],[23,20,67],[16,80,24],[2,458,60],[2,698,91],[21,66,7],[23,36,5],[14,96,19],[12,185,20],[1,152,9],[23,11,65],[23,24,3],[1,157,10],[23,16,66],[23,31,4],[1,162,11],[1,167,12],[12,165,18],[24,86,10],[5,1725,219],[1,178,13],[17,118,47],[17,123,15],[16,24,2],[16,19,1],[24,116,16],[7,555,88],[3,294,36],[20,340,27],[1,185,14],[17,127,16],[1,192,15],[16,52,7],[16,58,8],[20,544,42],[20,561,43]];window.HOLDOC_SETS=[[4,5],[8,9],[17,18,19],[35,36],[39,40,41],[43,44],[47,48],[49,50,51],[52,53,54],[55,56,57,58],[59,60,61]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

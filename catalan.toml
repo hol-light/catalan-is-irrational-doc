@@ -1,0 +1,26 @@
+# hol-doc configuration for catalan-is-irrational (https://github.com/hol-light-family/catalan-is-irrational).
+#
+#   hol-doc --config catalan.toml --workspace /path/to/catalan-is-irrational \
+#           --hol-path /path/to/hol-light -o .
+#
+# The pages are written next to this file; a rebuild replaces only src/,
+# hol-light/, search/, static/ and d/ (index.html and report.json are rewritten).
+#
+# Build from a clean checkout: scratch/ and doc/ are ignored by git and not
+# part of the project, but every .ml file of the workspace is indexed.
+
+title = "catalan-is-irrational"
+
+# HOL Light is started in the root of the repository, so `needs` looks for a
+# file there first and then in HOL Light.
+roots = ["{workspace}", "{hol}"]
+
+github = "https://github.com/hol-light-family/catalan-is-irrational"
+
+# make.ml loads 100/pnt.ml before the files of src/, which rely on
+# it without loading it. Made with
+#   python3 make_dependencies.py /path/to/catalan-is-irrational > catalan-dependencies.json
+extra_dependencies = "catalan-dependencies.json"
+
+# rp_cert_steps tm tacs proves tm by the tactics, like `prove`.
+custom_prove_commands = ["rp_cert_steps"]

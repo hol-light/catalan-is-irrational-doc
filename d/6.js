@@ -1,0 +1,1 @@
+HOLDOC.defs(6,[["theorem","FIN_COL_DIGHYPS","|- fin_col_dighyps","src/catalan_fin_col.ml:9"],["theorem","FIN_COL_ODD_BOUND","|- forall z N p. rational z /\\ 1 <= N /\\ prime p /\\ ~(p = 2) /\\ 4 * (65 * N) < p * p /\\\n           p <= 65 * N /\\ fin_zp p z\n           ==> fin_vge p (--(&(fin_loss N p))) (cat_detq z N)","src/catalan_fin_col.ml:15"]]);

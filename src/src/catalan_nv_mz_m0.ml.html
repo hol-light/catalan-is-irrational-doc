@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_nv_mz_m0.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_nv_mz_m0.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_nv_mz_m0.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-value"><a href="#L5" title="NV_MZ_M0">NV_MZ_M0</a></li>
+<li class="k-theorem"><a href="#L8" title="NV_MZ_IF_M0">NV_MZ_IF_M0</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_nv_mz.ml.html">src/catalan_nv_mz.ml</a></li><li><a href="catalan_nv_dig.ml.html">src/catalan_nv_dig.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_nv_final.ml.html">src/catalan_nv_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="9"></pre><pre class="src"><c>(* NV_MZ_M0 from the digit facts of the nv_dig_ files. *)</c>
+<a s=0>needs</a> <a href="catalan_nv_mz.ml.html"><g>"src/catalan_nv_mz.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_nv_dig.ml.html"><g>"src/catalan_nv_dig.ml"</g></a>;;
+
+<k>let</k> <d s=1>NV_MZ_M0</d> = <a s=2>MP</a> <a s=3>NV_MZ_M0_IMP</a>
+  (<a s=4>end_itlist</a> <a s=5>CONJ</a> [<a s=6>NV_DIG_C_PINT</a>; <a s=7>NV_DIG_M</a>; <a s=8>NV_DIG_KMINUS</a>; <a s=9>NV_DIG_KPLUS</a>]);;
+
+<k>let</k> <d s=10>NV_MZ_IF_M0</d> = <a s=11>prove</a>
+ (<t>`<a s=12>nv_if_m0</a>`</t>, <a s=13>REWRITE_TAC</a>[<a s=14>nv_if_m0</a>; <a s=1>NV_MZ_M0</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[42,""],[158,"../../hol-light/bool.ml.html"],[41,"catalan_nv_mz.ml.html"],[186,"../../hol-light/lib.ml.html"],[33,"catalan_nv_dig.ml.html"],[210,"../../hol-light/tactics.ml.html"],[39,"catalan_nv_iface.ml.html"],[207,"../../hol-light/simp.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,5,0],[2,163,19],[3,594,21],[4,128,25],[2,103,12],[5,11,0],[5,36,3],[5,53,4],[5,69,5],[1,8,1],[6,907,115],[7,36,13],[8,666,55],[7,35,5]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

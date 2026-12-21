@@ -1,0 +1,1 @@
+HOLDOC.shard("pn",[["PNT","PNT","theorem","hol-light/100/pnt.ml.html#L3812","HOL Light: 100/pnt.ml"],["PNT_PARTIAL_SUMMATION","PNT_PARTIAL_SUMMATION","theorem","hol-light/100/pnt.ml.html#L3462","HOL Light: 100/pnt.ml"]]);

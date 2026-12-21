@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_hol_base.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_hol_base.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_hol_base.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (22)</summary><ul class="outline"><li class="k-definition"><a href="#L10" title="rp_hol_B">rp_hol_B</a></li>
+<li class="k-constant"><a href="#L11" title="rp_hol_B">rp_hol_B</a></li>
+<li class="k-definition"><a href="#L15" title="rp_hol_F">rp_hol_F</a></li>
+<li class="k-constant"><a href="#L16" title="rp_hol_F">rp_hol_F</a></li>
+<li class="k-definition"><a href="#L23" title="rp_hol_v">rp_hol_v</a></li>
+<li class="k-constant"><a href="#L24" title="rp_hol_v">rp_hol_v</a></li>
+<li class="k-definition"><a href="#L35" title="rp_hol_cint">rp_hol_cint</a></li>
+<li class="k-constant"><a href="#L36" title="rp_hol_cint">rp_hol_cint</a></li>
+<li class="k-definition"><a href="#L40" title="rp_hol_C">rp_hol_C</a></li>
+<li class="k-constant"><a href="#L41" title="rp_hol_C">rp_hol_C</a></li>
+<li class="k-definition"><a href="#L45" title="rp_hol_G">rp_hol_G</a></li>
+<li class="k-constant"><a href="#L46" title="rp_hol_G">rp_hol_G</a></li>
+<li class="k-definition"><a href="#L51" title="rp_hol_h">rp_hol_h</a></li>
+<li class="k-constant"><a href="#L52" title="rp_hol_h">rp_hol_h</a></li>
+<li class="k-definition"><a href="#L61" title="RP_HOL_BL_STMT">RP_HOL_BL_STMT</a></li>
+<li class="k-constant"><a href="#L62" title="RP_HOL_BL_STMT">RP_HOL_BL_STMT</a></li>
+<li class="k-definition"><a href="#L86" title="RP_HOL_GLA_STMT">RP_HOL_GLA_STMT</a></li>
+<li class="k-constant"><a href="#L87" title="RP_HOL_GLA_STMT">RP_HOL_GLA_STMT</a></li>
+<li class="k-definition"><a href="#L104" title="RP_HOL_GLB_STMT">RP_HOL_GLB_STMT</a></li>
+<li class="k-constant"><a href="#L105" title="RP_HOL_GLB_STMT">RP_HOL_GLB_STMT</a></li>
+<li class="k-definition"><a href="#L117" title="RP_HOL_CK_STMT">RP_HOL_CK_STMT</a></li>
+<li class="k-constant"><a href="#L118" title="RP_HOL_CK_STMT">RP_HOL_CK_STMT</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_defs.ml.html">src/catalan_rp_defs.ml</a></li></ul></details>
+<details><summary>Loaded by (6)</summary><ul><li><a href="catalan_rp_hol_asm.ml.html">src/catalan_rp_hol_asm.ml</a></li><li><a href="catalan_rp_hol_bl_a.ml.html">src/catalan_rp_hol_bl_a.ml</a></li><li><a href="catalan_rp_hol_ck.ml.html">src/catalan_rp_hol_ck.ml</a></li><li><a href="catalan_rp_hol_gla.ml.html">src/catalan_rp_hol_gla.ml</a></li><li><a href="catalan_rp_hol_gla_a.ml.html">src/catalan_rp_hol_gla_a.ml</a></li><li><a href="catalan_rp_hol_glb.ml.html">src/catalan_rp_hol_glb.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="129"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* rp_hol_: shared definitions and internal interface statements for the     *)</c>
+<c>(* proof of RP_PICK_STMT (Lemma 5.1 + Cauchy formula on the circle).          *)</c>
+<c>(* Owned by the rp_hol coordinator; FROZEN for rp_hol sub-workers.           *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_defs.ml.html"><g>"src/catalan_rp_defs.ml"</g></a>;;
+
+<c>(* Blaschke product B(z) = prod (z - x_i)/(1 - x_i z) *)</c>
+<k>let</k> <d s=1>rp_hol_B</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>rp_hol_B</d> n (x:num-&gt;<a s=5>real</a>) z =
+    <a s=6>cproduct</a> {i | i <m c=1>&lt;</m> n} (\<v>i</v>. (z <m c=2>-</m> <a s=14>Cx</a>(x <v>i</v>)) <m c=3>/</m> (<a s=14>Cx</a>(<m c=4>&amp;</m>1) <m c=2>-</m> <a s=14>Cx</a>(x <v>i</v>) <m c=5>*</m> z))`</t>;;
+
+<c>(* F(z) = z^D / B(z), written so that it is holomorphic off the nodes *)</c>
+<k>let</k> <d s=22>rp_hol_F</d> = <m c=0>new_definition</m>
+ <t>`<d s=23>rp_hol_F</d> n D (x:num-&gt;<a s=5>real</a>) z =
+    z <m c=6>pow</m> D <m c=5>*</m> <a s=6>cproduct</a> {i | i <m c=1>&lt;</m> n} (\<v>i</v>. (<a s=14>Cx</a>(<m c=4>&amp;</m>1) <m c=2>-</m> <a s=14>Cx</a>(x <v>i</v>) <m c=5>*</m> z) <m c=3>/</m> (z <m c=2>-</m> <a s=14>Cx</a>(x <v>i</v>)))`</t>;;
+
+<c>(* Vertices v_0..v_7 of the contour from -iR to iR, R = 1 + 2/n,          *)</c>
+<c>(* e = 1/n, rho = 1 - 1/n.  s = &amp;1: contour in Re &lt;= 0 (used for Re z &gt;= 0);  *)</c>
+<c>(* s = --(&amp;1): mirror image in Re &gt;= 0 (used for Re z &lt;= 0).                  *)</c>
+<c>(* Middle vertical side at Re = -s d, d small and node dependent.            *)</c>
+<k>let</k> <d s=27>rp_hol_v</d> = <m c=0>new_definition</m>
+ <t>`<d s=28>rp_hol_v</d> n d s k =
+    if k = 0 then <a s=29>complex</a>(<m c=4>&amp;</m>0, <m c=7>--</m>(<m c=4>&amp;</m>1 <m c=8>+</m> <m c=4>&amp;</m>2 <m c=3>/</m> <m c=4>&amp;</m>n)) else
+    if k = 1 then <a s=29>complex</a>(<m c=7>--</m>s <m c=5>*</m> <a s=35>inv</a>(<m c=4>&amp;</m>n), <m c=7>--</m>(<m c=4>&amp;</m>1 <m c=8>+</m> <m c=4>&amp;</m>2 <m c=3>/</m> <m c=4>&amp;</m>n)) else
+    if k = 2 then <a s=29>complex</a>(<m c=7>--</m>s <m c=5>*</m> <a s=35>inv</a>(<m c=4>&amp;</m>n), <m c=7>--</m>(<m c=4>&amp;</m>1 <m c=2>-</m> <a s=35>inv</a>(<m c=4>&amp;</m>n))) else
+    if k = 3 then <a s=29>complex</a>(<m c=7>--</m>s <m c=5>*</m> d, <m c=7>--</m>(<m c=4>&amp;</m>1 <m c=2>-</m> <a s=35>inv</a>(<m c=4>&amp;</m>n))) else
+    if k = 4 then <a s=29>complex</a>(<m c=7>--</m>s <m c=5>*</m> d, <m c=4>&amp;</m>1 <m c=2>-</m> <a s=35>inv</a>(<m c=4>&amp;</m>n)) else
+    if k = 5 then <a s=29>complex</a>(<m c=7>--</m>s <m c=5>*</m> <a s=35>inv</a>(<m c=4>&amp;</m>n), <m c=4>&amp;</m>1 <m c=2>-</m> <a s=35>inv</a>(<m c=4>&amp;</m>n)) else
+    if k = 6 then <a s=29>complex</a>(<m c=7>--</m>s <m c=5>*</m> <a s=35>inv</a>(<m c=4>&amp;</m>n), <m c=4>&amp;</m>1 <m c=8>+</m> <m c=4>&amp;</m>2 <m c=3>/</m> <m c=4>&amp;</m>n) else
+    <a s=29>complex</a>(<m c=4>&amp;</m>0, <m c=4>&amp;</m>1 <m c=8>+</m> <m c=4>&amp;</m>2 <m c=3>/</m> <m c=4>&amp;</m>n)`</t>;;
+
+<c>(* Cauchy integral of f over one segment *)</c>
+<k>let</k> <d s=36>rp_hol_cint</d> = <m c=0>new_definition</m>
+ <t>`<d s=37>rp_hol_cint</d> (f:<a s=29>complex</a>-&gt;<a s=29>complex</a>) z p q =
+    <a s=38>path_integral</a> (<a s=39>linepath</a>(p,q)) (\<v>w</v>. f <v>w</v> <m c=3>/</m> (<v>w</v> <m c=2>-</m> z))`</t>;;
+
+<c>(* Cauchy integral over the whole polygonal contour (without 1/(2 pi i)) *)</c>
+<k>let</k> <d s=40>rp_hol_C</d> = <m c=0>new_definition</m>
+ <t>`<d s=41>rp_hol_C</d> n d s (f:<a s=29>complex</a>-&gt;<a s=29>complex</a>) z =
+    <a s=42>vsum</a> (0<a s=43>..</a>6) (\<v>k</v>. <a s=37>rp_hol_cint</a> f z (<a s=28>rp_hol_v</a> n d s <v>k</v>) (<a s=28>rp_hol_v</a> n d s (<v>k</v> <m c=8>+</m> 1)))`</t>;;
+
+<c>(* the two local formulas c_s z^D - B(z) C(z), C = (1/(2 pi i)) int 6F/(w-z) *)</c>
+<k>let</k> <d s=44>rp_hol_G</d> = <m c=0>new_definition</m>
+ <t>`<d s=45>rp_hol_G</d> n D d s (B:<a s=29>complex</a>-&gt;<a s=29>complex</a>) (f:<a s=29>complex</a>-&gt;<a s=29>complex</a>) z =
+    <a s=14>Cx</a>(if s = <m c=4>&amp;</m>1 then <m c=7>--</m>(<m c=4>&amp;</m>5) else <m c=4>&amp;</m>1) <m c=5>*</m> z <m c=6>pow</m> D <m c=2>-</m>
+    B z <m c=5>*</m> (<a s=14>Cx</a>(<m c=4>&amp;</m>6) <m c=3>/</m> (<a s=14>Cx</a>(<m c=4>&amp;</m>2) <m c=5>*</m> <a s=14>Cx</a> <a s=46>pi</a> <m c=5>*</m> <a s=47>ii</a>) <m c=5>*</m> <a s=41>rp_hol_C</a> n d s f z)`</t>;;
+
+<c>(* the glued function h* *)</c>
+<k>let</k> <d s=48>rp_hol_h</d> = <m c=0>new_definition</m>
+ <t>`<d s=49>rp_hol_h</d> n D d (B:<a s=29>complex</a>-&gt;<a s=29>complex</a>) (f:<a s=29>complex</a>-&gt;<a s=29>complex</a>) z =
+    if <m c=7>--</m>(d <m c=3>/</m> <m c=4>&amp;</m>2) <m c=1>&lt;</m> <a s=50>Re</a> z then <a s=45>rp_hol_G</a> n D d (<m c=4>&amp;</m>1) B f z
+    else <a s=45>rp_hol_G</a> n D d (<m c=7>--</m>(<m c=4>&amp;</m>1)) B f z`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* INTERNAL INTERFACES (each proved as |- RP_HOL_xxx_STMT by one worker).   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* rp_hol_bl_: concrete facts about B and F *)</c>
+<k>let</k> <d s=51>RP_HOL_BL_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=52>RP_HOL_BL_STMT</d> &lt;=&gt;
+   (forall <v>n</v> <v>D</v> <v>x</v> <v>w</v>. (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<v>w</v> = <a s=14>Cx</a>(<v>x</v> <v>i</v>)))
+              <a s=53>==&gt;</a> <a s=23>rp_hol_F</a> <v>n</v> <v>D</v> <v>x</v> <a s=55>complex_differentiable</a> <a s=56>at</a> <v>w</v>) <a s=57>/\</a>
+   (forall <v>n</v> <v>x</v> <v>w</v>. (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<a s=14>Cx</a>(<v>x</v> <v>i</v>) <m c=5>*</m> <v>w</v> = <a s=14>Cx</a>(<m c=4>&amp;</m>1)))
+            <a s=53>==&gt;</a> <a s=4>rp_hol_B</a> <v>n</v> <v>x</v> <a s=55>complex_differentiable</a> <a s=56>at</a> <v>w</v>) <a s=57>/\</a>
+   (forall <v>n</v> <v>D</v> <v>x</v> <v>w</v>. (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<v>w</v> = <a s=14>Cx</a>(<v>x</v> <v>i</v>)) <a s=57>/\</a> <a s=54>~</a>(<a s=14>Cx</a>(<v>x</v> <v>i</v>) <m c=5>*</m> <v>w</v> = <a s=14>Cx</a>(<m c=4>&amp;</m>1)))
+              <a s=53>==&gt;</a> <a s=4>rp_hol_B</a> <v>n</v> <v>x</v> <v>w</v> <m c=5>*</m> <a s=23>rp_hol_F</a> <v>n</v> <v>D</v> <v>x</v> <v>w</v> = <v>w</v> <m c=6>pow</m> <v>D</v>) <a s=57>/\</a>
+   (forall <v>n</v> <v>x</v> <v>j</v>. <v>j</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=4>rp_hol_B</a> <v>n</v> <v>x</v> (<a s=14>Cx</a>(<v>x</v> <v>j</v>)) = <a s=14>Cx</a>(<m c=4>&amp;</m>0)) <a s=57>/\</a>
+   (forall <v>n</v> <v>x</v> <v>z</v>. (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=9>abs</m>(<v>x</v> <v>i</v>) <m c=1>&lt;</m> <m c=4>&amp;</m>1) <a s=57>/\</a> <a s=60>norm</a> <v>z</v> = <m c=4>&amp;</m>1
+            <a s=53>==&gt;</a> <a s=60>norm</a>(<a s=4>rp_hol_B</a> <v>n</v> <v>x</v> <v>z</v>) = <m c=4>&amp;</m>1) <a s=57>/\</a>
+   (forall <v>n</v> (<v>x</v>:num-&gt;<a s=5>real</a>). (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=9>abs</m>(<v>x</v> <v>i</v>) <m c=1>&lt;</m> <m c=4>&amp;</m>1)
+          <a s=53>==&gt;</a> exists <v>r</v>. <m c=4>&amp;</m>1 <m c=1>&lt;</m> <v>r</v> <a s=57>/\</a>
+                  forall <v>w</v> <v>i</v>. <a s=60>norm</a> <v>w</v> <m c=1>&lt;</m> <v>r</v> <a s=57>/\</a> <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<a s=14>Cx</a>(<v>x</v> <v>i</v>) <m c=5>*</m> <v>w</v> = <a s=14>Cx</a>(<m c=4>&amp;</m>1))) <a s=57>/\</a>
+   (forall <v>n</v> <v>D</v> <v>x</v> <v>w</v>. 48 <m c=10>&lt;=</m> <v>n</v> <a s=57>/\</a> <v>D</v> <m c=1>&lt;</m> <v>n</v> <a s=57>/\</a> (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=9>abs</m>(<v>x</v> <v>i</v>) <m c=1>&lt;</m> <m c=4>&amp;</m>1) <a s=57>/\</a>
+              (<a s=60>norm</a>(<v>w</v> <m c=2>-</m> <a s=47>ii</a>) <m c=10>&lt;=</m> <m c=4>&amp;</m>3 <m c=3>/</m> <m c=4>&amp;</m><v>n</v> <a s=64>\/</a> <a s=60>norm</a>(<v>w</v> <m c=8>+</m> <a s=47>ii</a>) <m c=10>&lt;=</m> <m c=4>&amp;</m>3 <m c=3>/</m> <m c=4>&amp;</m><v>n</v>)
+              <a s=53>==&gt;</a> <a s=60>norm</a>(<a s=23>rp_hol_F</a> <v>n</v> <v>D</v> <v>x</v> <v>w</v>) <m c=10>&lt;=</m> <a s=65>exp</a>(<m c=4>&amp;</m>12)) <a s=57>/\</a>
+   (forall <v>n</v> <v>D</v> <v>x</v>. 48 <m c=10>&lt;=</m> <v>n</v> <a s=57>/\</a> <v>D</v> <m c=1>&lt;</m> <v>n</v> <a s=57>/\</a> <a s=66>rp_nodes</a> <v>n</v> <v>x</v> <a s=57>/\</a>
+            <a s=67>sum</a> {i | i <m c=1>&lt;</m> <v>n</v>} (\<v>i</v>. (<m c=4>&amp;</m>1 <m c=2>-</m> <v>x</v> <v>i</v> <m c=6>pow</m> 2) <m c=3>/</m> (<m c=4>&amp;</m>1 <m c=8>+</m> <v>x</v> <v>i</v> <m c=6>pow</m> 2)) <m c=10>&lt;=</m> <m c=4>&amp;</m><v>D</v>
+            <a s=53>==&gt;</a> exists <v>d</v>. <m c=4>&amp;</m>0 <m c=1>&lt;</m> <v>d</v> <a s=57>/\</a> <m c=4>&amp;</m>2 <m c=5>*</m> <v>d</v> <m c=10>&lt;=</m> <a s=35>inv</a>(<m c=4>&amp;</m><v>n</v>) <a s=57>/\</a>
+                    (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=4>&amp;</m>2 <m c=5>*</m> <v>d</v> <m c=1>&lt;</m> <m c=9>abs</m>(<v>x</v> <v>i</v>)) <a s=57>/\</a>
+                    (forall <v>w</v>. <m c=9>abs</m>(<a s=50>Re</a> <v>w</v>) <m c=10>&lt;=</m> <v>d</v> <a s=57>/\</a> <m c=9>abs</m>(<a s=68>Im</a> <v>w</v>) <m c=10>&lt;=</m> <m c=4>&amp;</m>1 <m c=2>-</m> <a s=35>inv</a>(<m c=4>&amp;</m><v>n</v>)
+                         <a s=53>==&gt;</a> <a s=60>norm</a>(<a s=23>rp_hol_F</a> <v>n</v> <v>D</v> <v>x</v> <v>w</v>) <m c=10>&lt;=</m> <a s=65>exp</a>(<m c=4>&amp;</m>12)))`</t>;;
+
+<c>(* rp_hol_gla_: holomorphic gluing and interpolation (abstract B, f) *)</c>
+<k>let</k> <d s=69>RP_HOL_GLA_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=70>RP_HOL_GLA_STMT</d> &lt;=&gt;
+   forall <v>n</v> <v>D</v> <v>x</v> <v>d</v> <v>r</v> (<v>B</v>:<a s=29>complex</a>-&gt;<a s=29>complex</a>) (<v>f</v>:<a s=29>complex</a>-&gt;<a s=29>complex</a>).
+     48 <m c=10>&lt;=</m> <v>n</v> <a s=57>/\</a> <a s=66>rp_nodes</a> <v>n</v> <v>x</v> <a s=57>/\</a> <m c=4>&amp;</m>1 <m c=1>&lt;</m> <v>r</v> <a s=57>/\</a>
+     <m c=4>&amp;</m>0 <m c=1>&lt;</m> <v>d</v> <a s=57>/\</a> <m c=4>&amp;</m>2 <m c=5>*</m> <v>d</v> <m c=10>&lt;=</m> <a s=35>inv</a>(<m c=4>&amp;</m><v>n</v>) <a s=57>/\</a> (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=4>&amp;</m>2 <m c=5>*</m> <v>d</v> <m c=1>&lt;</m> <m c=9>abs</m>(<v>x</v> <v>i</v>)) <a s=57>/\</a>
+     (forall <v>w</v>. <a s=60>norm</a> <v>w</v> <m c=1>&lt;</m> <v>r</v> <a s=53>==&gt;</a> <v>B</v> <a s=55>complex_differentiable</a> <a s=56>at</a> <v>w</v>) <a s=57>/\</a>
+     (forall <v>w</v>. (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<v>w</v> = <a s=14>Cx</a>(<v>x</v> <v>i</v>))) <a s=53>==&gt;</a> <v>f</v> <a s=55>complex_differentiable</a> <a s=56>at</a> <v>w</v>) <a s=57>/\</a>
+     (forall <v>w</v>. <a s=60>norm</a> <v>w</v> <m c=1>&lt;</m> <v>r</v> <a s=57>/\</a> (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<v>w</v> = <a s=14>Cx</a>(<v>x</v> <v>i</v>))) <a s=53>==&gt;</a> <v>B</v> <v>w</v> <m c=5>*</m> <v>f</v> <v>w</v> = <v>w</v> <m c=6>pow</m> <v>D</v>) <a s=57>/\</a>
+     (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <v>B</v>(<a s=14>Cx</a>(<v>x</v> <v>i</v>)) = <a s=14>Cx</a>(<m c=4>&amp;</m>0))
+     <a s=53>==&gt;</a> exists <v>r'</v>. <m c=4>&amp;</m>1 <m c=1>&lt;</m> <v>r'</v> <a s=57>/\</a>
+              <a s=49>rp_hol_h</a> <v>n</v> <v>D</v> <v>d</v> <v>B</v> <v>f</v> <a s=71>holomorphic_on</a> <a s=72>ball</a>(<a s=14>Cx</a>(<m c=4>&amp;</m>0),<v>r'</v>) <a s=57>/\</a>
+              (forall <v>z</v>. <a s=60>norm</a> <v>z</v> <m c=1>&lt;</m> <v>r'</v> <a s=57>/\</a> <m c=4>&amp;</m>0 <m c=10>&lt;=</m> <a s=50>Re</a> <v>z</v>
+                   <a s=53>==&gt;</a> <a s=49>rp_hol_h</a> <v>n</v> <v>D</v> <v>d</v> <v>B</v> <v>f</v> <v>z</v> = <a s=45>rp_hol_G</a> <v>n</v> <v>D</v> <v>d</v> (<m c=4>&amp;</m>1) <v>B</v> <v>f</v> <v>z</v>) <a s=57>/\</a>
+              (forall <v>z</v>. <a s=60>norm</a> <v>z</v> <m c=1>&lt;</m> <v>r'</v> <a s=57>/\</a> <a s=50>Re</a> <v>z</v> <m c=10>&lt;=</m> <m c=4>&amp;</m>0
+                   <a s=53>==&gt;</a> <a s=49>rp_hol_h</a> <v>n</v> <v>D</v> <v>d</v> <v>B</v> <v>f</v> <v>z</v> = <a s=45>rp_hol_G</a> <v>n</v> <v>D</v> <v>d</v> (<m c=7>--</m>(<m c=4>&amp;</m>1)) <v>B</v> <v>f</v> <v>z</v>) <a s=57>/\</a>
+              (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=49>rp_hol_h</a> <v>n</v> <v>D</v> <v>d</v> <v>B</v> <v>f</v> (<a s=14>Cx</a>(<v>x</v> <v>i</v>)) = <a s=14>Cx</a>(<a s=73>rp_hval</a> <v>D</v> (<v>x</v> <v>i</v>)))`</t>;;
+
+<c>(* rp_hol_glb_: bound of the local formulas on the unit circle *)</c>
+<k>let</k> <d s=74>RP_HOL_GLB_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=75>RP_HOL_GLB_STMT</d> &lt;=&gt;
+   forall <v>n</v> <v>D</v> <v>x</v> <v>d</v> <v>s</v> (<v>B</v>:<a s=29>complex</a>-&gt;<a s=29>complex</a>) (<v>f</v>:<a s=29>complex</a>-&gt;<a s=29>complex</a>) <v>z</v>.
+     48 <m c=10>&lt;=</m> <v>n</v> <a s=57>/\</a> <m c=4>&amp;</m>0 <m c=1>&lt;</m> <v>d</v> <a s=57>/\</a> <m c=4>&amp;</m>2 <m c=5>*</m> <v>d</v> <m c=10>&lt;=</m> <a s=35>inv</a>(<m c=4>&amp;</m><v>n</v>) <a s=57>/\</a>
+     (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=4>&amp;</m>2 <m c=5>*</m> <v>d</v> <m c=1>&lt;</m> <m c=9>abs</m>(<v>x</v> <v>i</v>)) <a s=57>/\</a> (<v>s</v> = <m c=4>&amp;</m>1 <a s=64>\/</a> <v>s</v> = <m c=7>--</m>(<m c=4>&amp;</m>1)) <a s=57>/\</a>
+     (forall <v>w</v>. (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <a s=54>~</a>(<v>w</v> = <a s=14>Cx</a>(<v>x</v> <v>i</v>))) <a s=53>==&gt;</a> <v>f</v> <a s=55>complex_differentiable</a> <a s=56>at</a> <v>w</v>) <a s=57>/\</a>
+     (forall <v>w</v>. <a s=60>norm</a>(<v>w</v> <m c=2>-</m> <a s=47>ii</a>) <m c=10>&lt;=</m> <m c=4>&amp;</m>3 <m c=3>/</m> <m c=4>&amp;</m><v>n</v> <a s=64>\/</a> <a s=60>norm</a>(<v>w</v> <m c=8>+</m> <a s=47>ii</a>) <m c=10>&lt;=</m> <m c=4>&amp;</m>3 <m c=3>/</m> <m c=4>&amp;</m><v>n</v>
+          <a s=53>==&gt;</a> <a s=60>norm</a>(<v>f</v> <v>w</v>) <m c=10>&lt;=</m> <a s=65>exp</a>(<m c=4>&amp;</m>12)) <a s=57>/\</a>
+     (forall <v>w</v>. <m c=9>abs</m>(<a s=50>Re</a> <v>w</v>) <m c=10>&lt;=</m> <v>d</v> <a s=57>/\</a> <m c=9>abs</m>(<a s=68>Im</a> <v>w</v>) <m c=10>&lt;=</m> <m c=4>&amp;</m>1 <m c=2>-</m> <a s=35>inv</a>(<m c=4>&amp;</m><v>n</v>) <a s=53>==&gt;</a> <a s=60>norm</a>(<v>f</v> <v>w</v>) <m c=10>&lt;=</m> <a s=65>exp</a>(<m c=4>&amp;</m>12)) <a s=57>/\</a>
+     <a s=60>norm</a> <v>z</v> = <m c=4>&amp;</m>1 <a s=57>/\</a> <m c=4>&amp;</m>0 <m c=10>&lt;=</m> <v>s</v> <m c=5>*</m> <a s=50>Re</a> <v>z</v> <a s=57>/\</a> <a s=60>norm</a>(<v>B</v> <v>z</v>) <m c=10>&lt;=</m> <m c=4>&amp;</m>1
+     <a s=53>==&gt;</a> <a s=60>norm</a>(<a s=45>rp_hol_G</a> <v>n</v> <v>D</v> <v>d</v> <v>s</v> <v>B</v> <v>f</v> <v>z</v>) <m c=10>&lt;=</m> <a s=76>rp_K0</a> <m c=5>*</m> <m c=4>&amp;</m><v>n</v>`</t>;;
+
+<c>(* rp_hol_ck_: Step 2, Cauchy formula on the circle + AM-GM *)</c>
+<k>let</k> <d s=77>RP_HOL_CK_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=78>RP_HOL_CK_STMT</d> &lt;=&gt;
+   forall <v>n</v> (<v>x</v>:num-&gt;<a s=5>real</a>) (<v>hv</v>:num-&gt;<a s=5>real</a>) (<v>h</v>:<a s=29>complex</a>-&gt;<a s=29>complex</a>) <v>M</v> (<v>a</v>:num-&gt;<a s=5>real</a>).
+     (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <m c=9>abs</m>(<v>x</v> <v>i</v>) <m c=1>&lt;</m> <m c=4>&amp;</m>1) <a s=57>/\</a>
+     <v>h</v> <a s=79>continuous_on</a> <a s=80>cball</a>(<a s=14>Cx</a>(<m c=4>&amp;</m>0),<m c=4>&amp;</m>1) <a s=57>/\</a> <v>h</v> <a s=71>holomorphic_on</a> <a s=72>ball</a>(<a s=14>Cx</a>(<m c=4>&amp;</m>0),<m c=4>&amp;</m>1) <a s=57>/\</a>
+     (forall <v>i</v>. <v>i</v> <m c=1>&lt;</m> <v>n</v> <a s=53>==&gt;</a> <v>h</v>(<a s=14>Cx</a>(<v>x</v> <v>i</v>)) = <a s=14>Cx</a>(<v>hv</v> <v>i</v>)) <a s=57>/\</a>
+     (forall <v>z</v>. <a s=60>norm</a> <v>z</v> = <m c=4>&amp;</m>1 <a s=53>==&gt;</a> <a s=60>norm</a>(<v>h</v> <v>z</v>) <m c=10>&lt;=</m> <v>M</v>)
+     <a s=53>==&gt;</a> <a s=67>sum</a> {i | i <m c=1>&lt;</m> <v>n</v>}
+           (\<v>i</v>. <a s=67>sum</a> {j | j <m c=1>&lt;</m> <v>n</v>}
+                  (\<v>j</v>. <v>a</v> <v>i</v> <m c=5>*</m> <v>a</v> <v>j</v> <m c=5>*</m> <v>hv</v> <v>i</v> <m c=5>*</m> <v>hv</v> <v>j</v> <m c=3>/</m> (<m c=4>&amp;</m>1 <m c=2>-</m> <v>x</v> <v>i</v> <m c=5>*</m> <v>x</v> <v>j</v>))) <m c=10>&lt;=</m>
+         <v>M</v> <m c=6>pow</m> 2 <m c=5>*</m>
+         <a s=67>sum</a> {i | i <m c=1>&lt;</m> <v>n</v>}
+           (\<v>i</v>. <a s=67>sum</a> {j | j <m c=1>&lt;</m> <v>n</v>} (\<v>j</v>. <v>a</v> <v>i</v> <m c=5>*</m> <v>a</v> <v>j</v> <m c=3>/</m> (<m c=4>&amp;</m>1 <m c=2>-</m> <v>x</v> <v>i</v> <m c=5>*</m> <v>x</v> <v>j</v>)))`</t>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[87,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[133,"../../hol-light/Multivariate/cauchy.ml.html"],[148,"../../hol-light/Multivariate/paths.ml.html"],[185,"../../hol-light/iterate.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[158,"../../hol-light/bool.ml.html"],[132,"../../hol-light/Multivariate/canal.ml.html"],[151,"../../hol-light/Multivariate/topology.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[75,"catalan_rp_defs.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,575,19],[3,150,27],[1,11,11],[4,1556,379],[4,1915,380],[5,78,565],[6,1767,256],[7,278,274],[5,122,571],[6,1764,255],[7,842,281],[8,2662,1254],[4,44,371],[6,1783,261],[4,62,375],[5,87,568],[6,397,242],[5,130,572],[7,146,271],[4,54,373],[1,15,1],[1,16,12],[5,173,577],[6,1779,260],[4,65,376],[1,23,2],[1,24,13],[4,41,370],[5,95,569],[8,2656,1252],[5,105,570],[7,49,270],[8,2659,1253],[4,58,374],[1,35,3],[1,36,14],[9,378,536],[10,1973,1081],[1,40,4],[1,41,15],[8,1229,1245],[11,19,341],[1,45,5],[1,46,16],[12,1182,781],[4,47,372],[1,51,6],[1,52,17],[4,31,368],[1,61,7],[1,62,18],[13,159,69],[13,429,74],[14,960,382],[15,2888,2530],[13,98,68],[5,142,573],[6,1776,259],[8,411,1243],[5,75,564],[7,274,273],[16,44795,2797],[13,373,72],[12,451,777],[17,29,36],[11,2070,351],[4,34,369],[1,86,8],[1,87,19],[14,971,385],[15,427,2519],[17,110,46],[1,104,9],[1,105,20],[17,106,45],[1,117,10],[1,118,21],[15,6521,2543],[15,438,2520]];window.HOLDOC_SETS=[[2,3],[7,8,9],[10,11,12,13],[15,16],[17,18],[19,20,21],[24,25,26],[30,31],[32,33,34],[58,59],[61,62,63]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

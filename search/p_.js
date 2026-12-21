@@ -1,0 +1,1 @@
+HOLDOC.shard("p_",[["p","p","value","hol-light/hol_loader.ml.html#L51","HOL Light: hol_loader.ml"],["p","p","value","hol-light/tactics.ml.html#L988","HOL Light: tactics.ml"],["P_HULL","P_HULL","theorem","hol-light/Multivariate/misc.ml.html#L583","HOL Light: Multivariate/misc.ml"]]);

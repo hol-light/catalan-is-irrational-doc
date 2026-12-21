@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_cert_final.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_cert_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_cert_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-value"><a href="#L10" title="RP_CERT1_THM">RP_CERT1_THM</a></li>
+<li class="k-value"><a href="#L11" title="RP_CERT2_THM">RP_CERT2_THM</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_cert_c1.ml.html">src/catalan_rp_cert_c1.ml</a></li><li><a href="catalan_rp_cert_c2.ml.html">src/catalan_rp_cert_c2.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_rp_final.ml.html">src/catalan_rp_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="13"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CERT part, final file:                                                    *)</c>
+<c>(*   RP_CERT1_THM : |- RP_CERT1_STMT   (kappa = 1, src/catalan_rp_cert_c1.ml) *)</c>
+<c>(*   RP_CERT2_THM : |- RP_CERT2_STMT   (kappa = 2, src/catalan_rp_cert_c2.ml) *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_cert_c1.ml.html"><g>"src/catalan_rp_cert_c1.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_cert_c2.ml.html"><g>"src/catalan_rp_cert_c2.ml"</g></a>;;
+
+<k>let</k> <d s=1>RP_CERT1_THM</d> = (<m c=0>RP_CERT1_THM</m> : thm);;
+<k>let</k> <d s=3>RP_CERT2_THM</d> = (<m c=1>RP_CERT2_THM</m> : thm);;
+<k>if</k> <a s=5>concl</a> <m c=0>RP_CERT1_THM</m> &lt;&gt; <t>`<a s=6>RP_CERT1_STMT</a>`</t> || <a s=7>hyp</a> <m c=0>RP_CERT1_THM</m> &lt;&gt; [] <k>then</k> failwith <g>"RP_CERT1_THM"</g>;;
+<k>if</k> <a s=5>concl</a> <m c=1>RP_CERT2_THM</m> &lt;&gt; <t>`<a s=8>RP_CERT2_STMT</a>`</t> || <a s=7>hyp</a> <m c=1>RP_CERT2_THM</m> &lt;&gt; [] <k>then</k> failwith <g>"RP_CERT2_THM"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[69,""],[61,"catalan_rp_cert_c1.ml.html"],[62,"catalan_rp_cert_c2.ml.html"],[170,"../../hol-light/fusion.ml.html"],[75,"catalan_rp_defs.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,47,11],[1,11,1],[3,41,11],[4,492,52],[5,270,64],[4,490,51],[5,262,63]];window.HOLDOC_SETS=[[1,2],[3,4]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

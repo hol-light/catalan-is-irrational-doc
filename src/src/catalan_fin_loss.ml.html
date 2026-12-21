@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_fin_loss.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_fin_loss.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_fin_loss.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-theorem"><a href="#L5" title="FIN_LOSS_NAT">FIN_LOSS_NAT</a></li>
+<li class="k-theorem"><a href="#L23" title="FIN_DFUN_REAL">FIN_DFUN_REAL</a></li>
+<li class="k-theorem"><a href="#L41" title="FIN_LOSS_LE_DFUN">FIN_LOSS_LE_DFUN</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_fin_base.ml.html">src/catalan_fin_base.ml</a></li><li><a href="catalan_fin_pnt.ml.html">src/catalan_fin_pnt.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_fin_final.ml.html">src/catalan_fin_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="46"></pre><pre class="src"><c>(* fin_loss N p &lt;= N * fin_dfun(p / N) *)</c>
+<a s=0>needs</a> <a href="catalan_fin_base.ml.html"><g>"src/catalan_fin_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_fin_pnt.ml.html"><g>"src/catalan_fin_pnt.ml"</g></a>;;
+
+<k>let</k> <d s=1>FIN_LOSS_NAT</d> = <a s=2>prove</a>
+ (<t>`forall <v>N</v> <v>p</v>. <v>p</v> <m c=0>&lt;=</m> 65 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a>
+  (<v>p</v> <m c=0>&lt;=</m> 25 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=0>&lt;=</m> 96 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (25 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> 29 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=2>+</m> 2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 146 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (29 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> 2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 65 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=0>&lt;=</m> 88 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (65 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> 2 <m c=1>*</m> <v>p</v> <a s=11>/\</a> 2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 69 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=2>+</m> 2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 153 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (69 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> 2 <m c=1>*</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> 40 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=2>+</m> 4 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 222 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (40 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> 58 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=2>+</m> 3 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 182 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (58 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> 59 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=2>+</m> 2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> 124 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (59 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=9>==&gt;</a> <a s=10>fin_loss</a> <v>N</v> <v>p</v> <m c=2>+</m> <v>p</v> <m c=0>&lt;=</m> 65 <m c=1>*</m> <v>N</v>)`</t>,
+  <a s=15>REPEAT</a> <a s=16>GEN_TAC</a> <a s=17>THEN</a> <a s=18>DISCH_TAC</a> <a s=17>THEN</a>
+  <a s=19>REWRITE_TAC</a>[<a s=20>fin_loss</a>; <a s=21>LET_DEF</a>; <a s=22>LET_END_DEF</a>] <a s=17>THEN</a>
+  <a s=15>REPEAT</a> <a s=23>CONJ_TAC</a> <a s=17>THEN</a> <a s=18>DISCH_TAC</a> <a s=17>THEN</a>
+  <a s=24>ASM_CASES_TAC</a> <t>`2 <m c=1>*</m> p <m c=0>&lt;=</m> 65 <m c=1>*</m> N`</t> <a s=17>THEN</a> <a s=25>ASM_REWRITE_TAC</a>[] <a s=17>THEN</a>
+  <a s=19>REWRITE_TAC</a>[<a s=26>MIN</a>; <a s=27>MAX</a>] <a s=17>THEN</a> <a s=15>REPEAT</a> <a s=28>COND_CASES_TAC</a> <a s=17>THEN</a> <a s=29>ASM_ARITH_TAC</a>);;
+
+
+
+<k>let</k> <d s=30>FIN_DFUN_REAL</d> = <a s=2>prove</a>
+ (<t>`forall <v>N</v> <v>p</v> <v>l</v>. <m c=3>&amp;</m>0 <m c=4>&lt;</m> <v>N</v> <a s=11>/\</a> <m c=3>&amp;</m>0 <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>65 <m c=1>*</m> <v>N</v> <a s=11>/\</a>
+  (<v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>25 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>96 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>25 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>29 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=2>+</m> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>146 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>29 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>65 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>88 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>65 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <a s=11>/\</a> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>69 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=2>+</m> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>153 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>69 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>40 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=2>+</m> <m c=3>&amp;</m>4 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>222 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>40 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>58 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=2>+</m> <m c=3>&amp;</m>3 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>182 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>58 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>59 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <v>l</v> <m c=2>+</m> <m c=3>&amp;</m>2 <m c=1>*</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>124 <m c=1>*</m> <v>N</v>) <a s=11>/\</a>
+  (<m c=3>&amp;</m>59 <m c=1>*</m> <v>N</v> <m c=0>&lt;=</m> <v>p</v> <a s=9>==&gt;</a> <v>l</v> <m c=2>+</m> <v>p</v> <m c=0>&lt;=</m> <m c=3>&amp;</m>65 <m c=1>*</m> <v>N</v>)
+  <a s=9>==&gt;</a> <v>l</v> <m c=0>&lt;=</m> <v>N</v> <m c=1>*</m> <a s=36>fin_dfun</a>(<v>p</v> <m c=5>/</m> <v>N</v>)`</t>,
+  <a s=15>REPEAT</a> <a s=16>GEN_TAC</a> <a s=17>THEN</a> <a s=39>STRIP_TAC</a> <a s=17>THEN</a>
+  <a s=19>REWRITE_TAC</a>[<a s=40>fin_dfun</a>] <a s=17>THEN</a> <a s=41>ASM_SIMP_TAC</a>[<a s=42>REAL_LE_LDIV_EQ</a>] <a s=17>THEN</a>
+  <a s=15>REPEAT</a> <a s=28>COND_CASES_TAC</a> <a s=17>THEN</a>
+  <a s=41>ASM_SIMP_TAC</a>[<a s=43>REAL_FIELD</a> <t>`<m c=3>&amp;</m>0 <m c=4>&lt;</m> n <a s=9>==&gt;</a> n <m c=1>*</m> (a <m c=6>-</m> b <m c=1>*</m> p <m c=5>/</m> n) = a <m c=1>*</m> n <m c=6>-</m> b <m c=1>*</m> p`</t>;
+               <a s=43>REAL_FIELD</a> <t>`<m c=3>&amp;</m>0 <m c=4>&lt;</m> n <a s=9>==&gt;</a> n <m c=1>*</m> (a <m c=6>-</m> p <m c=5>/</m> n) = a <m c=1>*</m> n <m c=6>-</m> p`</t>] <a s=17>THEN</a>
+  <a s=48>ASM_REAL_ARITH_TAC</a>);;
+
+<k>let</k> <d s=49>FIN_LOSS_LE_DFUN</d> = <a s=2>prove</a>
+ (<t>`forall <v>N</v> <v>p</v>. 1 <m c=0>&lt;=</m> <v>N</v> <a s=11>/\</a> <v>p</v> <m c=0>&lt;=</m> 65 <m c=1>*</m> <v>N</v> <a s=9>==&gt;</a> <m c=3>&amp;</m>(<a s=10>fin_loss</a> <v>N</v> <v>p</v>) <m c=0>&lt;=</m> <m c=3>&amp;</m><v>N</v> <m c=1>*</m> <a s=36>fin_dfun</a>(<m c=3>&amp;</m><v>p</v> <m c=5>/</m> <m c=3>&amp;</m><v>N</v>)`</t>,
+  <a s=15>REPEAT</a> <a s=39>STRIP_TAC</a> <a s=17>THEN</a> <a s=50>MATCH_MP_TAC</a> <a s=30>FIN_DFUN_REAL</a> <a s=17>THEN</a>
+  <a s=51>MP_TAC</a>(<a s=52>SPECL</a> [<t>`N:num`</t>; <t>`p:num`</t>] <a s=1>FIN_LOSS_NAT</a>) <a s=17>THEN</a> <a s=25>ASM_REWRITE_TAC</a>[] <a s=17>THEN</a>
+  <a s=19>REWRITE_TAC</a>[<a s=53>REAL_OF_NUM_LE</a>; <a s=54>REAL_OF_NUM_MUL</a>; <a s=55>REAL_OF_NUM_ADD</a>; <a s=56>REAL_OF_NUM_LT</a>] <a s=17>THEN</a>
+  <a s=39>STRIP_TAC</a> <a s=17>THEN</a> <a s=25>ASM_REWRITE_TAC</a>[<a s=57>LE_0</a>] <a s=17>THEN</a> <a s=29>ASM_ARITH_TAC</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[17,""],[210,"../../hol-light/tactics.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[158,"../../hol-light/bool.ml.html"],[4,"catalan_fin_base.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[207,"../../hol-light/simp.ml.html"],[196,"../../hol-light/pair.ml.html"],[164,"../../hol-light/class.ml.html"],[203,"../../hol-light/realax.ml.html"],[18,"catalan_fin_pnt.ml.html"],[201,"../../hol-light/real.ml.html"],[161,"../../hol-light/calc_rat.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,5,0],[2,907,115],[3,75,564],[4,274,273],[5,44795,2797],[3,130,572],[4,146,271],[6,54,373],[7,159,69],[8,675,71],[7,98,68],[3,105,570],[4,49,270],[9,2659,1253],[2,183,16],[2,518,65],[2,134,8],[2,432,57],[10,666,55],[8,674,64],[11,17,0],[11,20,1],[2,538,67],[12,165,18],[10,675,59],[4,294,50],[4,291,49],[12,405,56],[3,2192,494],[1,23,1],[3,87,568],[13,397,242],[3,78,565],[13,1767,256],[4,278,274],[14,14,20],[13,1783,261],[6,62,375],[2,688,89],[14,13,0],[10,738,76],[15,917,185],[16,645,47],[3,122,571],[13,1764,255],[4,842,281],[9,2662,1254],[16,617,43],[1,41,2],[2,582,73],[2,446,58],[7,263,32],[13,1726,222],[13,1726,224],[13,1726,223],[15,17,0],[4,322,55]];window.HOLDOC_SETS=[[3,4,5],[6,7,8],[12,13,14],[31,32],[33,34,35],[37,38],[44,45,46,47]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+HOLDOC.shard("f_",[["F","F","constant","hol-light/bool.ml.html#L426","HOL Light: bool.ml"],["F_DEF","F_DEF","definition","hol-light/bool.ml.html#L425","HOL Light: bool.ml"],["F_F","F_F","value","hol-light/lib.ml.html#L30","HOL Light: lib.ml"]]);

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>tools/rp_cert/rp_cert_dump.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../../static/style.css">
+</head>
+<body data-root="../../..">
+<header>
+<a class="home" href="../../../index.html">catalan-is-irrational</a>
+<span class="path">tools/rp_cert/rp_cert_dump.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/tools/rp_cert/rp_cert_dump.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-value"><a href="#L3" title="time_it">time_it</a></li>
+<li class="k-term"><a href="#L4" title="x">x</a></li>
+<li class="k-value"><a href="#L5" title="dump">dump</a></li>
+<li class="k-value"><a href="#L9" title="xd">xd</a></li>
+<li class="k-value"><a href="#L13" title="yd">yd</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../src/catalan_rp_cert_check.ml.html">src/catalan_rp_cert_check.ml</a></li><li><a href="../../src/catalan_rp_cert_data.ml.html">src/catalan_rp_cert_data.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="20"></pre><pre class="src"><a s=0>needs</a> <a href="../../src/catalan_rp_cert_check.ml.html"><g>"src/catalan_rp_cert_check.ml"</g></a>;;
+<a s=0>needs</a> <a href="../../src/catalan_rp_cert_data.ml.html"><g>"src/catalan_rp_cert_data.ml"</g></a>;;
+<k>let</k> <d s=1>time_it</d> name f x = <k>let</k> t0 = Sys.time() <k>in</k> <k>let</k> r = <a href="#L3">f</a> <a href="#L3">x</a> <k>in</k> Printf.printf <g>"TIMING %s %f\n%!"</g> <a href="#L3">name</a> (Sys.time() -. <a href="#L3">t0</a>); <a href="#L3">r</a>;;
+<k>let</k> <d s=2>x</d> = <t>`x:<a s=3>real</a>`</t>;;
+<k>let</k> <d s=4>dump</d> name a q s =
+  <k>let</k> oc = open_out (<g>"tools/rp_cert/dump_"</g> ^ <a href="#L5">name</a> ^ <g>".txt"</g>) <k>in</k>
+  <k>let</k> pr l = String.concat <g>" "</g> (<a s=5>map</a> <a s=6>string_of_num</a> (<a s=7>rp_cert_eng_of_hol_list</a> <a href="#L7">l</a>)) <k>in</k>
+  Printf.fprintf <a href="#L6">oc</a> <g>"%s\n%s\n%s\n"</g> (<a href="#L7">pr</a> <a href="#L5">a</a>) (<a href="#L7">pr</a> <a href="#L5">q</a>) (<a s=6>string_of_num</a> (<a s=8>rat_of_term</a> <a href="#L5">s</a>)); close_out <a href="#L6">oc</a>;;
+<k>let</k> <d s=9>xd</d> c (k,l,lp,tp,lv,tv) =
+  <k>let</k> xth = <a s=10>ISPECL</a> [<a href="#L9">k</a>;<a href="#L9">l</a>;<a href="#L9">lp</a>;<a href="#L9">tp</a>;<a href="#L9">lv</a>;<a href="#L9">tv</a>;<a s=2>x</a>] <a s=11>RP_CERT_GLUE_X_DERIV</a> <k>in</k>
+  <k>let</k> a,q,s,ds,th = <a s=1>time_it</a> (<g>"setupX"</g>^<a href="#L9">c</a>) (<a s=12>rp_cert_chk_deriv_setup</a> <a s=2>x</a>) <a href="#L10">xth</a> <k>in</k>
+  <a s=4>dump</a> (<g>"c"</g>^<a href="#L9">c</a>^<g>"x"</g>) <a href="#L11">a</a> q s;;
+<k>let</k> <d s=13>yd</d> c (lv,tv) =
+  <k>let</k> yth = <a s=14>INST</a> [<a s=2>x</a>,<t>`s:<a s=3>real</a>`</t>] (<a s=10>ISPECL</a> [<a href="#L13">lv</a>;<a href="#L13">tv</a>;<t>`s:<a s=3>real</a>`</t>] <a s=15>RP_CERT_GLUE_Y_DERIV</a>) <k>in</k>
+  <k>let</k> a,q,s,ds,th = <a s=1>time_it</a> (<g>"setupY"</g>^<a href="#L13">c</a>) (<a s=12>rp_cert_chk_deriv_setup</a> <a s=2>x</a>) <a href="#L14">yth</a> <k>in</k>
+  <a s=4>dump</a> (<g>"c"</g>^<a href="#L13">c</a>^<g>"y"</g>) <a href="#L15">a</a> q s;;
+<a s=9>xd</a> <g>"1"</g> (<a s=16>rp_cert_c1_kappa</a>, <a s=17>rp_cert_c1_lam</a>, <a s=18>rp_cert_c1_lp</a>, <a s=19>rp_cert_c1_tp</a>, <a s=20>rp_cert_c1_lv</a>, <a s=21>rp_cert_c1_tv</a>);;
+<a s=13>yd</a> <g>"1"</g> (<a s=20>rp_cert_c1_lv</a>, <a s=21>rp_cert_c1_tv</a>);;
+<a s=9>xd</a> <g>"2"</g> (<a s=22>rp_cert_c2_kappa</a>, <a s=23>rp_cert_c2_lam</a>, <a s=24>rp_cert_c2_lp</a>, <a s=25>rp_cert_c2_tp</a>, <a s=26>rp_cert_c2_lv</a>, <a s=27>rp_cert_c2_tv</a>);;
+<a s=13>yd</a> <g>"2"</g> (<a s=26>rp_cert_c2_lv</a>, <a s=27>rp_cert_c2_tv</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../../hol-light/hol_loader.ml.html"],[114,""],[134,"../../../hol-light/Multivariate/complex_algebra.ml.html"],[186,"../../../hol-light/lib.ml.html"],[157,"../../../hol-light/bignum_zarith.ml.html"],[68,"../../src/catalan_rp_cert_engine.ml.html"],[159,"../../../hol-light/calc_int.ml.html"],[158,"../../../hol-light/bool.ml.html"],[70,"../../src/catalan_rp_cert_glue.ml.html"],[65,"../../src/catalan_rp_cert_check.ml.html"],[170,"../../../hol-light/fusion.ml.html"],[67,"../../src/catalan_rp_cert_data.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,3,0],[1,4,1],[2,1556,379],[1,5,2],[3,48,12],[4,88,28],[5,26,8],[6,46,4],[1,9,3],[7,294,36],[8,61,2],[9,449,36],[1,13,4],[10,563,61],[8,89,3],[11,4,0],[11,5,1],[11,6,2],[11,7,3],[11,8,4],[11,9,5],[11,11,6],[11,12,7],[11,13,8],[11,14,9],[11,20,10],[11,21,11]];window.HOLDOC_SETS=[];</script>
+<script src="../../../static/app.js"></script>
+</body>
+</html>

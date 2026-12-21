@@ -1,0 +1,1 @@
+HOLDOC.shard("iw",[["IWASAWA_LEMMA","IWASAWA_LEMMA","theorem","hol-light/Library/grouptheory.ml.html#L18826","HOL Light: Library/grouptheory.ml"],["IWASAWA_SIMPLE","IWASAWA_SIMPLE","theorem","hol-light/Library/grouptheory.ml.html#L19004","HOL Light: Library/grouptheory.ml"]]);

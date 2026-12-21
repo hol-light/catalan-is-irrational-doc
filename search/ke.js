@@ -1,0 +1,1 @@
+HOLDOC.shard("ke",[["KERNEL_MATRIX_INV","KERNEL_MATRIX_INV","theorem","hol-light/Multivariate/vectors.ml.html#L9189","HOL Light: Multivariate/vectors.ml"],["key_of","Compute.key_of","value","hol-light/compute.ml.html#L304","HOL Light: compute.ml"],["keys","Metis_prover.Pmap.keys","value","hol-light/metis.ml.html#L1494","HOL Light: metis.ml"]]);

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_components.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_components.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_components.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (9)</summary><ul class="outline"><li class="k-definition"><a href="#L15" title="CAT_RATIONALITY">CAT_RATIONALITY</a></li>
+<li class="k-constant"><a href="#L16" title="CAT_RATIONALITY">CAT_RATIONALITY</a></li>
+<li class="k-definition"><a href="#L19" title="CAT_FINITE_PLACE">CAT_FINITE_PLACE</a></li>
+<li class="k-constant"><a href="#L20" title="CAT_FINITE_PLACE">CAT_FINITE_PLACE</a></li>
+<li class="k-definition"><a href="#L25" title="CAT_NONVANISHING">CAT_NONVANISHING</a></li>
+<li class="k-constant"><a href="#L26" title="CAT_NONVANISHING">CAT_NONVANISHING</a></li>
+<li class="k-definition"><a href="#L30" title="CAT_REAL_PLACE">CAT_REAL_PLACE</a></li>
+<li class="k-constant"><a href="#L31" title="CAT_REAL_PLACE">CAT_REAL_PLACE</a></li>
+<li class="k-theorem"><a href="#L35" title="CATALAN_FROM_COMPONENTS">CATALAN_FROM_COMPONENTS</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_defs.ml.html">src/catalan_defs.ml</a></li></ul></details>
+<details><summary>Loaded by (6)</summary><ul><li><a href="catalan_fin_asm.ml.html">src/catalan_fin_asm.ml</a></li><li><a href="catalan_main.ml.html">src/catalan_main.ml</a></li><li><a href="catalan_nv_assemble.ml.html">src/catalan_nv_assemble.ml</a></li><li><a href="catalan_nv_final.ml.html">src/catalan_nv_final.ml</a></li><li><a href="catalan_rat_final.ml.html">src/catalan_rat_final.ml</a></li><li><a href="catalan_rp_defs.ml.html">src/catalan_rp_defs.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="60"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* The four components of the proof and their assembly (paper, Section 8).   *)</c>
+<c>(*                                                                           *)</c>
+<c>(*  CAT_RATIONALITY   Proposition 2.1: with z = G, the rational formula     *)</c>
+<c>(*                    cat_detq equals the integral determinant cat_det.     *)</c>
+<c>(*  CAT_FINITE_PLACE  Proposition 3.4 (with Proposition 2.2): for every     *)</c>
+<c>(*                    rational z, the product formula lower bound.          *)</c>
+<c>(*  CAT_NONVANISHING  Proposition 4.1: for every rational z, cat_detq z p   *)</c>
+<c>(*                    is nonzero at every sufficiently large prime p.       *)</c>
+<c>(*  CAT_REAL_PLACE    Proposition 7.1: the real-place upper bound.          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_defs.ml.html"><g>"src/catalan_defs.ml"</g></a>;;
+
+<k>let</k> <d s=1>CAT_RATIONALITY</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>CAT_RATIONALITY</d> &lt;=&gt;
+    forall <v>N</v>. 1 <m c=1>&lt;=</m> <v>N</v> <a s=8>==&gt;</a> <a s=9>cat_detq</a> <a s=10>catalan_constant</a> <v>N</v> = <a s=11>cat_det</a> <v>N</v>`</t>;;
+
+<k>let</k> <d s=12>CAT_FINITE_PLACE</d> = <m c=0>new_definition</m>
+ <t>`<d s=13>CAT_FINITE_PLACE</d> &lt;=&gt;
+    forall <v>z</v>. <a s=14>rational</a> <v>z</v>
+        <a s=8>==&gt;</a> exists <v>N0</v>. forall <v>N</v>. <v>N0</v> <m c=1>&lt;=</m> <v>N</v> <a s=15>/\</a> <a s=16>~</a>(<a s=9>cat_detq</a> <v>z</v> <v>N</v> = <m c=2>&amp;</m>0)
+                     <a s=8>==&gt;</a> <m c=3>--</m>(<m c=2>&amp;</m>229084 <m c=4>/</m> <m c=2>&amp;</m>100000) <m c=5>&lt;</m> <a s=26>cat_nlog</a> <v>N</v> (<a s=9>cat_detq</a> <v>z</v> <v>N</v>)`</t>;;
+
+<k>let</k> <d s=27>CAT_NONVANISHING</d> = <m c=0>new_definition</m>
+ <t>`<d s=28>CAT_NONVANISHING</d> &lt;=&gt;
+    forall <v>z</v>. <a s=14>rational</a> <v>z</v>
+        <a s=8>==&gt;</a> exists <v>P0</v>. forall <v>p</v>. <a s=29>prime</a> <v>p</v> <a s=15>/\</a> <v>P0</v> <m c=1>&lt;=</m> <v>p</v> <a s=8>==&gt;</a> <a s=16>~</a>(<a s=9>cat_detq</a> <v>z</v> <v>p</v> = <m c=2>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=30>CAT_REAL_PLACE</d> = <m c=0>new_definition</m>
+ <t>`<d s=31>CAT_REAL_PLACE</d> &lt;=&gt;
+    exists <v>N0</v>. forall <v>N</v>. <v>N0</v> <m c=1>&lt;=</m> <v>N</v> <a s=15>/\</a> <a s=16>~</a>(<a s=11>cat_det</a> <v>N</v> = <m c=2>&amp;</m>0)
+             <a s=8>==&gt;</a> <a s=26>cat_nlog</a> <v>N</v> (<a s=11>cat_det</a> <v>N</v>) <m c=5>&lt;</m> <m c=3>--</m>(<m c=2>&amp;</m>22909 <m c=4>/</m> <m c=2>&amp;</m>10000)`</t>;;
+
+<k>let</k> <d s=32>CATALAN_FROM_COMPONENTS</d> = <a s=33>prove</a>
+ (<t>`<a s=4>CAT_RATIONALITY</a> <a s=15>/\</a> <a s=13>CAT_FINITE_PLACE</a> <a s=15>/\</a> <a s=28>CAT_NONVANISHING</a> <a s=15>/\</a> <a s=31>CAT_REAL_PLACE</a>
+   <a s=8>==&gt;</a> <a s=34>CATALAN_IRRATIONAL_STATEMENT</a>`</t>,
+  <a s=35>REWRITE_TAC</a>[<a s=1>CAT_RATIONALITY</a>; <a s=12>CAT_FINITE_PLACE</a>; <a s=27>CAT_NONVANISHING</a>;
+              <a s=30>CAT_REAL_PLACE</a>; <a s=36>CATALAN_IRRATIONAL_STATEMENT</a>] <a s=37>THEN</a>
+  <a s=38>DISCH_THEN</a>(<a s=39>CONJUNCTS_THEN2</a> (<a s=40>LABEL_TAC</a> <g>"rat"</g>)
+   (<a s=39>CONJUNCTS_THEN2</a> (<a s=40>LABEL_TAC</a> <g>"fin"</g>)
+   (<a s=39>CONJUNCTS_THEN2</a> (<a s=40>LABEL_TAC</a> <g>"nv"</g>) (<a s=41>X_CHOOSE_TAC</a> <t>`N0:num`</t>)))) <a s=37>THEN</a>
+  <a s=42>DISCH_TAC</a> <a s=37>THEN</a>
+  <a s=43>REMOVE_THEN</a> <g>"nv"</g> (<a s=44>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`<a s=10>catalan_constant</a>`</t>) <a s=37>THEN</a>
+  <a s=47>ASM_REWRITE_TAC</a>[] <a s=37>THEN</a> <a s=38>DISCH_THEN</a>(<a s=41>X_CHOOSE_TAC</a> <t>`P0:num`</t>) <a s=37>THEN</a>
+  <a s=43>REMOVE_THEN</a> <g>"fin"</g> (<a s=44>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`<a s=10>catalan_constant</a>`</t>) <a s=37>THEN</a>
+  <a s=47>ASM_REWRITE_TAC</a>[] <a s=37>THEN</a> <a s=38>DISCH_THEN</a>(<a s=41>X_CHOOSE_TAC</a> <t>`N1:num`</t>) <a s=37>THEN</a>
+  <a s=44>MP_TAC</a>(<a s=46>SPEC</a> <t>`N0 <m c=6>+</m> N1 <m c=6>+</m> P0 <m c=6>+</m> 1`</t> <a s=51>EUCLID</a>) <a s=37>THEN</a>
+  <a s=38>DISCH_THEN</a>(<a s=52>X_CHOOSE_THEN</a> <t>`p:num`</t> <a s=53>STRIP_ASSUME_TAC</a>) <a s=37>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`1 <m c=1>&lt;=</m> p <a s=15>/\</a> N0 <m c=1>&lt;=</m> p <a s=15>/\</a> N1 <m c=1>&lt;=</m> p <a s=15>/\</a> P0 <m c=1>&lt;=</m> p`</t>
+  <a s=53>STRIP_ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>UNDISCH_TAC</a> <t>`p <m c=7>&gt;</m> N0 <m c=6>+</m> N1 <m c=6>+</m> P0 <m c=6>+</m> 1`</t> <a s=37>THEN</a> <a s=60>ARITH_TAC</a>; <a s=61>ALL_TAC</a>] <a s=37>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<a s=16>~</a>(<a s=9>cat_detq</a> <a s=10>catalan_constant</a> p = <m c=2>&amp;</m>0)`</t> <a s=62>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=63>ASM_MESON_TAC</a>[]; <a s=61>ALL_TAC</a>] <a s=37>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<a s=9>cat_detq</a> <a s=10>catalan_constant</a> p = <a s=11>cat_det</a> p`</t> <a s=62>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=63>ASM_MESON_TAC</a>[]; <a s=61>ALL_TAC</a>] <a s=37>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=3>--</m>(<m c=2>&amp;</m>229084 <m c=4>/</m> <m c=2>&amp;</m>100000) <m c=5>&lt;</m> <a s=26>cat_nlog</a> p (<a s=11>cat_det</a> p) <a s=15>/\</a>
+    <a s=26>cat_nlog</a> p (<a s=11>cat_det</a> p) <m c=5>&lt;</m> <m c=3>--</m>(<m c=2>&amp;</m>22909 <m c=4>/</m> <m c=2>&amp;</m>10000)`</t> <a s=44>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=63>ASM_MESON_TAC</a>[]; <m c=8>REAL_ARITH_TAC</m>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[1,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[158,"../../hol-light/bool.ml.html"],[2,"catalan_defs.ml.html"],[113,"catalan_statement.ml.html"],[119,"../../hol-light/Library/floor.ml.html"],[203,"../../hol-light/realax.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[210,"../../hol-light/tactics.ml.html"],[207,"../../hol-light/simp.ml.html"],[186,"../../hol-light/lib.ml.html"],[127,"../../hol-light/Library/prime.ml.html"],[191,"../../hol-light/meson.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[201,"../../hol-light/real.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,15,0],[2,575,19],[3,150,27],[1,16,5],[4,75,564],[5,274,273],[6,44795,2797],[7,159,69],[8,170,56],[9,15,2],[8,112,45],[1,19,1],[1,20,6],[10,167,107],[7,98,68],[7,429,74],[4,87,568],[11,397,242],[4,95,569],[12,2656,1252],[11,1783,261],[13,62,375],[4,78,565],[11,1767,256],[5,278,274],[8,177,57],[1,25,2],[1,26,7],[4,2621,590],[1,30,3],[1,31,8],[1,35,4],[14,907,115],[9,19,3],[15,666,55],[9,18,1],[14,134,8],[14,639,79],[14,620,75],[14,244,31],[14,473,63],[14,432,57],[14,291,41],[14,446,58],[16,28,7],[7,249,31],[15,675,59],[4,105,570],[5,49,270],[12,2659,1253],[17,1042,167],[14,642,80],[14,671,85],[14,705,92],[14,134,9],[14,458,60],[4,84,567],[11,1773,258],[5,285,276],[4,2190,493],[14,177,14],[14,249,32],[18,979,70],[19,566,41],[20,101,13]];window.HOLDOC_SETS=[[2,3],[5,6,7],[17,18],[19,20],[21,22],[23,24,25],[48,49,50],[57,58,59],[64,65]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

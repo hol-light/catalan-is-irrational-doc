@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_defs.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_defs.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_defs.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (65)</summary><ul class="outline"><li class="k-definition"><a href="#L17" title="rp_t">rp_t</a></li>
+<li class="k-constant"><a href="#L18" title="rp_t">rp_t</a></li>
+<li class="k-definition"><a href="#L21" title="rp_xif">rp_xif</a></li>
+<li class="k-constant"><a href="#L22" title="rp_xif">rp_xif</a></li>
+<li class="k-definition"><a href="#L24" title="rp_xin">rp_xin</a></li>
+<li class="k-constant"><a href="#L25" title="rp_xin">rp_xin</a></li>
+<li class="k-definition"><a href="#L28" title="rp_nodes">rp_nodes</a></li>
+<li class="k-constant"><a href="#L29" title="rp_nodes">rp_nodes</a></li>
+<li class="k-definition"><a href="#L34" title="rp_config">rp_config</a></li>
+<li class="k-constant"><a href="#L35" title="rp_config">rp_config</a></li>
+<li class="k-definition"><a href="#L41" title="rp_vdm">rp_vdm</a></li>
+<li class="k-constant"><a href="#L42" title="rp_vdm">rp_vdm</a></li>
+<li class="k-definition"><a href="#L55" title="rp_row">rp_row</a></li>
+<li class="k-constant"><a href="#L56" title="rp_row">rp_row</a></li>
+<li class="k-definition"><a href="#L63" title="rp_integrand">rp_integrand</a></li>
+<li class="k-constant"><a href="#L64" title="rp_integrand">rp_integrand</a></li>
+<li class="k-definition"><a href="#L70" title="rp_R">rp_R</a></li>
+<li class="k-constant"><a href="#L71" title="rp_R">rp_R</a></li>
+<li class="k-definition"><a href="#L80" title="rp_J">rp_J</a></li>
+<li class="k-constant"><a href="#L81" title="rp_J">rp_J</a></li>
+<li class="k-definition"><a href="#L89" title="rp_I1">rp_I1</a></li>
+<li class="k-constant"><a href="#L90" title="rp_I1">rp_I1</a></li>
+<li class="k-definition"><a href="#L96" title="rp_I2">rp_I2</a></li>
+<li class="k-constant"><a href="#L97" title="rp_I2">rp_I2</a></li>
+<li class="k-definition"><a href="#L105" title="rp_K0">rp_K0</a></li>
+<li class="k-constant"><a href="#L106" title="rp_K0">rp_K0</a></li>
+<li class="k-definition"><a href="#L109" title="rp_hval">rp_hval</a></li>
+<li class="k-constant"><a href="#L110" title="rp_hval">rp_hval</a></li>
+<li class="k-definition"><a href="#L117" title="rp_cheb">rp_cheb</a></li>
+<li class="k-constant"><a href="#L118" title="rp_cheb">rp_cheb</a></li>
+<li class="k-definition"><a href="#L123" title="rp_Tser">rp_Tser</a></li>
+<li class="k-constant"><a href="#L124" title="rp_Tser">rp_Tser</a></li>
+<li class="k-definition"><a href="#L127" title="rp_Sser">rp_Sser</a></li>
+<li class="k-constant"><a href="#L128" title="rp_Sser">rp_Sser</a></li>
+<li class="k-definition"><a href="#L131" title="rp_nsq">rp_nsq</a></li>
+<li class="k-constant"><a href="#L132" title="rp_nsq">rp_nsq</a></li>
+<li class="k-definition"><a href="#L135" title="rp_X">rp_X</a></li>
+<li class="k-constant"><a href="#L136" title="rp_X">rp_X</a></li>
+<li class="k-definition"><a href="#L143" title="rp_Y">rp_Y</a></li>
+<li class="k-constant"><a href="#L144" title="rp_Y">rp_Y</a></li>
+<li class="k-definition"><a href="#L147" title="rp_dual">rp_dual</a></li>
+<li class="k-constant"><a href="#L148" title="rp_dual">rp_dual</a></li>
+<li class="k-definition"><a href="#L151" title="rp_summable">rp_summable</a></li>
+<li class="k-constant"><a href="#L152" title="rp_summable">rp_summable</a></li>
+<li class="k-definition"><a href="#L160" title="RP_INT_STMT">RP_INT_STMT</a></li>
+<li class="k-constant"><a href="#L161" title="RP_INT_STMT">RP_INT_STMT</a></li>
+<li class="k-definition"><a href="#L167" title="RP_ALG_STMT">RP_ALG_STMT</a></li>
+<li class="k-constant"><a href="#L168" title="RP_ALG_STMT">RP_ALG_STMT</a></li>
+<li class="k-definition"><a href="#L177" title="RP_HAD_STMT">RP_HAD_STMT</a></li>
+<li class="k-constant"><a href="#L178" title="RP_HAD_STMT">RP_HAD_STMT</a></li>
+<li class="k-definition"><a href="#L188" title="RP_LA_STMT">RP_LA_STMT</a></li>
+<li class="k-constant"><a href="#L189" title="RP_LA_STMT">RP_LA_STMT</a></li>
+<li class="k-definition"><a href="#L207" title="RP_PICK_STMT">RP_PICK_STMT</a></li>
+<li class="k-constant"><a href="#L208" title="RP_PICK_STMT">RP_PICK_STMT</a></li>
+<li class="k-definition"><a href="#L221" title="RP_INTERP_STMT">RP_INTERP_STMT</a></li>
+<li class="k-constant"><a href="#L222" title="RP_INTERP_STMT">RP_INTERP_STMT</a></li>
+<li class="k-definition"><a href="#L231" title="RP_EN2_STMT">RP_EN2_STMT</a></li>
+<li class="k-constant"><a href="#L232" title="RP_EN2_STMT">RP_EN2_STMT</a></li>
+<li class="k-definition"><a href="#L245" title="RP_EN1_STMT">RP_EN1_STMT</a></li>
+<li class="k-constant"><a href="#L246" title="RP_EN1_STMT">RP_EN1_STMT</a></li>
+<li class="k-definition"><a href="#L261" title="RP_CERT2_STMT">RP_CERT2_STMT</a></li>
+<li class="k-constant"><a href="#L262" title="RP_CERT2_STMT">RP_CERT2_STMT</a></li>
+<li class="k-definition"><a href="#L269" title="RP_CERT1_STMT">RP_CERT1_STMT</a></li>
+<li class="k-constant"><a href="#L270" title="RP_CERT1_STMT">RP_CERT1_STMT</a></li>
+<li class="k-theorem"><a href="#L281" title="RP_NUMSEG_LT">RP_NUMSEG_LT</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_components.ml.html">src/catalan_components.ml</a></li></ul></details>
+<details><summary>Loaded by (12)</summary><ul><li><a href="catalan_rp_alg_det.ml.html">src/catalan_rp_alg_det.ml</a></li><li><a href="catalan_rp_asm.ml.html">src/catalan_rp_asm.ml</a></li><li><a href="catalan_rp_cert_base.ml.html">src/catalan_rp_cert_base.ml</a></li><li><a href="catalan_rp_en_defs.ml.html">src/catalan_rp_en_defs.ml</a></li><li><a href="catalan_rp_hol_base.ml.html">src/catalan_rp_hol_base.ml</a></li><li><a href="catalan_rp_int_cb.ml.html">src/catalan_rp_int_cb.ml</a></li><li><a href="catalan_rp_int_cv.ml.html">src/catalan_rp_int_cv.ml</a></li><li><a href="catalan_rp_int_poly.ml.html">src/catalan_rp_int_poly.ml</a></li><li><a href="catalan_rp_int_rs.ml.html">src/catalan_rp_int_rs.ml</a></li><li><a href="catalan_rp_ip_base.ml.html">src/catalan_rp_ip_base.ml</a></li><li><a href="catalan_rp_la_base.ml.html">src/catalan_rp_la_base.ml</a></li><li><a href="catalan_rp_la_final.ml.html">src/catalan_rp_la_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="283"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_REAL_PLACE: shared definitions and interface statements for all      *)</c>
+<c>(* sub-parts (paper Sections 5-7).  Owned by the rp lead; FROZEN for         *)</c>
+<c>(* sub-agents (propose changes in doc/rp_PLAN.md).                           *)</c>
+<c>(*                                                                           *)</c>
+<c>(* N &gt;= 1, n = 48N, a = 11N, b = 7N, g = q = 4N, h = 2N, C = 63N,            *)</c>
+<c>(* D* = n - 1 - 2g = 40N - 1, A = a + 2g = 19N.                              *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_components.ml.html"><g>"src/catalan_components.ml"</g></a>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Coordinates and configurations.                                           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* t = 2x/(1+x^2), Equation (64) *)</c>
+<k>let</k> <d s=1>rp_t</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>rp_t</d> x = <m c=1>&amp;</m>2 <m c=2>*</m> x <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> x <m c=5>pow</m> 2)`</t>;;
+
+<c>(* far / near sheet weights xi_f, xi_n (value at x = 0 immaterial) *)</c>
+<k>let</k> <d s=18>rp_xif</d> = <m c=0>new_definition</m>
+ <t>`<d s=19>rp_xif</d> x = if x <m c=6>&lt;</m> <m c=1>&amp;</m>0 then <m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 else <m c=7>--</m>(<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>4)`</t>;;
+
+<k>let</k> <d s=25>rp_xin</d> = <m c=0>new_definition</m>
+ <t>`<d s=26>rp_xin</d> x = if x <m c=6>&lt;</m> <m c=1>&amp;</m>0 then <m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 else <m c=1>&amp;</m>5 <m c=3>/</m> <m c=1>&amp;</m>4`</t>;;
+
+<c>(* distinct nonzero nodes in (-1,1) *)</c>
+<k>let</k> <d s=27>rp_nodes</d> = <m c=0>new_definition</m>
+ <t>`<d s=28>rp_nodes</d> n (x:num-&gt;<a s=29>real</a>) &lt;=&gt;
+    (forall <v>i</v>. <v>i</v> <m c=6>&lt;</m> n <a s=30>==&gt;</a> <m c=7>--</m>(<m c=1>&amp;</m>1) <m c=6>&lt;</m> x <v>i</v> <a s=31>/\</a> x <v>i</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=31>/\</a> <a s=32>~</a>(x <v>i</v> = <m c=1>&amp;</m>0)) <a s=31>/\</a>
+    (forall <v>i</v> <v>j</v>. <v>i</v> <m c=6>&lt;</m> n <a s=31>/\</a> <v>j</v> <m c=6>&lt;</m> n <a s=31>/\</a> x <v>i</v> = x <v>j</v> <a s=30>==&gt;</a> <v>i</v> = <v>j</v>)`</t>;;
+
+<c>(* interior configuration: x as above, s distinct in (0,1) *)</c>
+<k>let</k> <d s=33>rp_config</d> = <m c=0>new_definition</m>
+ <t>`<d s=34>rp_config</d> N (x:num-&gt;<a s=29>real</a>) (s:num-&gt;<a s=29>real</a>) &lt;=&gt;
+    <a s=28>rp_nodes</a> (48 <m c=2>*</m> N) x <a s=31>/\</a>
+    (forall <v>j</v>. <v>j</v> <m c=6>&lt;</m> 48 <m c=2>*</m> N <a s=30>==&gt;</a> <m c=1>&amp;</m>0 <m c=6>&lt;</m> s <v>j</v> <a s=31>/\</a> s <v>j</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1) <a s=31>/\</a>
+    (forall <v>i</v> <v>j</v>. <v>i</v> <m c=6>&lt;</m> 48 <m c=2>*</m> N <a s=31>/\</a> <v>j</v> <m c=6>&lt;</m> 48 <m c=2>*</m> N <a s=31>/\</a> s <v>i</v> = s <v>j</v> <a s=30>==&gt;</a> <v>i</v> = <v>j</v>)`</t>;;
+
+<c>(* Vandermonde product V(y) = prod_{i&lt;j&lt;n} (y_j - y_i) *)</c>
+<k>let</k> <d s=35>rp_vdm</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>rp_vdm</d> n (y:num-&gt;<a s=29>real</a>) =
+    <a s=37>product</a> {j | j <m c=6>&lt;</m> n} (\<v>j</v>. <a s=37>product</a> {i | i <m c=6>&lt;</m> <v>j</v>} (\<v>i</v>. y <v>j</v> <m c=8>-</m> y <v>i</v>))`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Part INT/ALG: the row function in the x coordinate and the integrand of  *)</c>
+<c>(* the (discretized) double Andreief expansion.                              *)</c>
+<c>(*   rp_row N r x = (4|x|/(1+x^2)^2) (1-t)^h t^(C-1)                          *)</c>
+<c>(*                   (xi_f(x) x^(g-r) + xi_n(x) x^(r-g)),  t = rp_t x,        *)</c>
+<c>(* written with natural exponents (t^(C-1) = (2/(1+x^2))^(C-1) x^(C-1)):     *)</c>
+<c>(* C-1+g-r = 67N-1-r, C-1+r-g = 59N-1+r.  NOTE: in HOL Light num "-" binds   *)</c>
+<c>(* tighter than "+", and DIV tighter than "*"; parenthesize accordingly.     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=42>rp_row</d> = <m c=0>new_definition</m>
+ <t>`<d s=43>rp_row</d> N r x =
+    <m c=1>&amp;</m>4 <m c=2>*</m> <m c=9>abs</m> x <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> x <m c=5>pow</m> 2) <m c=5>pow</m> 2 <m c=2>*</m>
+    ((<m c=1>&amp;</m>1 <m c=8>-</m> x) <m c=5>pow</m> 2 <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> x <m c=5>pow</m> 2)) <m c=5>pow</m> (2 <m c=2>*</m> N) <m c=2>*</m>
+    (<m c=1>&amp;</m>2 <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> x <m c=5>pow</m> 2)) <m c=5>pow</m> (63 <m c=2>*</m> N <m c=8>-</m> 1) <m c=2>*</m>
+    (<a s=19>rp_xif</a> x <m c=2>*</m> x <m c=5>pow</m> (67 <m c=2>*</m> N <m c=8>-</m> 1 <m c=8>-</m> r) <m c=4>+</m>
+     <a s=26>rp_xin</a> x <m c=2>*</m> x <m c=5>pow</m> (59 <m c=2>*</m> N <m c=8>-</m> 1 <m c=4>+</m> r))`</t>;;
+
+<k>let</k> <d s=46>rp_integrand</d> = <m c=0>new_definition</m>
+ <t>`<d s=47>rp_integrand</d> N (x:num-&gt;<a s=29>real</a>) (s:num-&gt;<a s=29>real</a>) =
+    <a s=48>ndet</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N} (\<v>r</v> <v>i</v>. <a s=43>rp_row</a> N <v>r</v> (x <v>i</v>)) <m c=2>*</m>
+    <a s=48>ndet</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N} (\<v>i</v> <v>j</v>. <a s=49>inv</a>(<m c=1>&amp;</m>1 <m c=8>-</m> <a s=4>rp_t</a> (x <v>i</v>) <m c=2>*</m> s <v>j</v>)) <m c=2>*</m>
+    <a s=48>ndet</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N} (\<v>j</v> <v>k</v>. <a s=50>cat_psi</a> N <v>k</v> (s <v>j</v>))`</t>;;
+
+<c>(* sheet determinant R'(x) = det[xi_f x_i^(n-1-r) + xi_n x_i^(r+Dstar)], Dstar = 40N-1 *)</c>
+<k>let</k> <d s=51>rp_R</d> = <m c=0>new_definition</m>
+ <t>`<d s=52>rp_R</d> N (x:num-&gt;<a s=29>real</a>) =
+    <a s=48>ndet</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N}
+     (\<v>r</v> <v>i</v>. <a s=19>rp_xif</a> (x <v>i</v>) <m c=2>*</m> x <v>i</v> <m c=5>pow</m> (48 <m c=2>*</m> N <m c=8>-</m> 1 <m c=8>-</m> <v>r</v>) <m c=4>+</m>
+            <a s=26>rp_xin</a> (x <v>i</v>) <m c=2>*</m> x <v>i</v> <m c=5>pow</m> (<v>r</v> <m c=4>+</m> 40 <m c=2>*</m> N <m c=8>-</m> 1))`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The principal integrand J_n and the two majorants I_1, I_2, Eq. (74).    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=53>rp_J</d> = <m c=0>new_definition</m>
+ <t>`<d s=54>rp_J</d> N (x:num-&gt;<a s=29>real</a>) (s:num-&gt;<a s=29>real</a>) =
+    <m c=9>abs</m>(<a s=36>rp_vdm</a> (48 <m c=2>*</m> N) (\<v>i</v>. <a s=4>rp_t</a> (x <v>i</v>))) <m c=2>*</m> <a s=36>rp_vdm</a> (48 <m c=2>*</m> N) s <m c=5>pow</m> 2 <m c=3>/</m>
+    <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N}
+      (\<v>i</v>. <a s=37>product</a> {j | j <m c=6>&lt;</m> 48 <m c=2>*</m> N} (\<v>j</v>. <m c=1>&amp;</m>1 <m c=8>-</m> <a s=4>rp_t</a> (x <v>i</v>) <m c=2>*</m> s <v>j</v>)) <m c=2>*</m>
+    <a s=37>product</a> {j | j <m c=6>&lt;</m> 48 <m c=2>*</m> N} (\<v>j</v>. s <v>j</v> <m c=5>pow</m> (7 <m c=2>*</m> N) <m c=2>*</m> (<m c=1>&amp;</m>1 <m c=8>-</m> s <v>j</v>) <m c=5>pow</m> (4 <m c=2>*</m> N)) <m c=2>*</m>
+    <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N}
+      (\<v>i</v>. <m c=9>abs</m>(<a s=4>rp_t</a> (x <v>i</v>)) <m c=5>pow</m> (63 <m c=2>*</m> N <m c=8>-</m> 1) <m c=2>*</m> (<m c=1>&amp;</m>1 <m c=8>-</m> <a s=4>rp_t</a> (x <v>i</v>)) <m c=5>pow</m> (2 <m c=2>*</m> N))`</t>;;
+
+<k>let</k> <d s=55>rp_I1</d> = <m c=0>new_definition</m>
+ <t>`<d s=56>rp_I1</d> N x s =
+    <a s=54>rp_J</a> N x s <m c=2>*</m> <a s=49>inv</a>(<m c=1>&amp;</m>2) <m c=5>pow</m> (((48 <m c=2>*</m> N) <m c=2>*</m> (48 <m c=2>*</m> N <m c=8>-</m> 1)) DIV 2) <m c=2>*</m>
+    <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N}
+      (\<v>i</v>. <a s=57>sqrt</a>(<m c=1>&amp;</m>1 <m c=4>+</m> x <v>i</v> <m c=5>pow</m> 2) <m c=5>pow</m> (48 <m c=2>*</m> N <m c=8>-</m> 1) <m c=2>*</m>
+           <a s=49>inv</a>(<m c=9>abs</m>(x <v>i</v>)) <m c=5>pow</m> (44 <m c=2>*</m> N <m c=8>-</m> 1))`</t>;;
+
+<k>let</k> <d s=58>rp_I2</d> = <m c=0>new_definition</m>
+ <t>`<d s=59>rp_I2</d> N x s =
+    <a s=54>rp_J</a> N x s <m c=2>*</m> <m c=9>abs</m>(<a s=36>rp_vdm</a> (48 <m c=2>*</m> N) (\<v>i</v>. <a s=49>inv</a>(x <v>i</v>))) <m c=2>*</m>
+    <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> N} (\<v>i</v>. <m c=9>abs</m>(x <v>i</v>) <m c=5>pow</m> (4 <m c=2>*</m> N))`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Lemma 5.1 / Proposition 5.2 data.                                          *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=60>rp_K0</d> = <m c=0>new_definition</m>
+ <t>`<d s=61>rp_K0</d> = <m c=1>&amp;</m>10 <m c=2>*</m> <a s=62>exp</a>(<m c=1>&amp;</m>12)`</t>;;
+
+<c>(* interpolation data h_i = c_i x_i^D, c = 1 (x &lt; 0), -5 (x &gt; 0) *)</c>
+<k>let</k> <d s=63>rp_hval</d> = <m c=0>new_definition</m>
+ <t>`<d s=64>rp_hval</d> D x = (if x <m c=6>&lt;</m> <m c=1>&amp;</m>0 then <m c=1>&amp;</m>1 else <m c=7>--</m>(<m c=1>&amp;</m>5)) <m c=2>*</m> x <m c=5>pow</m> D`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Section 6: trial sequences, one-variable functions, dual constant.       *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* Chebyshev polynomial values T_k(x) *)</c>
+<k>let</k> <d s=65>rp_cheb</d> = <a s=66>define</a>
+ <t>`<d s=67>rp_cheb</d> 0 x = <m c=1>&amp;</m>1 <a s=31>/\</a>
+  <a s=67>rp_cheb</a> 1 x = x <a s=31>/\</a>
+  (forall <v>k</v>. <a s=67>rp_cheb</a> (<v>k</v> <m c=4>+</m> 2) x = <m c=1>&amp;</m>2 <m c=2>*</m> x <m c=2>*</m> <a s=67>rp_cheb</a> (<v>k</v> <m c=4>+</m> 1) x <m c=8>-</m> <a s=67>rp_cheb</a> <v>k</v> x)`</t>;;
+
+<c>(* T(u,x), S(u,x), ||u||_*^2 of Equation (77) *)</c>
+<k>let</k> <d s=68>rp_Tser</d> = <m c=0>new_definition</m>
+ <t>`<d s=69>rp_Tser</d> (u:num-&gt;<a s=29>real</a>) x =
+    <m c=10>real_infsum</m> (<a s=72>from</a> 1) (\<v>k</v>. u <v>k</v> <m c=2>*</m> <a s=67>rp_cheb</a> <v>k</v> x <m c=3>/</m> <m c=1>&amp;</m><v>k</v>)`</t>;;
+
+<k>let</k> <d s=73>rp_Sser</d> = <m c=0>new_definition</m>
+ <t>`<d s=74>rp_Sser</d> (u:num-&gt;<a s=29>real</a>) x =
+    <m c=10>real_infsum</m> (<a s=72>from</a> 1) (\<v>k</v>. u <v>k</v> <m c=2>*</m> x <m c=5>pow</m> <v>k</v> <m c=3>/</m> <m c=1>&amp;</m><v>k</v>)`</t>;;
+
+<k>let</k> <d s=75>rp_nsq</d> = <m c=0>new_definition</m>
+ <t>`<d s=76>rp_nsq</d> (u:num-&gt;<a s=29>real</a>) = <m c=10>real_infsum</m> (<a s=72>from</a> 1) (\<v>k</v>. u <v>k</v> <m c=5>pow</m> 2 <m c=3>/</m> <m c=1>&amp;</m><v>k</v>)`</t>;;
+
+<c>(* X_kappa(x) = W_kappa(x) + lam D(x) - 2 kappa T(p,x) - S(v,x), Eq. (76),(91) *)</c>
+<k>let</k> <d s=77>rp_X</d> = <m c=0>new_definition</m>
+ <t>`<d s=78>rp_X</d> kappa lam p v x =
+    <m c=1>&amp;</m>19 <m c=3>/</m> <m c=1>&amp;</m>48 <m c=2>*</m> <a s=79>log</a>(<m c=9>abs</m> x) <m c=4>+</m> <m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>12 <m c=2>*</m> <a s=79>log</a>(<m c=1>&amp;</m>1 <m c=8>-</m> x) <m c=8>-</m>
+    (kappa <m c=3>/</m> <m c=1>&amp;</m>2 <m c=4>+</m> <m c=1>&amp;</m>17 <m c=3>/</m> <m c=1>&amp;</m>48) <m c=2>*</m> <a s=79>log</a>(<m c=1>&amp;</m>1 <m c=4>+</m> x <m c=5>pow</m> 2) <m c=4>+</m>
+    lam <m c=2>*</m> (<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>6 <m c=8>-</m> <m c=1>&amp;</m>2 <m c=2>*</m> x <m c=5>pow</m> 2 <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> x <m c=5>pow</m> 2)) <m c=8>-</m>
+    <m c=1>&amp;</m>2 <m c=2>*</m> kappa <m c=2>*</m> <a s=69>rp_Tser</a> p x <m c=8>-</m> <a s=74>rp_Sser</a> v x`</t>;;
+
+<c>(* Y(s) = W_s(s) + 2 T(v,s) *)</c>
+<k>let</k> <d s=80>rp_Y</d> = <m c=0>new_definition</m>
+ <t>`<d s=81>rp_Y</d> v s = <m c=1>&amp;</m>7 <m c=3>/</m> <m c=1>&amp;</m>48 <m c=2>*</m> <a s=79>log</a> s <m c=4>+</m> <m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>12 <m c=2>*</m> <a s=79>log</a>(<m c=1>&amp;</m>1 <m c=8>-</m> s) <m c=4>+</m> <m c=1>&amp;</m>2 <m c=2>*</m> <a s=69>rp_Tser</a> v s`</t>;;
+
+<c>(* right side of (78) with the suprema replaced by bounds Bx, Bs *)</c>
+<k>let</k> <d s=82>rp_dual</d> = <m c=0>new_definition</m>
+ <t>`<d s=83>rp_dual</d> kappa p v Bx Bs =
+    <m c=7>--</m>(<m c=1>&amp;</m>11 <m c=3>/</m> <m c=1>&amp;</m>16) <m c=2>*</m> <a s=79>log</a>(<m c=1>&amp;</m>2) <m c=4>+</m> kappa <m c=2>*</m> <a s=76>rp_nsq</a> p <m c=4>+</m> <a s=76>rp_nsq</a> v <m c=3>/</m> <m c=1>&amp;</m>2 <m c=4>+</m> Bx <m c=4>+</m> Bs`</t>;;
+
+<k>let</k> <d s=84>rp_summable</d> = <m c=0>new_definition</m>
+ <t>`<d s=85>rp_summable</d> (u:num-&gt;<a s=29>real</a>) &lt;=&gt; <m c=11>real_summable</m> (<a s=72>from</a> 1) (\<v>k</v>. <m c=9>abs</m>(u <v>k</v>))`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* INTERFACE STATEMENTS.  Each sub-part proves |- RP_xxx_STMT; the lead       *)</c>
+<c>(* proves RP_ASSEMBLY : all of them ==&gt; CAT_REAL_PLACE.                      *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* (i) rp_int_: discretized double Andreief identity, Section 5.1 *)</c>
+<k>let</k> <d s=88>RP_INT_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=89>RP_INT_STMT</d> &lt;=&gt;
+    forall <v>N</v> <v>M</v>. 1 <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a>
+          (forall <v>x</v> <v>s</v>. <a s=34>rp_config</a> <v>N</v> <v>x</v> <v>s</v> <a s=30>==&gt;</a> <m c=9>abs</m>(<a s=47>rp_integrand</a> <v>N</v> <v>x</v> <v>s</v>) <m c=12>&lt;=</m> <v>M</v>)
+          <a s=30>==&gt;</a> <m c=9>abs</m>(<a s=93>cat_det</a> <v>N</v>) <m c=12>&lt;=</m> <m c=1>&amp;</m>2 <m c=5>pow</m> (48 <m c=2>*</m> <v>N</v>) <m c=2>*</m> <v>M</v>`</t>;;
+
+<c>(* (ii) rp_alg_: Cauchy double alternant, psi Vandermonde, row factoring *)</c>
+<k>let</k> <d s=94>RP_ALG_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=95>RP_ALG_STMT</d> &lt;=&gt;
+    forall <v>N</v> <v>x</v> <v>s</v>. 1 <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> <a s=34>rp_config</a> <v>N</v> <v>x</v> <v>s</v>
+            <a s=30>==&gt;</a> <m c=9>abs</m>(<a s=47>rp_integrand</a> <v>N</v> <v>x</v> <v>s</v>) =
+                <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> <v>N</v>}
+                  (\<v>i</v>. <m c=1>&amp;</m>4 <m c=2>*</m> <m c=9>abs</m>(<v>x</v> <v>i</v>) <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2) <m c=5>pow</m> 2) <m c=2>*</m>
+                <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> <v>N</v>} (\<v>i</v>. <a s=49>inv</a>(<m c=9>abs</m>(<v>x</v> <v>i</v>)) <m c=5>pow</m> (44 <m c=2>*</m> <v>N</v> <m c=8>-</m> 1)) <m c=2>*</m>
+                <m c=9>abs</m>(<a s=52>rp_R</a> <v>N</v> <v>x</v>) <m c=2>*</m> <a s=54>rp_J</a> <v>N</v> <v>x</v> <v>s</v>`</t>;;
+
+<c>(* (iii) rp_la_: Hadamard sheet estimate, Proposition 5.3 *)</c>
+<k>let</k> <d s=96>RP_HAD_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=97>RP_HAD_STMT</d> &lt;=&gt;
+    forall <v>N</v> <v>x</v>. 1 <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> <a s=28>rp_nodes</a> (48 <m c=2>*</m> <v>N</v>) <v>x</v>
+          <a s=30>==&gt;</a> <m c=9>abs</m>(<a s=52>rp_R</a> <v>N</v> <v>x</v>) <m c=12>&lt;=</m>
+              (<m c=1>&amp;</m>3 <m c=3>/</m> <m c=1>&amp;</m>2) <m c=5>pow</m> (48 <m c=2>*</m> <v>N</v>) <m c=2>*</m> <a s=57>sqrt</a>(<m c=1>&amp;</m>(48 <m c=2>*</m> <v>N</v>)) <m c=5>pow</m> (48 <m c=2>*</m> <v>N</v>) <m c=2>*</m>
+              <a s=49>inv</a>(<m c=1>&amp;</m>2) <m c=5>pow</m> (((48 <m c=2>*</m> <v>N</v>) <m c=2>*</m> (48 <m c=2>*</m> <v>N</v> <m c=8>-</m> 1)) DIV 2) <m c=2>*</m>
+              <a s=37>product</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> <v>N</v>}
+                (\<v>i</v>. <a s=57>sqrt</a>(<m c=1>&amp;</m>1 <m c=4>+</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2) <m c=5>pow</m> (48 <m c=2>*</m> <v>N</v> <m c=8>-</m> 1))`</t>;;
+
+<c>(* (iii') rp_la_: |det A| &lt;= c^n when A has operator norm &lt;= c for the     *)</c>
+<c>(* positive definite quadratic form G                                        *)</c>
+<k>let</k> <d s=98>RP_LA_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=99>RP_LA_STMT</d> &lt;=&gt;
+    forall <v>n</v> (<v>G</v>:num-&gt;num-&gt;<a s=29>real</a>) (<v>A</v>:num-&gt;num-&gt;<a s=29>real</a>) <v>c</v>.
+      (forall <v>i</v> <v>j</v>. <v>i</v> <m c=6>&lt;</m> <v>n</v> <a s=31>/\</a> <v>j</v> <m c=6>&lt;</m> <v>n</v> <a s=30>==&gt;</a> <v>G</v> <v>i</v> <v>j</v> = <v>G</v> <v>j</v> <v>i</v>) <a s=31>/\</a>
+      (forall <v>a</v>. <a s=32>~</a>(forall <v>i</v>. <v>i</v> <m c=6>&lt;</m> <v>n</v> <a s=30>==&gt;</a> <v>a</v> <v>i</v> = <m c=1>&amp;</m>0)
+           <a s=30>==&gt;</a> <m c=1>&amp;</m>0 <m c=6>&lt;</m> <a s=100>sum</a> {i | i <m c=6>&lt;</m> <v>n</v>}
+                      (\<v>i</v>. <a s=100>sum</a> {j | j <m c=6>&lt;</m> <v>n</v>} (\<v>j</v>. <v>a</v> <v>i</v> <m c=2>*</m> <v>G</v> <v>i</v> <v>j</v> <m c=2>*</m> <v>a</v> <v>j</v>))) <a s=31>/\</a>
+      <m c=1>&amp;</m>0 <m c=12>&lt;=</m> <v>c</v> <a s=31>/\</a>
+      (forall <v>a</v>. <a s=100>sum</a> {i | i <m c=6>&lt;</m> <v>n</v>}
+             (\<v>i</v>. <a s=100>sum</a> {j | j <m c=6>&lt;</m> <v>n</v>}
+                    (\<v>j</v>. <a s=100>sum</a> {k | k <m c=6>&lt;</m> <v>n</v>} (\<v>k</v>. <v>A</v> <v>i</v> <v>k</v> <m c=2>*</m> <v>a</v> <v>k</v>) <m c=2>*</m> <v>G</v> <v>i</v> <v>j</v> <m c=2>*</m>
+                         <a s=100>sum</a> {l | l <m c=6>&lt;</m> <v>n</v>} (\<v>l</v>. <v>A</v> <v>j</v> <v>l</v> <m c=2>*</m> <v>a</v> <v>l</v>))) <m c=12>&lt;=</m>
+           <v>c</v> <m c=5>pow</m> 2 <m c=2>*</m>
+           <a s=100>sum</a> {i | i <m c=6>&lt;</m> <v>n</v>} (\<v>i</v>. <a s=100>sum</a> {j | j <m c=6>&lt;</m> <v>n</v>} (\<v>j</v>. <v>a</v> <v>i</v> <m c=2>*</m> <v>G</v> <v>i</v> <v>j</v> <m c=2>*</m> <v>a</v> <v>j</v>)))
+      <a s=30>==&gt;</a> <m c=9>abs</m>(<a s=48>ndet</a> {i | i <m c=6>&lt;</m> <v>n</v>} <v>A</v>) <m c=12>&lt;=</m> <v>c</v> <m c=5>pow</m> <v>n</v>`</t>;;
+
+<c>(* (iv) rp_hol_: Lemma 5.1 in the form needed: the Pick-type form bound    *)</c>
+<c>(* for the data h_i = c_i x_i^D (consequence of the holomorphic h* with     *)</c>
+<c>(* sup |h*| &lt;= K0 n on the closed disk, via Cauchy's formula on the circle) *)</c>
+<k>let</k> <d s=101>RP_PICK_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=102>RP_PICK_STMT</d> &lt;=&gt;
+    forall <v>n</v> <v>D</v> (<v>x</v>:num-&gt;<a s=29>real</a>) (<v>a</v>:num-&gt;<a s=29>real</a>).
+      48 <m c=12>&lt;=</m> <v>n</v> <a s=31>/\</a> <v>D</v> <m c=6>&lt;</m> <v>n</v> <a s=31>/\</a> <a s=28>rp_nodes</a> <v>n</v> <v>x</v> <a s=31>/\</a>
+      <a s=100>sum</a> {i | i <m c=6>&lt;</m> <v>n</v>} (\<v>i</v>. (<m c=1>&amp;</m>1 <m c=8>-</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2) <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2)) <m c=12>&lt;=</m> <m c=1>&amp;</m><v>D</v>
+      <a s=30>==&gt;</a> <a s=100>sum</a> {i | i <m c=6>&lt;</m> <v>n</v>}
+            (\<v>i</v>. <a s=100>sum</a> {j | j <m c=6>&lt;</m> <v>n</v>}
+                   (\<v>j</v>. <v>a</v> <v>i</v> <m c=2>*</m> <v>a</v> <v>j</v> <m c=2>*</m> <a s=64>rp_hval</a> <v>D</v> (<v>x</v> <v>i</v>) <m c=2>*</m> <a s=64>rp_hval</a> <v>D</v> (<v>x</v> <v>j</v>) <m c=3>/</m>
+                        (<m c=1>&amp;</m>1 <m c=8>-</m> <v>x</v> <v>i</v> <m c=2>*</m> <v>x</v> <v>j</v>))) <m c=12>&lt;=</m>
+          (<a s=61>rp_K0</a> <m c=2>*</m> <m c=1>&amp;</m><v>n</v>) <m c=5>pow</m> 2 <m c=2>*</m>
+          <a s=100>sum</a> {i | i <m c=6>&lt;</m> <v>n</v>}
+            (\<v>i</v>. <a s=100>sum</a> {j | j <m c=6>&lt;</m> <v>n</v>} (\<v>j</v>. <v>a</v> <v>i</v> <m c=2>*</m> <v>a</v> <v>j</v> <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=8>-</m> <v>x</v> <v>i</v> <m c=2>*</m> <v>x</v> <v>j</v>)))`</t>;;
+
+<c>(* (v) rp_ip_: interpolation estimate, Proposition 5.2 (from LA + PICK) *)</c>
+<k>let</k> <d s=103>RP_INTERP_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=104>RP_INTERP_STMT</d> &lt;=&gt;
+    forall <v>N</v> <v>x</v>. 1 <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> <a s=28>rp_nodes</a> (48 <m c=2>*</m> <v>N</v>) <v>x</v> <a s=31>/\</a>
+          <a s=100>sum</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> <v>N</v>} (\<v>i</v>. (<m c=1>&amp;</m>1 <m c=8>-</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2) <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2))
+            <m c=12>&lt;=</m> <m c=1>&amp;</m>(40 <m c=2>*</m> <v>N</v> <m c=8>-</m> 1)
+          <a s=30>==&gt;</a> <m c=9>abs</m>(<a s=52>rp_R</a> <v>N</v> <v>x</v>) <m c=12>&lt;=</m>
+              (<m c=1>&amp;</m>1 <m c=4>+</m> <a s=61>rp_K0</a> <m c=2>*</m> <m c=1>&amp;</m>(48 <m c=2>*</m> <v>N</v>)) <m c=5>pow</m> (48 <m c=2>*</m> <v>N</v>) <m c=2>*</m>
+              <m c=9>abs</m>(<a s=36>rp_vdm</a> (48 <m c=2>*</m> <v>N</v>) <v>x</v>)`</t>;;
+
+<c>(* (vi) rp_en_: energy bound, Proposition 6.1, case kappa = 2 *)</c>
+<k>let</k> <d s=105>RP_EN2_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=106>RP_EN2_STMT</d> &lt;=&gt;
+    forall <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v> <v>d</v>.
+      <a s=85>rp_summable</a> <v>p</v> <a s=31>/\</a> <a s=85>rp_summable</a> <v>v</v> <a s=31>/\</a>
+      (forall <v>x</v>. <m c=7>--</m>(<m c=1>&amp;</m>1) <m c=12>&lt;=</m> <v>x</v> <a s=31>/\</a> <v>x</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=31>/\</a> <a s=32>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=30>==&gt;</a> <a s=78>rp_X</a> (<m c=1>&amp;</m>2) (<m c=1>&amp;</m>0) <v>p</v> <v>v</v> <v>x</v> <m c=12>&lt;=</m> <v>Bx</v>) <a s=31>/\</a>
+      (forall <v>s</v>. <m c=1>&amp;</m>0 <m c=6>&lt;</m> <v>s</v> <a s=31>/\</a> <v>s</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=30>==&gt;</a> <a s=81>rp_Y</a> <v>v</v> <v>s</v> <m c=12>&lt;=</m> <v>Bs</v>) <a s=31>/\</a>
+      <m c=1>&amp;</m>0 <m c=6>&lt;</m> <v>d</v>
+      <a s=30>==&gt;</a> exists <v>N0</v>. forall <v>N</v> <v>x</v> <v>s</v>.
+            <v>N0</v> <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> 1 <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> <a s=34>rp_config</a> <v>N</v> <v>x</v> <v>s</v>
+            <a s=30>==&gt;</a> <a s=59>rp_I2</a> <v>N</v> <v>x</v> <v>s</v> <m c=12>&lt;=</m>
+                <a s=62>exp</a>(<m c=1>&amp;</m>(48 <m c=2>*</m> <v>N</v>) <m c=5>pow</m> 2 <m c=2>*</m>
+                    (<a s=83>rp_dual</a> (<m c=1>&amp;</m>2) <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v> <m c=4>+</m> <v>d</v> <m c=4>+</m> <a s=79>log</a>(<m c=1>&amp;</m>2) <m c=3>/</m> <m c=1>&amp;</m>2))`</t>;;
+
+<c>(* (vi') rp_en_: case kappa = 1, on the complement of Equation (67) *)</c>
+<k>let</k> <d s=107>RP_EN1_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=108>RP_EN1_STMT</d> &lt;=&gt;
+    forall <v>lam</v> <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v> <v>d</v>.
+      <m c=1>&amp;</m>0 <m c=12>&lt;=</m> <v>lam</v> <a s=31>/\</a> <a s=85>rp_summable</a> <v>p</v> <a s=31>/\</a> <a s=85>rp_summable</a> <v>v</v> <a s=31>/\</a>
+      (forall <v>x</v>. <m c=7>--</m>(<m c=1>&amp;</m>1) <m c=12>&lt;=</m> <v>x</v> <a s=31>/\</a> <v>x</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=31>/\</a> <a s=32>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=30>==&gt;</a> <a s=78>rp_X</a> (<m c=1>&amp;</m>1) <v>lam</v> <v>p</v> <v>v</v> <v>x</v> <m c=12>&lt;=</m> <v>Bx</v>) <a s=31>/\</a>
+      (forall <v>s</v>. <m c=1>&amp;</m>0 <m c=6>&lt;</m> <v>s</v> <a s=31>/\</a> <v>s</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=30>==&gt;</a> <a s=81>rp_Y</a> <v>v</v> <v>s</v> <m c=12>&lt;=</m> <v>Bs</v>) <a s=31>/\</a>
+      <m c=1>&amp;</m>0 <m c=6>&lt;</m> <v>d</v>
+      <a s=30>==&gt;</a> exists <v>N0</v>. forall <v>N</v> <v>x</v> <v>s</v>.
+            <v>N0</v> <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> 1 <m c=12>&lt;=</m> <v>N</v> <a s=31>/\</a> <a s=34>rp_config</a> <v>N</v> <v>x</v> <v>s</v> <a s=31>/\</a>
+            <m c=1>&amp;</m>(40 <m c=2>*</m> <v>N</v> <m c=8>-</m> 1) <m c=6>&lt;</m>
+              <a s=100>sum</a> {i | i <m c=6>&lt;</m> 48 <m c=2>*</m> <v>N</v>} (\<v>i</v>. (<m c=1>&amp;</m>1 <m c=8>-</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2) <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>+</m> <v>x</v> <v>i</v> <m c=5>pow</m> 2))
+            <a s=30>==&gt;</a> <a s=56>rp_I1</a> <v>N</v> <v>x</v> <v>s</v> <m c=12>&lt;=</m>
+                <a s=62>exp</a>(<m c=1>&amp;</m>(48 <m c=2>*</m> <v>N</v>) <m c=5>pow</m> 2 <m c=2>*</m>
+                    (<a s=83>rp_dual</a> (<m c=1>&amp;</m>1) <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v> <m c=4>+</m> <v>d</v> <m c=4>+</m> <a s=79>log</a>(<m c=1>&amp;</m>2) <m c=3>/</m> <m c=1>&amp;</m>2))`</t>;;
+
+<c>(* (vii) rp_cert_: exact certificates of Section 7 *)</c>
+<k>let</k> <d s=109>RP_CERT2_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=110>RP_CERT2_STMT</d> &lt;=&gt;
+    exists <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v>.
+      <a s=85>rp_summable</a> <v>p</v> <a s=31>/\</a> <a s=85>rp_summable</a> <v>v</v> <a s=31>/\</a>
+      (forall <v>x</v>. <m c=7>--</m>(<m c=1>&amp;</m>1) <m c=12>&lt;=</m> <v>x</v> <a s=31>/\</a> <v>x</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=31>/\</a> <a s=32>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=30>==&gt;</a> <a s=78>rp_X</a> (<m c=1>&amp;</m>2) (<m c=1>&amp;</m>0) <v>p</v> <v>v</v> <v>x</v> <m c=12>&lt;=</m> <v>Bx</v>) <a s=31>/\</a>
+      (forall <v>s</v>. <m c=1>&amp;</m>0 <m c=6>&lt;</m> <v>s</v> <a s=31>/\</a> <v>s</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=30>==&gt;</a> <a s=81>rp_Y</a> <v>v</v> <v>s</v> <m c=12>&lt;=</m> <v>Bs</v>) <a s=31>/\</a>
+      <a s=83>rp_dual</a> (<m c=1>&amp;</m>2) <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v> <m c=6>&lt;</m> <m c=7>--</m>(<m c=1>&amp;</m>22909 <m c=3>/</m> <m c=1>&amp;</m>10000)`</t>;;
+
+<k>let</k> <d s=111>RP_CERT1_STMT</d> = <m c=0>new_definition</m>
+ <t>`<d s=112>RP_CERT1_STMT</d> &lt;=&gt;
+    exists <v>lam</v> <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v>.
+      <m c=1>&amp;</m>0 <m c=12>&lt;=</m> <v>lam</v> <a s=31>/\</a> <a s=85>rp_summable</a> <v>p</v> <a s=31>/\</a> <a s=85>rp_summable</a> <v>v</v> <a s=31>/\</a>
+      (forall <v>x</v>. <m c=7>--</m>(<m c=1>&amp;</m>1) <m c=12>&lt;=</m> <v>x</v> <a s=31>/\</a> <v>x</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=31>/\</a> <a s=32>~</a>(<v>x</v> = <m c=1>&amp;</m>0) <a s=30>==&gt;</a> <a s=78>rp_X</a> (<m c=1>&amp;</m>1) <v>lam</v> <v>p</v> <v>v</v> <v>x</v> <m c=12>&lt;=</m> <v>Bx</v>) <a s=31>/\</a>
+      (forall <v>s</v>. <m c=1>&amp;</m>0 <m c=6>&lt;</m> <v>s</v> <a s=31>/\</a> <v>s</v> <m c=6>&lt;</m> <m c=1>&amp;</m>1 <a s=30>==&gt;</a> <a s=81>rp_Y</a> <v>v</v> <v>s</v> <m c=12>&lt;=</m> <v>Bs</v>) <a s=31>/\</a>
+      <a s=83>rp_dual</a> (<m c=1>&amp;</m>1) <v>p</v> <v>v</v> <v>Bx</v> <v>Bs</v> <m c=6>&lt;</m> <m c=7>--</m>(<m c=1>&amp;</m>22909 <m c=3>/</m> <m c=1>&amp;</m>10000)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Small helper.                                                             *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=113>RP_NUMSEG_LT</d> = <a s=114>prove</a>
+ (<t>`forall <v>n</v>. 1 <m c=12>&lt;=</m> <v>n</v> <a s=30>==&gt;</a> 0<a s=115>..</a><v>n</v><m c=8>-</m>1 = {i | i <m c=6>&lt;</m> <v>n</v>}`</t>,
+  <a s=116>REWRITE_TAC</a>[<a s=117>EXTENSION</a>; <a s=118>IN_NUMSEG</a>; <a s=119>IN_ELIM_THM</a>] <a s=120>THEN</a> <a s=121>ARITH_TAC</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[75,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[158,"../../hol-light/bool.ml.html"],[185,"../../hol-light/iterate.ml.html"],[2,"catalan_defs.ml.html"],[201,"../../hol-light/real.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[166,"../../hol-light/define.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[146,"../../hol-light/Multivariate/misc.ml.html"],[210,"../../hol-light/tactics.ml.html"],[207,"../../hol-light/simp.ml.html"],[206,"../../hol-light/sets.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,17,0],[2,575,19],[3,150,27],[1,18,33],[4,87,568],[5,397,242],[4,130,572],[6,146,271],[7,54,373],[5,1783,261],[7,62,375],[4,105,570],[6,49,270],[8,2659,1253],[4,173,577],[5,1779,260],[7,65,376],[1,21,1],[1,22,34],[4,78,565],[5,1767,256],[6,278,274],[4,95,569],[8,2656,1252],[1,24,2],[1,25,35],[1,28,3],[1,29,36],[7,1556,379],[9,159,69],[9,98,68],[9,429,74],[1,34,4],[1,35,37],[1,41,5],[1,42,38],[10,1272,348],[4,122,571],[5,1764,255],[6,842,281],[8,2662,1254],[1,55,6],[1,56,39],[4,142,573],[5,1776,259],[1,63,7],[1,64,40],[11,20,29],[7,58,374],[11,88,41],[1,70,8],[1,71,41],[1,80,9],[1,81,42],[1,89,10],[1,90,43],[12,1618,335],[1,96,11],[1,97,44],[1,105,12],[1,106,45],[13,451,777],[1,109,13],[1,110,46],[1,117,14],[14,960,40],[1,118,47],[1,123,15],[1,124,48],[15,22231,2758],[16,477,1414],[17,846,200],[1,127,16],[1,128,49],[1,131,17],[1,132,50],[1,135,18],[1,136,51],[13,954,780],[1,143,19],[1,144,52],[1,147,20],[1,148,53],[1,151,21],[1,152,54],[15,22234,2759],[16,480,1415],[1,160,22],[1,161,55],[4,75,564],[6,274,273],[15,44795,2797],[11,112,45],[1,167,23],[1,168,56],[1,177,24],[1,178,57],[1,188,25],[1,189,58],[10,2070,351],[1,207,26],[1,208,59],[1,221,27],[1,222,60],[1,231,28],[1,232,61],[1,245,29],[1,246,62],[1,261,30],[1,262,63],[1,269,31],[1,270,64],[1,281,32],[18,907,115],[10,19,341],[19,666,55],[20,45,1],[10,47,7],[20,63,4],[18,134,8],[4,2190,493]];window.HOLDOC_SETS=[[2,3],[5,6],[7,8,9],[10,11],[12,13,14],[15,16,17],[20,21,22],[23,24],[38,39,40,41],[44,45],[70,71],[86,87],[90,91,92]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

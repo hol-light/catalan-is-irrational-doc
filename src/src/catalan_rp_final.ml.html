@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_final.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-theorem"><a href="#L14" title="CAT_REAL_PLACE_THM">CAT_REAL_PLACE_THM</a></li></ul></details>
+<details open><summary>Loads (9)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_asm.ml.html">src/catalan_rp_asm.ml</a></li><li><a href="catalan_rp_int_final.ml.html">src/catalan_rp_int_final.ml</a></li><li><a href="catalan_rp_alg_final.ml.html">src/catalan_rp_alg_final.ml</a></li><li><a href="catalan_rp_la_final.ml.html">src/catalan_rp_la_final.ml</a></li><li><a href="catalan_rp_hol_final.ml.html">src/catalan_rp_hol_final.ml</a></li><li><a href="catalan_rp_ip_final.ml.html">src/catalan_rp_ip_final.ml</a></li><li><a href="catalan_rp_en_final.ml.html">src/catalan_rp_en_final.ml</a></li><li><a href="catalan_rp_cert_final.ml.html">src/catalan_rp_cert_final.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_main.ml.html">src/catalan_main.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="19"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_REAL_PLACE (paper, Proposition 7.1).                                  *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_asm.ml.html"><g>"src/catalan_rp_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_int_final.ml.html"><g>"src/catalan_rp_int_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_alg_final.ml.html"><g>"src/catalan_rp_alg_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_la_final.ml.html"><g>"src/catalan_rp_la_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_hol_final.ml.html"><g>"src/catalan_rp_hol_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_ip_final.ml.html"><g>"src/catalan_rp_ip_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_en_final.ml.html"><g>"src/catalan_rp_en_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_cert_final.ml.html"><g>"src/catalan_rp_cert_final.ml"</g></a>;;
+
+<k>let</k> <d s=1>CAT_REAL_PLACE_THM</d> = <a s=2>prove</a>
+ (<t>`<a s=3>CAT_REAL_PLACE</a>`</t>,
+  <a s=4>MATCH_MP_TAC</a> <a s=5>RP_ASSEMBLY</a> <a s=6>THEN</a>
+  <a s=7>REWRITE_TAC</a>[<a s=8>RP_INT_THM</a>; <a s=9>RP_ALG_THM</a>; <m c=0>RP_HAD_THM</m>; <a s=12>RP_EN1_THM</a>; <a s=13>RP_EN2_THM</a>;
+              <m c=1>RP_CERT1_THM</m>; <m c=2>RP_CERT2_THM</m>] <a s=6>THEN</a>
+  <a s=4>MATCH_MP_TAC</a> <a s=18>RP_IP_THM</a> <a s=6>THEN</a> <a s=7>REWRITE_TAC</a>[<m c=3>RP_LA_THM</m>; <a s=21>RP_PICK_THM</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[85,""],[210,"../../hol-light/tactics.ml.html"],[1,"catalan_components.ml.html"],[59,"catalan_rp_asm.ml.html"],[207,"../../hol-light/simp.ml.html"],[100,"catalan_rp_int_final.ml.html"],[58,"catalan_rp_alg_final.ml.html"],[111,"catalan_rp_la_final.ml.html"],[112,"catalan_rp_la_had.ml.html"],[80,"catalan_rp_en_final.ml.html"],[61,"catalan_rp_cert_c1.ml.html"],[69,"catalan_rp_cert_final.ml.html"],[62,"catalan_rp_cert_c2.ml.html"],[106,"catalan_rp_ip_final.ml.html"],[110,"catalan_rp_la_det.ml.html"],[93,"catalan_rp_hol_final.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,14,0],[2,907,115],[3,31,8],[2,582,73],[4,340,14],[2,134,8],[5,666,55],[6,71,2],[7,153,8],[8,12,1],[9,600,43],[10,97,4],[10,83,3],[11,47,11],[12,10,0],[13,41,11],[12,11,1],[14,17,1],[15,519,24],[8,11,0],[16,12,0]];window.HOLDOC_SETS=[[10,11],[14,15],[16,17],[19,20]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

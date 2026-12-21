@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_cert_engine.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_cert_engine.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_cert_engine.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (31)</summary><ul class="outline"><li class="k-value"><a href="#L10" title="rp_cert_eng_zero">rp_cert_eng_zero</a></li>
+<li class="k-value"><a href="#L11" title="rp_cert_eng_one">rp_cert_eng_one</a></li>
+<li class="k-value"><a href="#L12" title="rp_cert_eng_padd">rp_cert_eng_padd</a></li>
+<li class="k-value"><a href="#L14" title="rp_cert_eng_pcmul">rp_cert_eng_pcmul</a></li>
+<li class="k-value"><a href="#L15" title="rp_cert_eng_pmul">rp_cert_eng_pmul</a></li>
+<li class="k-value"><a href="#L17" title="rp_cert_eng_trim">rp_cert_eng_trim</a></li>
+<li class="k-value"><a href="#L21" title="rp_cert_eng_peq">rp_cert_eng_peq</a></li>
+<li class="k-value"><a href="#L24" title="rp_cert_eng_hol_list">rp_cert_eng_hol_list</a></li>
+<li class="k-value"><a href="#L26" title="rp_cert_eng_of_hol_list">rp_cert_eng_of_hol_list</a></li>
+<li class="k-value"><a href="#L29" title="rp_cert_eng_mpadd">rp_cert_eng_mpadd</a></li>
+<li class="k-value"><a href="#L34" title="rp_cert_eng_mpmul">rp_cert_eng_mpmul</a></li>
+<li class="k-value"><a href="#L40" title="rp_cert_eng_topoly">rp_cert_eng_topoly</a></li>
+<li class="k-value"><a href="#L66" title="rp_cert_eng_xpoly">rp_cert_eng_xpoly</a></li>
+<li class="k-value"><a href="#L72" title="RP_CERT_ENG_PEVAL_CONV">RP_CERT_ENG_PEVAL_CONV</a></li>
+<li class="k-value"><a href="#L75" title="rp_cert_eng_poly_thm">rp_cert_eng_poly_thm</a></li>
+<li class="k-theorem"><a href="#L82" title="RP_CERT_ENG_INV_FRAC">RP_CERT_ENG_INV_FRAC</a></li>
+<li class="k-theorem"><a href="#L86" title="RP_CERT_ENG_FRAC_SCALE">RP_CERT_ENG_FRAC_SCALE</a></li>
+<li class="k-value"><a href="#L92" title="rp_cert_eng_lcm_den0">rp_cert_eng_lcm_den0</a></li>
+<li class="k-value"><a href="#L97" title="rp_cert_eng_is_atom">rp_cert_eng_is_atom</a></li>
+<li class="k-value"><a href="#L104" title="rp_cert_eng_atom_thm0">rp_cert_eng_atom_thm0</a></li>
+<li class="k-value"><a href="#L117" title="rp_cert_eng_atom_thm">rp_cert_eng_atom_thm</a></li>
+<li class="k-value"><a href="#L130" title="rp_cert_eng_chebu_cache">rp_cert_eng_chebu_cache</a></li>
+<li class="k-theorem"><a href="#L131" title="RP_CERT_ENG_CHEBU_REC">RP_CERT_ENG_CHEBU_REC</a></li>
+<li class="k-value"><a href="#L135" title="rp_cert_eng_chebu_thm">rp_cert_eng_chebu_thm</a></li>
+<li class="k-value"><a href="#L145" title="rp_cert_eng_chebu_conv">rp_cert_eng_chebu_conv</a></li>
+<li class="k-theorem"><a href="#L151" title="RP_CERT_ENG_TAIL_CLAUSES">RP_CERT_ENG_TAIL_CLAUSES</a></li>
+<li class="k-value"><a href="#L161" title="rp_cert_eng_re_conv">rp_cert_eng_re_conv</a></li>
+<li class="k-value"><a href="#L171" title="rp_cert_eng_prep_conv">rp_cert_eng_prep_conv</a></li>
+<li class="k-value"><a href="#L183" title="rp_cert_eng_find_atoms">rp_cert_eng_find_atoms</a></li>
+<li class="k-value"><a href="#L190" title="rp_cert_eng_lcm_den">rp_cert_eng_lcm_den</a></li>
+<li class="k-value"><a href="#L194" title="rp_cert_eng_rational_form">rp_cert_eng_rational_form</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_cert_glue.ml.html">src/catalan_rp_cert_glue.ml</a></li><li><a href="catalan_rp_cert_cplx.ml.html">src/catalan_rp_cert_cplx.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_rp_cert_check.ml.html">src/catalan_rp_cert_check.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="268"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CERT / ENGINE: OCaml machinery turning the derivative of rp_X / rp_Y into *)</c>
+<c>(* the form A(x) / (s Q(x)) and checking root/sign certificates.            *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_cert_glue.ml.html"><g>"src/catalan_rp_cert_glue.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_cert_cplx.ml.html"><g>"src/catalan_rp_cert_cplx.ml"</g></a>;;
+
+<c>(* ---- rational polynomials in OCaml (lists of num, low degree first) ---- *)</c>
+<k>let</k> <d s=1>rp_cert_eng_zero</d> = <m c=0>num_of_string</m> <g>"0"</g>;;
+<k>let</k> <d s=4>rp_cert_eng_one</d> = <m c=0>num_of_string</m> <g>"1"</g>;;
+<k>let</k> <k>rec</k> <d s=5>rp_cert_eng_padd</d> p q = <k>match</k> <a href="#L12">p</a>, <a href="#L12">q</a> <k>with</k>
+    [], q -&gt; <a href="#L13">q</a> | p, [] -&gt; <a href="#L13">p</a> | a::p', b::q' -&gt; (<a href="#L13">a</a> <a s=6>+/</a> <a href="#L13">b</a>) :: <a s=5>rp_cert_eng_padd</a> <a href="#L13">p'</a> <a href="#L13">q'</a>;;
+<k>let</k> <d s=7>rp_cert_eng_pcmul</d> c p = <a s=8>map</a> (<k>fun</k> a -&gt; <a href="#L14">c</a> <a s=9>*/</a> <a href="#L14">a</a>) <a href="#L14">p</a>;;
+<k>let</k> <k>rec</k> <d s=10>rp_cert_eng_pmul</d> p q = <k>match</k> <a href="#L15">p</a> <k>with</k>
+    [] -&gt; [] | a::p' -&gt; <a s=5>rp_cert_eng_padd</a> (<a s=7>rp_cert_eng_pcmul</a> <a href="#L16">a</a> <a href="#L15">q</a>) (<a s=1>rp_cert_eng_zero</a> :: <a s=10>rp_cert_eng_pmul</a> <a href="#L16">p'</a> <a href="#L15">q</a>);;
+<k>let</k> <k>rec</k> <d s=11>rp_cert_eng_trim</d> p =
+  <k>let</k> r = <a s=12>rev</a> <a href="#L17">p</a> <k>in</k>
+  <k>let</k> <k>rec</k> drop l = <k>match</k> <a href="#L19">l</a> <k>with</k> a::l' <k>when</k> <a s=13>a</a> <a s=14>=/</a> <a s=1>rp_cert_eng_zero</a> -&gt; <a href="#L19">drop</a> <a href="#L19">l'</a> | _ -&gt; <a href="#L19">l</a> <k>in</k>
+  <a s=12>rev</a> (<a href="#L19">drop</a> <a href="#L18">r</a>);;
+<k>let</k> <d s=15>rp_cert_eng_peq</d> p q = <a s=11>rp_cert_eng_trim</a> <a href="#L21">p</a> = <a s=11>rp_cert_eng_trim</a> <a href="#L21">q</a> ||
+  (<k>let</k> a = <a s=11>rp_cert_eng_trim</a> <a href="#L21">p</a> <k>and</k> b = <a s=11>rp_cert_eng_trim</a> <a href="#L21">q</a> <k>in</k>
+   <a s=16>length</a> <a href="#L22">a</a> = <a s=16>length</a> <a href="#L22">b</a> &amp;&amp; <a s=17>forall2</a> (<k>fun</k> x y -&gt; <a href="#L23">x</a> <a s=14>=/</a> <a href="#L23">y</a>) <a href="#L22">a</a> <a href="#L22">b</a>);;
+<k>let</k> <d s=18>rp_cert_eng_hol_list</d> p =
+  <a s=19>mk_list</a>(<a s=8>map</a> <a s=20>term_of_rat</a> <a href="#L24">p</a>, <t>`:<a s=21>real</a>`</t>);;
+<k>let</k> <d s=22>rp_cert_eng_of_hol_list</d> tm = <a s=8>map</a> <a s=23>rat_of_term</a> (<a s=24>dest_list</a> <a href="#L26">tm</a>);;
+
+<c>(* ---- polynomials over (x, atoms): association list ((deg, atom), coeff) - *)</c>
+<k>let</k> <d s=25>rp_cert_eng_mpadd</d> p q =
+  <k>let</k> <k>rec</k> ins (k,c) l = <k>match</k> <a href="#L30">l</a> <k>with</k>
+      [] -&gt; [<a href="#L30">k</a>,<a href="#L30">c</a>]
+    | (k',c')::l' -&gt; <k>if</k> <a href="#L30">k</a> = <a href="#L32">k'</a> <k>then</k> (<a href="#L30">k</a>, <a href="#L30">c</a> <a s=6>+/</a> <a href="#L32">c'</a>)::<a href="#L32">l'</a> <k>else</k> (<a href="#L32">k'</a>,<a href="#L32">c'</a>)::<a href="#L30">ins</a> (<a href="#L30">k</a>,<a href="#L30">c</a>) <a href="#L32">l'</a> <k>in</k>
+  <a s=26>itlist</a> <a href="#L30">ins</a> <a href="#L29">p</a> <a href="#L29">q</a>;;
+<k>let</k> <d s=27>rp_cert_eng_mpmul</d> p q =
+  <a s=26>itlist</a> (<k>fun</k> ((d1,a1),c1) acc -&gt;
+    <a s=26>itlist</a> (<k>fun</k> ((d2,a2),c2) acc -&gt;
+      <k>if</k> <a href="#L35">a1</a> &gt;= 0 &amp;&amp; <a href="#L36">a2</a> &gt;= 0 <k>then</k> failwith <g>"rp_cert_eng_mpmul: atom product"</g> <k>else</k>
+      <a s=25>rp_cert_eng_mpadd</a> [((<a href="#L35">d1</a> + <a href="#L36">d2</a>, max <a href="#L35">a1</a> <a href="#L36">a2</a>), <a href="#L35">c1</a> <a s=9>*/</a> <a href="#L36">c2</a>)] <a href="#L36">acc</a>) <a href="#L34">q</a> <a href="#L35">acc</a>) <a href="#L34">p</a> [];;
+
+<k>let</k> <k>rec</k> <d s=28>rp_cert_eng_topoly</d> x atoms tm =
+  <k>if</k> not (<a s=29>vfree_in</a> <a href="#L40">x</a> <a href="#L40">tm</a>) &amp;&amp; not (<a s=30>exists</a> (<k>fun</k> a -&gt; <a s=29>vfree_in</a> <a href="#L41">a</a> <a href="#L40">tm</a>) <a href="#L40">atoms</a>) <k>then</k>
+    <k>let</k> v = <a s=23>rat_of_term</a>(<a s=31>rand</a>(<a s=32>concl</a>((<a s=33>NUM_REDUCE_CONV</a> <a s=34>THENC</a> <a s=35>REAL_RAT_REDUCE_CONV</a>) <a href="#L40">tm</a>))) <k>in</k>
+    [((0,-1), <a href="#L42">v</a>)]
+  <k>else</k> <k>if</k> <a href="#L40">tm</a> = <a href="#L40">x</a> <k>then</k> [((1,-1), <a s=4>rp_cert_eng_one</a>)]
+  <k>else</k> <k>if</k> <a s=36>mem</a> <a href="#L40">tm</a> <a href="#L40">atoms</a> <k>then</k> [((0, <a s=37>index</a> <a href="#L40">tm</a> <a href="#L40">atoms</a>), <a s=4>rp_cert_eng_one</a>)]
+  <k>else</k> <k>match</k> <a href="#L40">tm</a> <k>with</k>
+    Comb(Comb(Const(<g>"real_add"</g>,_),a),b) -&gt;
+      <a s=25>rp_cert_eng_mpadd</a> (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L47">a</a>) (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L47">b</a>)
+  | Comb(Comb(Const(<g>"real_sub"</g>,_),a),b) -&gt;
+      <a s=25>rp_cert_eng_mpadd</a> (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L49">a</a>)
+        (<a s=8>map</a> (<k>fun</k> (k,c) -&gt; <a href="#L51">k</a>, <a s=38>minus_num</a> <a href="#L51">c</a>) (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L49">b</a>))
+  | Comb(Const(<g>"real_neg"</g>,_),a) -&gt;
+      <a s=8>map</a> (<k>fun</k> (k,c) -&gt; <a href="#L53">k</a>, <a s=38>minus_num</a> <a href="#L53">c</a>) (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L52">a</a>)
+  | Comb(Comb(Const(<g>"real_mul"</g>,_),a),b) -&gt;
+      <a s=27>rp_cert_eng_mpmul</a> (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L54">a</a>) (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L54">b</a>)
+  | Comb(Comb(Const(<g>"real_div"</g>,_),a),b) <k>when</k> not (<a s=29>vfree_in</a> <a href="#L40">x</a> <a s=39>b</a>) &amp;&amp; not (<a s=30>exists</a> (<k>fun</k> <a s=13>a</a> -&gt; <a s=29>vfree_in</a> <a s=13>a</a> <a s=39>b</a>) <a href="#L40">atoms</a>) -&gt;
+      <k>let</k> v = <a s=23>rat_of_term</a>(<a s=31>rand</a>(<a s=32>concl</a>((<a s=33>NUM_REDUCE_CONV</a> <a s=34>THENC</a> <a s=35>REAL_RAT_REDUCE_CONV</a>) <a href="#L56">b</a>))) <k>in</k>
+      <a s=27>rp_cert_eng_mpmul</a> (<a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L56">a</a>) [((0,-1), <a s=4>rp_cert_eng_one</a> <a s=40>//</a> <a href="#L57">v</a>)]
+  | Comb(Comb(Const(<g>"real_pow"</g>,_),a),n) -&gt;
+      <k>let</k> k = <a s=41>dest_small_numeral</a> <a href="#L59">n</a> <k>in</k>
+      <k>let</k> p = <a s=28>rp_cert_eng_topoly</a> <a href="#L40">x</a> <a href="#L40">atoms</a> <a href="#L59">a</a> <k>in</k>
+      <a s=42>funpow</a> <a href="#L60">k</a> (<a s=27>rp_cert_eng_mpmul</a> <a href="#L61">p</a>) [((0,-1), <a s=4>rp_cert_eng_one</a>)]
+  | _ -&gt; failwith (<g>"rp_cert_eng_topoly: "</g> ^ <a s=43>string_of_term</a> <a href="#L40">tm</a>);;
+
+<c>(* pure polynomial in x as coefficient list *)</c>
+<k>let</k> <d s=44>rp_cert_eng_xpoly</d> x tm =
+  <k>let</k> mp = <a s=28>rp_cert_eng_topoly</a> <a href="#L66">x</a> [] <a href="#L66">tm</a> <k>in</k>
+  <k>let</k> d = <a s=26>itlist</a> (<k>fun</k> ((k,_),_) m -&gt; max <a href="#L68">k</a> <a href="#L68">m</a>) <a href="#L67">mp</a> 0 <k>in</k>
+  <a s=8>map</a> (<k>fun</k> i -&gt; <a s=26>itlist</a> (<k>fun</k> ((k,_),c) s -&gt; <k>if</k> <a href="#L69">k</a> = <a href="#L69">i</a> <k>then</k> <a href="#L69">s</a> <a s=6>+/</a> <a href="#L69">c</a> <k>else</k> <a href="#L69">s</a>) <a href="#L67">mp</a> <a s=1>rp_cert_eng_zero</a>)
+      (0<a s=45>--</a><a href="#L68">d</a>);;
+
+<k>let</k> <d s=46>RP_CERT_ENG_PEVAL_CONV</d> = <a s=47>REWRITE_CONV</a>[<a s=48>rp_cert_peval</a>];;
+
+<c>(* |- tm = rp_cert_peval L x  for a polynomial term tm in x *)</c>
+<k>let</k> <d s=49>rp_cert_eng_poly_thm</d> x tm =
+  <k>let</k> l = <a s=44>rp_cert_eng_xpoly</a> <a href="#L75">x</a> <a href="#L75">tm</a> <k>in</k>
+  <k>let</k> lt = <a s=18>rp_cert_eng_hol_list</a> <a href="#L76">l</a> <k>in</k>
+  <k>let</k> rhs = <a s=50>mk_comb</a>(<a s=50>mk_comb</a>(<t>`<a s=51>rp_cert_peval</a>`</t>, <a href="#L77">lt</a>), <a href="#L75">x</a>) <k>in</k>
+  <k>let</k> th = <a s=52>REAL_RING</a> (<a s=53>mk_eq</a>(<a href="#L75">tm</a>, <a href="#L78">rhs</a>) <a s=54>|&gt;</a> <k>fun</k> t -&gt; <a s=53>mk_eq</a>(<a href="#L75">tm</a>, <a s=31>rand</a>(<a s=32>concl</a>(<a s=46>RP_CERT_ENG_PEVAL_CONV</a> <a href="#L78">rhs</a>)))) <k>in</k>
+  <a href="#L76">l</a>, <a s=55>TRANS</a> <a href="#L79">th</a> (<a s=56>SYM</a>(<a s=46>RP_CERT_ENG_PEVAL_CONV</a> <a href="#L78">rhs</a>));;
+
+<k>let</k> <d s=57>RP_CERT_ENG_INV_FRAC</d> = <a s=58>prove</a>
+ (<t>`forall <v>p</v> <v>x</v>. <a s=59>inv</a>(<a s=51>rp_cert_peval</a> <v>p</v> <v>x</v>) = <a s=51>rp_cert_peval</a> [<m c=1>&amp;</m>1] <v>x</v> <m c=2>/</m> <a s=51>rp_cert_peval</a> <v>p</v> <v>x</v>`</t>,
+  <a s=64>REWRITE_TAC</a>[<a s=48>rp_cert_peval</a>; <a s=65>real_div</a>] <a s=66>THEN</a> <m c=3>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=69>RP_CERT_ENG_FRAC_SCALE</d> = <a s=58>prove</a>
+ (<t>`forall <v>n</v> <v>d</v> <v>c</v> <v>x</v>. <a s=70>~</a>(<v>c</v> = <m c=1>&amp;</m>0)
+     <a s=71>==&gt;</a> <a s=51>rp_cert_peval</a> <v>n</v> <v>x</v> <m c=2>/</m> <a s=51>rp_cert_peval</a> <v>d</v> <v>x</v> =
+         <a s=51>rp_cert_peval</a> (<a s=72>rp_cert_poly_cmul</a> <v>c</v> <v>n</v>) <v>x</v> <m c=2>/</m> <a s=51>rp_cert_peval</a> (<a s=72>rp_cert_poly_cmul</a> <v>c</v> <v>d</v>) <v>x</v>`</t>,
+  <a s=64>REWRITE_TAC</a>[<a s=73>RP_CERT_POLY_EVAL_CMUL</a>] <a s=66>THEN</a> <a s=74>CONV_TAC</a> <a s=75>REAL_FIELD</a>);;
+
+<k>let</k> <d s=76>rp_cert_eng_lcm_den0</d> l =
+  <a s=26>itlist</a> (<k>fun</k> a s -&gt; <k>let</k> d = snd(<a s=77>numdom</a> <a href="#L93">a</a>) <k>in</k>
+           <k>let</k> g = <a s=78>gcd_num</a> <a href="#L93">s</a> <a href="#L93">d</a> <k>in</k> <a s=79>quo_num</a> (<a href="#L93">s</a> <a s=9>*/</a> <a href="#L93">d</a>) <a href="#L94">g</a>) <a href="#L92">l</a> <a s=4>rp_cert_eng_one</a>;;
+
+<c>(* atoms: inv p, p / q with x free in the denominator *)</c>
+<k>let</k> <d s=80>rp_cert_eng_is_atom</d> x tm =
+  <k>match</k> <a href="#L97">tm</a> <k>with</k>
+    Comb(Const(<g>"real_inv"</g>,_),p) -&gt; <a s=29>vfree_in</a> <a href="#L97">x</a> <a href="#L99">p</a>
+  | Comb(Comb(Const(<g>"real_div"</g>,_),_),q) -&gt; <a s=29>vfree_in</a> <a href="#L97">x</a> <a href="#L100">q</a>
+  | _ -&gt; <k>false</k>;;
+
+<c>(* |- atom = rp_cert_peval N x / rp_cert_peval D x, with (N, D) *)</c>
+<k>let</k> <d s=81>rp_cert_eng_atom_thm0</d> x tm =
+  <k>match</k> <a href="#L104">tm</a> <k>with</k>
+    Comb(Const(<g>"real_inv"</g>,_),p) -&gt;
+      <k>let</k> d, dth = <a s=49>rp_cert_eng_poly_thm</a> <a href="#L104">x</a> <a href="#L106">p</a> <k>in</k>
+      <k>let</k> th = <a s=55>TRANS</a> (<a s=82>AP_TERM</a> <t>`<a s=59>inv</a>:<a s=21>real</a>-&gt;<a s=21>real</a>`</t> dth)
+                     (<a s=83>ISPECL</a> [<a s=18>rp_cert_eng_hol_list</a> <a href="#L107">d</a>; <a href="#L104">x</a>] <a s=57>RP_CERT_ENG_INV_FRAC</a>) <k>in</k>
+      [<a s=4>rp_cert_eng_one</a>], <a href="#L107">d</a>, <a href="#L108">th</a>
+  | Comb(Comb(Const(<g>"real_div"</g>,_),p),q) -&gt;
+      <k>let</k> n, nth = <a s=49>rp_cert_eng_poly_thm</a> <a href="#L104">x</a> <a href="#L111">p</a> <k>and</k> d, dth = <a s=49>rp_cert_eng_poly_thm</a> <a href="#L104">x</a> <a href="#L111">q</a> <k>in</k>
+      <a href="#L112">n</a>, <a href="#L112">d</a>, MK_COMB(<a s=82>AP_TERM</a> <t>`(<m c=2>/</m>):<a s=21>real</a>-&gt;<a s=21>real</a>-&gt;<a s=21>real</a>`</t> nth, dth)
+  | _ -&gt; failwith <g>"rp_cert_eng_atom_thm"</g>;;
+
+<c>(* scale the denominator to integer coefficients *)</c>
+<k>let</k> <d s=84>rp_cert_eng_atom_thm</d> x tm =
+  <k>let</k> n, d, th = <a s=81>rp_cert_eng_atom_thm0</a> <a href="#L117">x</a> <a href="#L117">tm</a> <k>in</k>
+  <k>let</k> c = <a s=76>rp_cert_eng_lcm_den0</a> d <k>in</k>
+  <k>if</k> <a href="#L119">c</a> <a s=14>=/</a> <a s=4>rp_cert_eng_one</a> <k>then</k> <a href="#L118">n</a>, d, <m c=4>th</m> <k>else</k>
+  <k>let</k> ct = <a s=20>term_of_rat</a> <a href="#L119">c</a> <k>in</k>
+  <k>let</k> nz = <a s=100>EQT_ELIM</a>(<a s=35>REAL_RAT_REDUCE_CONV</a> (<a s=101>mk_neg</a>(<a s=53>mk_eq</a>(<a href="#L121">ct</a>, <t>`<m c=1>&amp;</m>0`</t>)))) <k>in</k>
+  <k>let</k> e = <a s=102>MP</a> (<a s=83>ISPECL</a> [<a s=18>rp_cert_eng_hol_list</a> <a href="#L118">n</a>; <a s=18>rp_cert_eng_hol_list</a> d; <a href="#L121">ct</a>; <a href="#L117">x</a>] <a s=69>RP_CERT_ENG_FRAC_SCALE</a>) <a href="#L122">nz</a> <k>in</k>
+  <k>let</k> e = <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=105>BINOP_CONV</a> (<a s=106>RATOR_CONV</a> (<a s=104>RAND_CONV</a> <a s=107>rp_cert_poly_list_conv</a>)))) <a href="#L123">e</a> <k>in</k>
+  <a s=7>rp_cert_eng_pcmul</a> <a href="#L119">c</a> <a href="#L118">n</a>, <a s=7>rp_cert_eng_pcmul</a> <a href="#L119">c</a> d, <a s=55>TRANS</a> <m c=4>th</m> <a href="#L124">e</a>;;
+
+
+<c>(* ---- preprocessing of derivative expressions ---- *)</c>
+
+<k>let</k> <d s=108>rp_cert_eng_chebu_cache</d> = ref ([] : (int * thm) list);;
+<k>let</k> <d s=109>RP_CERT_ENG_CHEBU_REC</d> = <a s=58>prove</a>
+ (<t>`forall <v>n</v> <v>x</v>. <a s=110>rp_cert_chebu</a> (<v>n</v> <m c=5>+</m> 2) <v>x</v> = <m c=1>&amp;</m>2 <m c=6>*</m> <v>x</v> <m c=6>*</m> <a s=110>rp_cert_chebu</a> (<v>n</v> <m c=5>+</m> 1) <v>x</v> <m c=7>-</m> <a s=110>rp_cert_chebu</a> <v>n</v> <v>x</v>`</t>,
+  <a s=64>REWRITE_TAC</a>[<a s=121>rp_cert_chebu</a>]);;
+<c>(* |- rp_cert_chebu n x = (expression in x) for a numeral n and the variable x *)</c>
+<k>let</k> <k>rec</k> <d s=122>rp_cert_eng_chebu_thm</d> x n =
+  <k>if</k> <a href="#L135">n</a> = 0 <k>then</k> <a s=123>INST</a> [<a href="#L135">x</a>,<t>`x:<a s=21>real</a>`</t>] (<a s=124>CONJUNCT1</a> <a s=121>rp_cert_chebu</a>)
+  <k>else</k> <k>if</k> <a href="#L135">n</a> = 1 <k>then</k> <a s=123>INST</a> [<a href="#L135">x</a>,<t>`x:<a s=21>real</a>`</t>] (<a s=124>CONJUNCT1</a>(<a s=125>CONJUNCT2</a> <a s=121>rp_cert_chebu</a>))
+  <k>else</k>
+    <k>let</k> th = <a s=126>SPECL</a> [<a s=127>mk_small_numeral</a> (<a href="#L135">n</a> - 2); <a href="#L135">x</a>] <a s=109>RP_CERT_ENG_CHEBU_REC</a> <k>in</k>
+    <k>let</k> th = <a s=103>CONV_RULE</a> (<a s=128>LAND_CONV</a> (<a s=106>RATOR_CONV</a> (<a s=104>RAND_CONV</a> <a s=33>NUM_REDUCE_CONV</a>)) <a s=34>THENC</a>
+                        <a s=104>RAND_CONV</a> (<a s=129>ONCE_DEPTH_CONV</a> <a s=33>NUM_REDUCE_CONV</a>)) <a href="#L139">th</a> <k>in</k>
+    <k>let</k> t1 = <a s=122>rp_cert_eng_chebu_thm</a> <a href="#L135">x</a> (<a href="#L135">n</a> - 1) <k>and</k> t2 = <a s=122>rp_cert_eng_chebu_thm</a> <a href="#L135">x</a> (<a href="#L135">n</a> - 2) <k>in</k>
+    <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=130>PURE_ONCE_REWRITE_CONV</a>[<a href="#L142">t1</a>] <a s=34>THENC</a> <a s=130>PURE_ONCE_REWRITE_CONV</a>[<a href="#L142">t2</a>])) <a href="#L140">th</a>;;
+
+<k>let</k> <d s=131>rp_cert_eng_chebu_conv</d> x tm =
+  <k>match</k> <a href="#L145">tm</a> <k>with</k>
+    Comb(Comb(Const(<g>"rp_cert_chebu"</g>,_),n),y) <k>when</k> y = <a href="#L145">x</a> -&gt;
+      <a s=122>rp_cert_eng_chebu_thm</a> <a href="#L145">x</a> (<a s=41>dest_small_numeral</a> <a href="#L147">n</a>)
+  | _ -&gt; failwith <g>"rp_cert_eng_chebu_conv"</g>;;
+
+<k>let</k> <d s=132>RP_CERT_ENG_TAIL_CLAUSES</d> = <a s=58>prove</a>
+ (<t>`(forall <v>x</v>. <a s=133>rp_cert_dttail</a> [] <v>x</v> = <m c=1>&amp;</m>0) <a s=134>/\</a>
+   (forall <v>c</v> <v>z</v> <v>t</v> <v>x</v>. <a s=133>rp_cert_dttail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>x</v> =
+      <a s=135>Re</a>(<v>c</v> <m c=6>*</m> <v>z</v> <m c=2>/</m> (<a s=136>Cx</a>(<m c=1>&amp;</m>1) <m c=7>-</m> <a s=136>Cx</a>(<m c=1>&amp;</m>2 <m c=6>*</m> <v>x</v>) <m c=6>*</m> <v>z</v> <m c=5>+</m> <v>z</v> <m c=8>pow</m> 2)) <m c=5>+</m> <a s=133>rp_cert_dttail</a> <v>t</v> <v>x</v>) <a s=134>/\</a>
+   (forall <v>x</v>. <a s=140>rp_cert_dstail</a> [] <v>x</v> = <m c=1>&amp;</m>0) <a s=134>/\</a>
+   (forall <v>c</v> <v>z</v> <v>t</v> <v>x</v>. <a s=140>rp_cert_dstail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>x</v> =
+      <a s=135>Re</a>(<v>c</v> <m c=6>*</m> <v>z</v> <m c=2>/</m> (<a s=136>Cx</a>(<m c=1>&amp;</m>1) <m c=7>-</m> <a s=136>Cx</a> <v>x</v> <m c=6>*</m> <v>z</v>)) <m c=5>+</m> <a s=140>rp_cert_dstail</a> <v>t</v> <v>x</v>)`</t>,
+  <a s=64>REWRITE_TAC</a>[<a s=141>rp_cert_dttail</a>; <a s=142>rp_cert_dstail</a>]);;
+
+<c>(* rewrite Re(c * z / W) into rational form with numeral constants *)</c>
+<k>let</k> <d s=143>rp_cert_eng_re_conv</d> tm =
+  <k>let</k> th =
+    (<a s=144>REWR_CONV</a> <a s=145>RP_CERT_GLUE_RE_TDIV_REAL</a> <a s=146>ORELSEC</a> <a s=144>REWR_CONV</a> <a s=147>RP_CERT_GLUE_RE_SDIV_REAL</a> <a s=146>ORELSEC</a>
+     <a s=144>REWR_CONV</a> <a s=148>RP_CERT_GLUE_RE_TDIV</a> <a s=146>ORELSEC</a> <a s=144>REWR_CONV</a> <a s=149>RP_CERT_GLUE_RE_SDIV</a>) <a href="#L161">tm</a> <k>in</k>
+  <k>let</k> cv t = <k>match</k> <a href="#L165">t</a> <k>with</k>
+      Comb(Const(<g>"Re"</g>,_),a) <k>when</k> <a s=150>frees</a> <a s=13>a</a> = [] -&gt; <a s=151>rp_cert_log_cplx_conv</a> <a href="#L165">t</a>
+    | Comb(Const(<g>"Im"</g>,_),a) <k>when</k> <a s=150>frees</a> <a s=13>a</a> = [] -&gt; <a s=151>rp_cert_log_cplx_conv</a> <a href="#L165">t</a>
+    | _ -&gt; failwith <g>""</g> <k>in</k>
+  <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=129>ONCE_DEPTH_CONV</a> <a href="#L165">cv</a> <a s=34>THENC</a> <a s=129>ONCE_DEPTH_CONV</a> <a s=35>REAL_RAT_REDUCE_CONV</a>)) <a href="#L162">th</a>;;
+
+<k>let</k> <d s=152>rp_cert_eng_prep_conv</d> x =
+  <k>let</k> sumc t = (<a s=153>rp_cert_cplx_sum_conv</a> <a s=34>THENC</a>
+                <a s=129>ONCE_DEPTH_CONV</a> <a s=33>NUM_REDUCE_CONV</a>) <a href="#L172">t</a> <k>in</k>
+  <a s=129>ONCE_DEPTH_CONV</a> <a s=154>LENGTH_CONV</a> <a s=34>THENC</a>
+  <a s=129>ONCE_DEPTH_CONV</a> <a href="#L172">sumc</a> <a s=34>THENC</a>
+  <a s=129>ONCE_DEPTH_CONV</a> <a s=155>EL_CONV</a> <a s=34>THENC</a>
+  <a s=156>PURE_REWRITE_CONV</a>[<a s=132>RP_CERT_ENG_TAIL_CLAUSES</a>] <a s=34>THENC</a>
+  <a s=129>ONCE_DEPTH_CONV</a> (<a s=131>rp_cert_eng_chebu_conv</a> <a href="#L171">x</a>) <a s=34>THENC</a>
+  <a s=129>ONCE_DEPTH_CONV</a> <a s=143>rp_cert_eng_re_conv</a>;;
+
+<c>(* ---- main: |- ~(rp_cert_peval Q x = &amp;0) ==&gt; E = rp_cert_peval A x / (s * rp_cert_peval Q x) *)</c>
+
+<k>let</k> <k>rec</k> <d s=157>rp_cert_eng_find_atoms</d> x tm acc =
+  <k>if</k> <a s=80>rp_cert_eng_is_atom</a> <a href="#L183">x</a> <a href="#L183">tm</a> <k>then</k> (<k>if</k> <a s=36>mem</a> <a href="#L183">tm</a> <a href="#L183">acc</a> <k>then</k> <a href="#L183">acc</a> <k>else</k> <a href="#L183">acc</a> @ [<a href="#L183">tm</a>]) <k>else</k>
+  <k>match</k> <a href="#L183">tm</a> <k>with</k>
+    Comb(f,a) -&gt; <a s=157>rp_cert_eng_find_atoms</a> <a href="#L183">x</a> <a href="#L186">a</a> (<a s=157>rp_cert_eng_find_atoms</a> <a href="#L183">x</a> <a href="#L186">f</a> <a href="#L183">acc</a>)
+  | Abs(_,b) -&gt; <a href="#L183">acc</a>
+  | _ -&gt; <a href="#L183">acc</a>;;
+
+<k>let</k> <d s=158>rp_cert_eng_lcm_den</d> l =
+  <a s=26>itlist</a> (<k>fun</k> a s -&gt; <k>let</k> d = snd(<a s=77>numdom</a> <a href="#L191">a</a>) <k>in</k>
+           <k>let</k> g = <a s=78>gcd_num</a> <a href="#L191">s</a> <a href="#L191">d</a> <k>in</k> <a s=79>quo_num</a> (<a href="#L191">s</a> <a s=9>*/</a> <a href="#L191">d</a>) <a href="#L192">g</a>) <a href="#L190">l</a> <a s=4>rp_cert_eng_one</a>;;
+
+<k>let</k> <d s=159>rp_cert_eng_rational_form</d> x e =
+  <k>let</k> atoms = <a s=157>rp_cert_eng_find_atoms</a> <a href="#L194">x</a> <a href="#L194">e</a> [] <k>in</k>
+  <k>let</k> infos = <a s=8>map</a> (<a s=84>rp_cert_eng_atom_thm</a> <a href="#L194">x</a>) <a href="#L195">atoms</a> <k>in</k>
+  <k>let</k> vars = <a s=8>map</a> (<k>fun</k> _ -&gt; <a s=160>genvar</a> <t>`:<a s=21>real</a>`</t>) <a href="#L195">atoms</a> <k>in</k>
+  <k>let</k> ea = <a s=161>subst</a> (<a s=162>zip</a> <a href="#L197">vars</a> <a href="#L195">atoms</a>) <a href="#L194">e</a> <k>in</k>
+  <k>let</k> mp = <a s=28>rp_cert_eng_topoly</a> <a href="#L194">x</a> <a href="#L197">vars</a> <a href="#L198">ea</a> <k>in</k>
+  <k>if</k> <a s=30>exists</a> (<k>fun</k> ((d,a),c) -&gt; <a href="#L200">a</a> &gt;= 0 &amp;&amp; <a href="#L200">d</a> &gt; 0 &amp;&amp; not (<a href="#L200">c</a> <a s=14>=/</a> <a s=1>rp_cert_eng_zero</a>)) <a href="#L199">mp</a> <k>then</k>
+    failwith <g>"rp_cert_eng_rational_form: x * atom"</g> <k>else</k>
+  <k>let</k> ks = <a s=8>map</a> (<k>fun</k> i -&gt; <a s=26>itlist</a> (<k>fun</k> ((d,a),c) s -&gt; <k>if</k> <a href="#L202">a</a> = <a href="#L202">i</a> <k>then</k> <a href="#L202">s</a> <a s=6>+/</a> <a href="#L202">c</a> <k>else</k> <a href="#L202">s</a>) <a href="#L199">mp</a> <a s=1>rp_cert_eng_zero</a>)
+               (0<a s=45>--</a>(<a s=16>length</a> <a href="#L195">atoms</a> - 1)) <k>in</k>
+  <k>let</k> pdeg = <a s=26>itlist</a> (<k>fun</k> ((d,a),_) m -&gt; <k>if</k> <a href="#L204">a</a> &lt; 0 <k>then</k> max <a href="#L204">d</a> <a href="#L204">m</a> <k>else</k> <a href="#L204">m</a>) <a href="#L199">mp</a> 0 <k>in</k>
+  <k>let</k> pl = <a s=8>map</a> (<k>fun</k> i -&gt; <a s=26>itlist</a> (<k>fun</k> ((d,a),c) s -&gt; <k>if</k> <a href="#L205">a</a> &lt; 0 &amp;&amp; <a href="#L205">d</a> = <a href="#L205">i</a> <k>then</k> <a href="#L205">s</a> <a s=6>+/</a> <a href="#L205">c</a> <k>else</k> <a href="#L205">s</a>) <a href="#L199">mp</a> <a s=1>rp_cert_eng_zero</a>)
+               (0<a s=45>--</a><a href="#L204">pdeg</a>) <k>in</k>
+  <k>let</k> pt = <a s=50>mk_comb</a>(<a s=50>mk_comb</a>(<t>`<a s=51>rp_cert_peval</a>`</t>, <a s=18>rp_cert_eng_hol_list</a> <a href="#L205">pl</a>), <a href="#L194">x</a>) <k>in</k>
+  <k>let</k> terms = <a s=163>map2</a> (<k>fun</k> k v -&gt; <a s=164>mk_binop</a> <t>`( <m c=6>*</m> ):<a s=21>real</a>-&gt;<a s=21>real</a>-&gt;<a s=21>real</a>`</t> (<a s=20>term_of_rat</a> <a href="#L208">k</a>) <a href="#L208">v</a>) <a href="#L202">ks</a> <a href="#L197">vars</a> <k>in</k>
+  <k>let</k> ta = <a s=26>itlist</a> (<k>fun</k> t s -&gt; <a s=164>mk_binop</a> <t>`(<m c=5>+</m>):<a s=21>real</a>-&gt;<a s=21>real</a>-&gt;<a s=21>real</a>`</t> <a href="#L209">t</a> <a href="#L209">s</a>) <a href="#L208">terms</a> <a href="#L207">pt</a> <k>in</k>
+  <k>let</k> ta_exp = <a s=31>rand</a>(<a s=32>concl</a>(<a s=46>RP_CERT_ENG_PEVAL_CONV</a> <a href="#L209">ta</a>)) <k>in</k>
+  <k>let</k> th1 = <a s=55>TRANS</a> (<a s=52>REAL_RING</a> (<a s=53>mk_eq</a>(<a href="#L198">ea</a>, <a href="#L210">ta_exp</a>))) (<a s=56>SYM</a>(<a s=46>RP_CERT_ENG_PEVAL_CONV</a> <a href="#L209">ta</a>)) <k>in</k>
+  <k>let</k> th2 = <a s=123>INST</a> (<a s=162>zip</a> <a href="#L195">atoms</a> <a href="#L197">vars</a>) <a href="#L211">th1</a> <k>in</k>
+  <c>(* now e = sum k_i * atom_i + peval P x ; replace atoms *)</c>
+  <k>let</k> th3 = <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=156>PURE_REWRITE_CONV</a> (<a s=8>map</a> (<k>fun</k> (_,_,t) -&gt; <a href="#L214">t</a>) <a href="#L196">infos</a>))) <a href="#L212">th2</a> <k>in</k>
+  <c>(* denominators *)</c>
+  <k>let</k> ds = <a s=26>itlist</a> (<k>fun</k> (_,d,_) acc -&gt; <k>if</k> <a s=30>exists</a> (<a s=15>rp_cert_eng_peq</a> <a href="#L216">d</a>) <a href="#L216">acc</a> <k>then</k> <a href="#L216">acc</a> <k>else</k> <a href="#L216">acc</a> @ [<a href="#L216">d</a>]) <a href="#L196">infos</a> [] <k>in</k>
+  <k>let</k> ds = <a s=12>rev</a> <a href="#L216">ds</a> <k>in</k>
+  <k>let</k> qpoly = <a s=26>itlist</a> <a s=10>rp_cert_eng_pmul</a> <a href="#L217">ds</a> [<a s=4>rp_cert_eng_one</a>] <k>in</k>
+  <k>let</k> qt = <a s=18>rp_cert_eng_hol_list</a> <a href="#L218">qpoly</a> <k>in</k>
+  <k>let</k> qx = <a s=50>mk_comb</a>(<a s=50>mk_comb</a>(<t>`<a s=51>rp_cert_peval</a>`</t>, <a href="#L219">qt</a>), <a href="#L194">x</a>) <k>in</k>
+  <k>let</k> hyp_q = <a s=101>mk_neg</a>(<a s=53>mk_eq</a>(<a href="#L220">qx</a>, <t>`<m c=1>&amp;</m>0`</t>)) <k>in</k>
+  <k>let</k> cof d = <k>let</k> <k>rec</k> rm l = <k>match</k> <a href="#L222">l</a> <k>with</k> [] -&gt; [] | a::l' -&gt; <k>if</k> <a s=15>rp_cert_eng_peq</a> <a href="#L222">a</a> <a href="#L222">d</a> <k>then</k> <a href="#L222">l'</a> <k>else</k> <a href="#L222">a</a>::<a href="#L222">rm</a> <a href="#L222">l'</a> <k>in</k>
+              <a s=26>itlist</a> <a s=10>rp_cert_eng_pmul</a> (<a href="#L222">rm</a> <a href="#L217">ds</a>) [<a s=4>rp_cert_eng_one</a>] <k>in</k>
+  <k>let</k> qth d = <c>(* |- rp_cert_poly_mul D R = Q *)</c>
+    <k>let</k> r = <a href="#L222">cof</a> <a href="#L224">d</a> <k>in</k>
+    <k>let</k> tm = <a s=164>mk_binop</a> <t>`<a s=165>rp_cert_poly_mul</a>`</t> (<a s=18>rp_cert_eng_hol_list</a> <a href="#L224">d</a>) (<a s=18>rp_cert_eng_hol_list</a> <a href="#L225">r</a>) <k>in</k>
+    <k>let</k> th = <a s=107>rp_cert_poly_list_conv</a> <a href="#L226">tm</a> <k>in</k>
+    <k>if</k> <a s=31>rand</a>(<a s=32>concl</a> <a href="#L227">th</a>) &lt;&gt; <a href="#L219">qt</a> <k>then</k> failwith <g>"rp_cert_eng: cofactor mismatch"</g> <k>else</k> <a href="#L225">r</a>, <a href="#L227">th</a> <k>in</k>
+  <k>let</k> qths = <a s=8>map</a> (<k>fun</k> d -&gt; <a href="#L229">d</a>, <a href="#L224">qth</a> <a href="#L229">d</a>) <a href="#L217">ds</a> <k>in</k>
+  <c>(* convert one term k * (peval N x / peval D x) *)</c>
+  <k>let</k> conv_term t =
+    <k>match</k> <a href="#L231">t</a> <k>with</k>
+      Comb(Comb(Const(<g>"real_mul"</g>,_),k),f) -&gt;
+        <k>let</k> th_a = <a s=144>REWR_CONV</a> <a s=166>RP_CERT_GLUE_FRAC_CMUL</a> <a href="#L231">t</a> <k>in</k>
+        <k>let</k> r = <a s=31>rand</a>(<a s=32>concl</a> <a href="#L234">th_a</a>) <k>in</k>
+        <k>let</k> n' = <a s=167>lhand</a>(<a s=167>lhand</a> <a href="#L235">r</a>) <k>in</k>
+        <k>let</k> d = <a s=167>lhand</a>(<a s=31>rand</a> <a href="#L235">r</a>) <k>in</k>
+        <k>let</k> dl = <a s=22>rp_cert_eng_of_hol_list</a> <a href="#L237">d</a> <k>in</k>
+        <k>let</k> _, (rl, qeq) = <a s=168>find</a> (<k>fun</k> (d',_) -&gt; <a s=15>rp_cert_eng_peq</a> <a href="#L239">d'</a> <a href="#L238">dl</a>) <a href="#L229">qths</a> <k>in</k>
+        <k>let</k> th_b = <a s=102>MP</a> (<a s=83>ISPECL</a> [<a href="#L236">n'</a>; <a href="#L237">d</a>; <a s=18>rp_cert_eng_hol_list</a> rl; <a href="#L219">qt</a>; <a href="#L194">x</a>] <a s=169>RP_CERT_GLUE_FRAC_TERM</a>)
+                      (<a s=170>CONJ</a> qeq (<a s=171>ASSUME</a> <a href="#L221">hyp_q</a>)) <k>in</k>
+        <k>let</k> th_c = <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=128>LAND_CONV</a> (<a s=106>RATOR_CONV</a> (<a s=104>RAND_CONV</a>
+                     (<a s=107>rp_cert_poly_list_conv</a>))))) (<a s=55>TRANS</a> <a href="#L234">th_a</a> <a href="#L240">th_b</a>) <k>in</k>
+        <a href="#L242">th_c</a>
+    | Comb(Comb(Const(<g>"rp_cert_peval"</g>,_),p),_) -&gt;
+        <k>let</k> th = <a s=102>MP</a> (<a s=83>ISPECL</a> [<a href="#L245">p</a>; <a href="#L219">qt</a>; <a href="#L194">x</a>] <a s=172>RP_CERT_GLUE_FRAC_POLY</a>) (<a s=171>ASSUME</a> <a href="#L221">hyp_q</a>) <k>in</k>
+        <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=128>LAND_CONV</a> (<a s=106>RATOR_CONV</a> (<a s=104>RAND_CONV</a> <a s=107>rp_cert_poly_list_conv</a>)))) <a href="#L246">th</a>
+    | _ -&gt; failwith <g>"conv_term"</g> <k>in</k>
+  <k>let</k> <k>rec</k> conv_sum t =
+    <k>match</k> <a href="#L249">t</a> <k>with</k>
+      Comb(Comb(Const(<g>"real_add"</g>,_),a),b) -&gt;
+        <k>let</k> ta = <a href="#L231">conv_term</a> <a href="#L251">a</a> <k>and</k> tb = <a href="#L249">conv_sum</a> <a href="#L251">b</a> <k>in</k>
+        <k>let</k> th = MK_COMB(<a s=82>AP_TERM</a> <t>`(<m c=5>+</m>):<a s=21>real</a>-&gt;<a s=21>real</a>-&gt;<a s=21>real</a>`</t> <a href="#L252">ta</a>, <a href="#L252">tb</a>) <k>in</k>
+        <k>let</k> th2 = <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=144>REWR_CONV</a> <a s=173>RP_CERT_GLUE_FRAC_ADD</a> <a s=34>THENC</a>
+                    <a s=128>LAND_CONV</a> (<a s=106>RATOR_CONV</a> (<a s=104>RAND_CONV</a> <a s=107>rp_cert_poly_list_conv</a>)))) <a href="#L253">th</a> <k>in</k>
+        <a href="#L254">th2</a>
+    | _ -&gt; <a href="#L231">conv_term</a> <a href="#L249">t</a> <k>in</k>
+  <k>let</k> th4 = <a s=55>TRANS</a> <a href="#L214">th3</a> (<a href="#L249">conv_sum</a> (<a s=31>rand</a>(<a s=32>concl</a> <a href="#L214">th3</a>))) <k>in</k>
+  <k>let</k> al = <a s=22>rp_cert_eng_of_hol_list</a> (<a s=167>lhand</a>(<a s=167>lhand</a>(<a s=31>rand</a>(<a s=32>concl</a> <a href="#L258">th4</a>)))) <k>in</k>
+  <k>let</k> s0 = <a s=158>rp_cert_eng_lcm_den</a> <a href="#L259">al</a> <k>in</k>
+  <k>let</k> g = <a s=26>itlist</a> (<k>fun</k> a g -&gt; <a s=78>gcd_num</a> <a href="#L261">g</a> (fst(<a s=77>numdom</a> (<a href="#L261">a</a> <a s=9>*/</a> <a href="#L260">s0</a>))) ) <a href="#L259">al</a> <a s=1>rp_cert_eng_zero</a> <k>in</k>
+  <k>let</k> s = <k>if</k> <a href="#L261">g</a> <a s=14>=/</a> <a s=1>rp_cert_eng_zero</a> <k>then</k> <a href="#L260">s0</a> <k>else</k> <a href="#L260">s0</a> <a s=40>//</a> <a s=174>abs_num</a> <a href="#L261">g</a> <k>in</k>
+  <k>let</k> st = <a s=20>term_of_rat</a> <a href="#L262">s</a> <k>in</k>
+  <k>let</k> spos = <a s=175>rp_cert_cplx_lt</a> <t>`<m c=1>&amp;</m>0`</t> <a href="#L263">st</a> <k>in</k>
+  <k>let</k> th5 = <a s=102>MP</a> (<a s=83>ISPECL</a> [<a s=167>lhand</a>(<a s=167>lhand</a>(<a s=31>rand</a>(<a s=32>concl</a> <a href="#L258">th4</a>))); <a href="#L219">qt</a>; <a href="#L263">st</a>; <a href="#L194">x</a>] <a s=176>RP_CERT_GLUE_FRAC_SCALE</a>) <a href="#L264">spos</a> <k>in</k>
+  <k>let</k> th6 = <a s=103>CONV_RULE</a> (<a s=104>RAND_CONV</a> (<a s=128>LAND_CONV</a> (<a s=106>RATOR_CONV</a> (<a s=104>RAND_CONV</a> <a s=107>rp_cert_poly_list_conv</a>)))) <a href="#L265">th5</a> <k>in</k>
+  <k>let</k> th7 = <a s=55>TRANS</a> <a href="#L258">th4</a> <a href="#L266">th6</a> <k>in</k>
+  <a s=177>DISCH</a> <a href="#L221">hyp_q</a> <a href="#L267">th7</a>, (<a s=22>rp_cert_eng_of_hol_list</a> (<a s=167>lhand</a>(<a s=167>lhand</a>(<a s=31>rand</a>(<a s=32>concl</a> <a href="#L267">th7</a>))))), <a href="#L218">qpoly</a>, <a href="#L217">ds</a>, <a href="#L262">s</a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[68,""],[186,"../../hol-light/lib.ml.html"],[157,"../../hol-light/bignum_zarith.ml.html"],[197,"../../hol-light/parser.ml.html"],[187,"../../hol-light/lists.ml.html"],[159,"../../hol-light/calc_int.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[156,"../../hol-light/basics.ml.html"],[170,"../../hol-light/fusion.ml.html"],[160,"../../hol-light/calc_num.ml.html"],[168,"../../hol-light/equal.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[210,"../../hol-light/tactics.ml.html"],[195,"../../hol-light/nums.ml.html"],[199,"../../hol-light/printer.ml.html"],[207,"../../hol-light/simp.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[201,"../../hol-light/real.ml.html"],[158,"../../hol-light/bool.ml.html"],[72,"catalan_rp_cert_poly.ml.html"],[185,"../../hol-light/iterate.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[151,"../../hol-light/Multivariate/topology.ml.html"],[128,"../../hol-light/Library/products.ml.html"],[121,"../../hol-light/Library/grouptheory.ml.html"],[130,"../../hol-light/Library/ringtheory.ml.html"],[155,"../../hol-light/arith.ml.html"],[70,"catalan_rp_cert_glue.ml.html"],[66,"catalan_rp_cert_cplx.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,819,117],[3,91,29],[1,11,1],[1,12,2],[3,126,36],[1,14,3],[2,48,12],[3,132,39],[1,15,4],[1,17,5],[2,70,16],[4,76,12],[3,122,34],[1,21,6],[2,210,37],[2,199,35],[1,24,7],[5,708,132],[6,54,5],[7,1556,379],[1,26,8],[6,46,4],[8,356,57],[1,29,9],[2,118,23],[1,34,10],[1,40,11],[9,319,35],[2,205,36],[9,410,41],[9,492,52],[10,1478,40],[11,101,14],[12,425,26],[2,274,48],[2,265,47],[3,49,18],[13,982,124],[3,130,38],[14,240,28],[2,101,21],[15,749,71],[1,66,12],[2,188,33],[1,72,13],[16,627,41],[17,79,11],[1,75,14],[9,269,27],[17,80,24],[12,503,36],[9,657,72],[2,32,9],[9,501,54],[11,66,7],[1,82,15],[13,907,115],[7,58,374],[18,87,568],[19,397,242],[19,1783,261],[7,62,375],[16,666,55],[19,1782,232],[13,134,8],[12,566,41],[20,101,13],[1,86,16],[21,429,74],[21,159,69],[22,16,66],[22,31,4],[13,350,46],[12,645,47],[1,92,17],[3,158,48],[3,161,49],[3,79,25],[1,97,18],[1,104,19],[11,57,5],[21,294,36],[1,117,20],[23,1992,204],[23,2849,315],[24,2525,311],[24,2533,312],[7,2065,329],[25,1786,248],[25,10490,1214],[26,24230,1971],[26,25162,2035],[27,352,46],[27,667,97],[27,1071,155],[28,1177,141],[29,1623,174],[29,2174,215],[21,81,7],[21,431,56],[21,163,19],[11,344,40],[11,139,22],[11,195,29],[11,133,21],[22,462,44],[1,130,21],[1,131,22],[17,32,17],[18,105,570],[30,49,270],[25,2659,1253],[18,130,572],[30,146,271],[7,54,373],[18,122,571],[19,1764,255],[30,842,281],[25,2662,1254],[17,31,4],[1,135,23],[9,563,61],[21,124,13],[21,136,14],[21,263,32],[14,238,27],[11,145,23],[11,214,31],[16,630,42],[1,145,24],[1,151,25],[17,53,20],[21,98,68],[7,31,368],[7,44,371],[18,173,577],[19,1779,260],[7,65,376],[17,59,21],[17,52,7],[17,58,8],[1,161,26],[16,22,0],[31,131,6],[11,107,15],[31,137,7],[31,108,4],[31,120,5],[9,295,32],[32,31,3],[1,171,27],[32,61,4],[5,752,137],[5,781,138],[16,624,40],[1,183,28],[1,190,29],[1,194,30],[8,17,0],[8,160,19],[2,312,58],[2,77,17],[8,311,34],[22,20,67],[31,157,10],[11,22,0],[2,235,41],[31,143,8],[21,103,12],[9,541,57],[31,162,11],[31,152,9],[3,23,7],[32,7,0],[31,167,12],[21,181,20]];window.HOLDOC_SETS=[[2,3],[60,61],[62,63],[67,68],[85,86,87,88,89,90,91,92,93,94,95,96,97,98,99],[111,112,113],[114,115,116],[117,118,119,120],[137,138,139]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_fin_col.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_fin_col.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_fin_col.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-theorem"><a href="#L9" title="FIN_COL_DIGHYPS">FIN_COL_DIGHYPS</a></li>
+<li class="k-theorem"><a href="#L15" title="FIN_COL_ODD_BOUND">FIN_COL_ODD_BOUND</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_fin_col_odd.ml.html">src/catalan_fin_col_odd.ml</a></li><li><a href="catalan_fin_dig.ml.html">src/catalan_fin_dig.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_fin_final.ml.html">src/catalan_fin_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="19"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_FINITE_PLACE, columns at odd primes (prefix fin_col_): final file.    *)</c>
+<c>(* Discharges the scalar digit reductions (fin_dig_) in FIN_COL_ODD_BOUND.   *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_fin_col_odd.ml.html"><g>"src/catalan_fin_col_odd.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_fin_dig.ml.html"><g>"src/catalan_fin_dig.ml"</g></a>;;
+
+<k>let</k> <d s=1>FIN_COL_DIGHYPS</d> = <a s=2>prove</a>
+ (<t>`<a s=3>fin_col_dighyps</a>`</t>,
+  <a s=4>REWRITE_TAC</a>[<a s=5>fin_col_dighyps</a>] <a s=6>THEN</a> <a s=7>REPEAT</a> <a s=8>CONJ_TAC</a> <a s=6>THEN</a>
+  <a s=9>FIRST</a> (<a s=10>map</a> <a s=11>MATCH_ACCEPT_TAC</a>
+    [<a s=12>FIN_DIG_LEMMA31_M</a>; <a s=13>FIN_DIG_LEMMA31_Z</a>; <a s=14>FIN_DIG_CENTRAL_M</a>; <a s=15>FIN_DIG_CENTRAL_Z</a>]));;
+
+<k>let</k> <d s=16>FIN_COL_ODD_BOUND</d> = <a s=2>prove</a>
+ (<t>`forall <v>z</v> <v>N</v> <v>p</v>. <a s=17>rational</a> <v>z</v> <a s=18>/\</a> 1 <m c=0>&lt;=</m> <v>N</v> <a s=18>/\</a> <a s=22>prime</a> <v>p</v> <a s=18>/\</a> <a s=23>~</a>(<v>p</v> = 2) <a s=18>/\</a> 4 <m c=1>*</m> (65 <m c=1>*</m> <v>N</v>) <m c=2>&lt;</m> <v>p</v> <m c=1>*</m> <v>p</v> <a s=18>/\</a>
+           <v>p</v> <m c=0>&lt;=</m> 65 <m c=1>*</m> <v>N</v> <a s=18>/\</a> <a s=30>fin_zp</a> <v>p</v> <v>z</v>
+           <a s=31>==&gt;</a> <a s=32>fin_vge</a> <v>p</v> (<m c=3>--</m>(<m c=4>&amp;</m>(<a s=37>fin_loss</a> <v>N</v> <v>p</v>))) (<a s=38>cat_detq</a> <v>z</v> <v>N</v>)`</t>,
+  <a s=39>MP_TAC</a> <a s=40>FIN_COL_ODD_BOUND_COND</a> <a s=6>THEN</a> <a s=4>REWRITE_TAC</a>[<a s=1>FIN_COL_DIGHYPS</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[6,""],[210,"../../hol-light/tactics.ml.html"],[9,"catalan_fin_col_vec.ml.html"],[207,"../../hol-light/simp.ml.html"],[186,"../../hol-light/lib.ml.html"],[14,"catalan_fin_dig_m.ml.html"],[15,"catalan_fin_dig_z.ml.html"],[119,"../../hol-light/Library/floor.ml.html"],[158,"../../hol-light/bool.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[203,"../../hol-light/realax.ml.html"],[4,"catalan_fin_base.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[2,"catalan_defs.ml.html"],[8,"catalan_fin_col_odd.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,9,0],[2,907,115],[3,96,35],[4,666,55],[3,95,7],[2,134,8],[2,183,16],[2,538,67],[2,189,18],[5,48,12],[2,574,72],[6,405,14],[7,179,14],[6,525,16],[7,250,16],[1,15,1],[8,167,107],[9,98,68],[10,75,564],[11,274,273],[12,44795,2797],[10,2621,590],[9,429,74],[10,130,572],[11,146,271],[13,54,373],[10,78,565],[14,1767,256],[11,278,274],[15,12,65],[9,159,69],[15,15,66],[10,95,569],[16,2656,1252],[10,87,568],[14,397,242],[15,675,71],[17,170,56],[2,446,58],[18,527,45]];window.HOLDOC_SETS=[[19,20,21],[24,25,26],[27,28,29],[33,34],[35,36]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

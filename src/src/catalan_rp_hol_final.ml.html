@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_hol_final.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_hol_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_hol_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-theorem"><a href="#L12" title="RP_PICK_THM">RP_PICK_THM</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_hol_asm.ml.html">src/catalan_rp_hol_asm.ml</a></li><li><a href="catalan_rp_hol_bl.ml.html">src/catalan_rp_hol_bl.ml</a></li><li><a href="catalan_rp_hol_gla.ml.html">src/catalan_rp_hol_gla.ml</a></li><li><a href="catalan_rp_hol_glb.ml.html">src/catalan_rp_hol_glb.ml</a></li><li><a href="catalan_rp_hol_ck.ml.html">src/catalan_rp_hol_ck.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_rp_final.ml.html">src/catalan_rp_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="15"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* rp_hol_: RP_PICK_THM : |- RP_PICK_STMT  (Lemma 5.1 + Cauchy formula on    *)</c>
+<c>(* the unit circle).                                                          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_hol_asm.ml.html"><g>"src/catalan_rp_hol_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_hol_bl.ml.html"><g>"src/catalan_rp_hol_bl.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_hol_gla.ml.html"><g>"src/catalan_rp_hol_gla.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_hol_glb.ml.html"><g>"src/catalan_rp_hol_glb.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_hol_ck.ml.html"><g>"src/catalan_rp_hol_ck.ml"</g></a>;;
+
+<k>let</k> <d s=1>RP_PICK_THM</d> = <a s=2>prove</a>
+ (<t>`<a s=3>RP_PICK_STMT</a>`</t>,
+  <a s=4>MATCH_MP_TAC</a> <a s=5>RP_HOL_PICK_FROM_PARTS</a> <a s=6>THEN</a>
+  <a s=7>REWRITE_TAC</a>[<a s=8>RP_HOL_BL_THM</a>; <a s=9>RP_HOL_GLA_THM</a>; <a s=10>RP_HOL_GLB_THM</a>; <a s=11>RP_HOL_CK_THM</a>]);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[93,""],[210,"../../hol-light/tactics.ml.html"],[75,"catalan_rp_defs.ml.html"],[86,"catalan_rp_hol_asm.ml.html"],[207,"../../hol-light/simp.ml.html"],[88,"catalan_rp_hol_bl.ml.html"],[94,"catalan_rp_hol_gla.ml.html"],[96,"catalan_rp_hol_glb.ml.html"],[92,"catalan_rp_hol_ck.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,12,0],[2,907,115],[3,208,59],[2,582,73],[4,65,1],[2,134,8],[5,666,55],[6,127,4],[7,9,0],[8,317,13],[9,265,17]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

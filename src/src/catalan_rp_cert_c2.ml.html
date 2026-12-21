@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_cert_c2.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_cert_c2.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_cert_c2.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-value"><a href="#L7" title="rp_cert_c2_d">rp_cert_c2_d</a></li>
+<li class="k-value"><a href="#L8" title="RP_CERT_C2_OKP">RP_CERT_C2_OKP</a></li>
+<li class="k-value"><a href="#L9" title="RP_CERT_C2_OKV">RP_CERT_C2_OKV</a></li>
+<li class="k-value"><a href="#L10" title="rp_cert_c2_p">rp_cert_c2_p</a></li>
+<li class="k-value"><a href="#L11" title="rp_cert_c2_v">rp_cert_c2_v</a></li>
+<li class="k-value"><a href="#L12" title="rp_cert_c2_bx">rp_cert_c2_bx</a></li>
+<li class="k-value"><a href="#L13" title="rp_cert_c2_by">rp_cert_c2_by</a></li>
+<li class="k-value"><a href="#L15" title="RP_CERT_C2_X">RP_CERT_C2_X</a></li>
+<li class="k-value"><a href="#L28" title="RP_CERT_C2_Y">RP_CERT_C2_Y</a></li>
+<li class="k-value"><a href="#L38" title="RP_CERT_C2_NP">RP_CERT_C2_NP</a></li>
+<li class="k-value"><a href="#L39" title="RP_CERT_C2_NV">RP_CERT_C2_NV</a></li>
+<li class="k-value"><a href="#L41" title="RP_CERT2_THM">RP_CERT2_THM</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_cert_case.ml.html">src/catalan_rp_cert_case.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_rp_cert_final.ml.html">src/catalan_rp_cert_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="43"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CERT / case kappa = 2 (paper Section 7, first barrier, lambda = 0).  *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_cert_case.ml.html"><g>"src/catalan_rp_cert_case.ml"</g></a>;;
+
+<k>let</k> <d s=1>rp_cert_c2_d</d> = (<a s=2>rp_cert_c2_kappa</a>, <a s=3>rp_cert_c2_lam</a>, <a s=4>rp_cert_c2_lp</a>, <a s=5>rp_cert_c2_tp</a>, <a s=6>rp_cert_c2_lv</a>, <a s=7>rp_cert_c2_tv</a>);;
+<k>let</k> <d s=8>RP_CERT_C2_OKP</d> = <a s=9>rp_cert_case_ok</a> <a s=5>rp_cert_c2_tp</a>;;
+<k>let</k> <d s=10>RP_CERT_C2_OKV</d> = <a s=9>rp_cert_case_ok</a> <a s=7>rp_cert_c2_tv</a>;;
+<k>let</k> <d s=11>rp_cert_c2_p</d> = <a s=12>mk_comb</a>(<a s=12>mk_comb</a>(<t>`<a s=13>rp_cert_seq</a>`</t>, <a s=4>rp_cert_c2_lp</a>), <a s=5>rp_cert_c2_tp</a>);;
+<k>let</k> <d s=14>rp_cert_c2_v</d> = <a s=12>mk_comb</a>(<a s=12>mk_comb</a>(<t>`<a s=13>rp_cert_seq</a>`</t>, <a s=6>rp_cert_c2_lv</a>), <a s=7>rp_cert_c2_tv</a>);;
+<k>let</k> <d s=15>rp_cert_c2_bx</d> = <a s=16>rp_cert_chk_num</a> <g>"-984033/1000000"</g>;;
+<k>let</k> <d s=17>rp_cert_c2_by</d> = <a s=16>rp_cert_chk_num</a> <g>"-1608946/1000000"</g>;;
+
+<k>let</k> <d s=18>RP_CERT_C2_X</d> =
+  <k>let</k> x = <t>`x:<a s=19>real</a>`</t> <k>in</k>
+  <k>let</k> xth = <a s=20>ISPECL</a> [<a s=2>rp_cert_c2_kappa</a>; <a s=3>rp_cert_c2_lam</a>; <a s=4>rp_cert_c2_lp</a>; <a s=5>rp_cert_c2_tp</a>;
+                    <a s=6>rp_cert_c2_lv</a>; <a s=7>rp_cert_c2_tv</a>; <a href="#L16">x</a>] <a s=21>RP_CERT_GLUE_X_DERIV</a> <k>in</k>
+  <k>let</k> a,q,s,ds,gth = <a s=22>rp_cert_chk_deriv_setup</a> <a href="#L16">x</a> <a href="#L17">xth</a> <k>in</k>
+  <k>let</k> qs = <a s=23>rp_cert_chk_qsign2</a> q ds <k>in</k>
+  <k>let</k> f = <a s=24>list_mk_comb</a>(<t>`<a s=25>rp_X</a>`</t>, [<a s=2>rp_cert_c2_kappa</a>; <a s=3>rp_cert_c2_lam</a>; <a s=11>rp_cert_c2_p</a>; <a s=14>rp_cert_c2_v</a>]) <k>in</k>
+  <k>let</k> lofn lo = <k>if</k> <a href="#L22">lo</a> <a s=26>=/</a> <a s=16>rp_cert_chk_num</a> <g>"-1"</g> <k>then</k>
+     Some(<a s=27>rp_cert_case_xval</a> <a s=1>rp_cert_c2_d</a> <a s=8>RP_CERT_C2_OKP</a> <a s=10>RP_CERT_C2_OKV</a> <a href="#L22">lo</a>, None) <k>else</k> None <k>in</k>
+  <k>let</k> [tn; tp] = <a s=28>rp_cert_case_func</a> <a href="#L21">f</a> <a href="#L19">a</a> q s gth (<a s=29>CONJUNCT1</a> <a href="#L20">qs</a>) (<a s=30>CONJUNCT2</a> <a href="#L20">qs</a>) <a s=31>rp_cert_cert_c2x</a>
+     (<a s=27>rp_cert_case_xval</a> <a s=1>rp_cert_c2_d</a> <a s=8>RP_CERT_C2_OKP</a> <a s=10>RP_CERT_C2_OKV</a>) <a href="#L22">lofn</a> <a s=15>rp_cert_c2_bx</a> <k>in</k>
+  <a s=32>MATCH_MP</a> <a s=33>RP_CERT_CASE_XALL</a> (<a s=34>CONJ</a> <a href="#L24">tn</a> <a href="#L24">tp</a>);;
+
+<k>let</k> <d s=35>RP_CERT_C2_Y</d> =
+  <k>let</k> x = <t>`x:<a s=19>real</a>`</t> <k>in</k>
+  <k>let</k> yth = <a s=36>INST</a> [<a href="#L29">x</a>,<t>`s:<a s=19>real</a>`</t>] (<a s=20>ISPECL</a> [<a s=6>rp_cert_c2_lv</a>; <a s=7>rp_cert_c2_tv</a>; <t>`s:<a s=19>real</a>`</t>] <a s=37>RP_CERT_GLUE_Y_DERIV</a>) <k>in</k>
+  <k>let</k> a,q,s,ds,gth = <a s=22>rp_cert_chk_deriv_setup</a> <a href="#L29">x</a> <a href="#L30">yth</a> <k>in</k>
+  <k>let</k> qs = <a s=23>rp_cert_chk_qsign2</a> q ds <k>in</k>
+  <k>let</k> f = <a s=12>mk_comb</a>(<t>`<a s=38>rp_Y</a>`</t>, <a s=14>rp_cert_c2_v</a>) <k>in</k>
+  <k>let</k> [t] = <a s=28>rp_cert_case_func</a> <a href="#L33">f</a> <a href="#L31">a</a> q s gth (<a s=29>CONJUNCT1</a> <a href="#L32">qs</a>) (<a s=30>CONJUNCT2</a> <a href="#L32">qs</a>) <a s=39>rp_cert_cert_c2y</a>
+     (<a s=40>rp_cert_case_yval</a> (<a s=6>rp_cert_c2_lv</a>, <a s=7>rp_cert_c2_tv</a>) <a s=10>RP_CERT_C2_OKV</a>) (<k>fun</k> _ -&gt; None) <a s=17>rp_cert_c2_by</a> <k>in</k>
+  <a href="#L34">t</a>;;
+
+<k>let</k> <d s=41>RP_CERT_C2_NP</d> = <a s=42>rp_cert_case_nsq</a> <a s=4>rp_cert_c2_lp</a> <a s=5>rp_cert_c2_tp</a> <a s=8>RP_CERT_C2_OKP</a>;;
+<k>let</k> <d s=43>RP_CERT_C2_NV</d> = <a s=42>rp_cert_case_nsq</a> <a s=6>rp_cert_c2_lv</a> <a s=7>rp_cert_c2_tv</a> <a s=10>RP_CERT_C2_OKV</a>;;
+
+<k>let</k> <d s=44>RP_CERT2_THM</d> = <a s=45>rp_cert_case_final</a> <t>`<a s=46>RP_CERT2_STMT</a>`</t> <a s=47>RP_CERT2_STMT</a> <t>`true`</t>
+  <a s=11>rp_cert_c2_p</a> <a s=14>rp_cert_c2_v</a> <a s=15>rp_cert_c2_bx</a> <a s=17>rp_cert_c2_by</a> <a s=18>RP_CERT_C2_X</a> <a s=35>RP_CERT_C2_Y</a>
+  <a s=41>RP_CERT_C2_NP</a> <a s=43>RP_CERT_C2_NV</a> <a s=8>RP_CERT_C2_OKP</a> <a s=10>RP_CERT_C2_OKV</a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[62,""],[67,"catalan_rp_cert_data.ml.html"],[63,"catalan_rp_cert_case.ml.html"],[170,"../../hol-light/fusion.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[65,"catalan_rp_cert_check.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[158,"../../hol-light/bool.ml.html"],[70,"catalan_rp_cert_glue.ml.html"],[156,"../../hol-light/basics.ml.html"],[75,"catalan_rp_defs.ml.html"],[157,"../../hol-light/bignum_zarith.ml.html"],[64,"catalan_rp_cert_certdata.ml.html"],[167,"../../hol-light/drule.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,7,0],[2,11,6],[2,12,7],[2,13,8],[2,14,9],[2,20,10],[2,21,11],[1,8,1],[3,19,1],[1,9,2],[1,10,3],[4,269,27],[5,25,15],[1,11,4],[1,12,5],[6,8,0],[1,13,6],[1,15,7],[7,1556,379],[8,294,36],[9,61,2],[6,449,36],[6,527,43],[10,102,10],[11,136,51],[12,122,34],[3,78,6],[3,129,11],[8,124,13],[8,136,14],[13,22,2],[14,501,17],[3,188,15],[8,103,12],[1,28,8],[4,563,61],[9,89,3],[11,144,52],[13,45,3],[3,90,7],[1,38,9],[3,179,14],[1,39,10],[1,41,11],[3,195,16],[11,262,63],[11,261,30]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

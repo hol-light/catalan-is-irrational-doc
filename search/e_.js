@@ -1,0 +1,1 @@
+HOLDOC.shard("e_",[["e","e","value","hol-light/tactics.ml.html#L934","HOL Light: tactics.ml"],["E_APPROX_32","E_APPROX_32","theorem","hol-light/Multivariate/transcendentals.ml.html#L1942","HOL Light: Multivariate/transcendentals.ml"]]);

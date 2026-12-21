@@ -1,0 +1,1 @@
+HOLDOC.defs(106,[["theorem","RP_IP_ROW_FACTOR","|- forall D x r m.\n     rp_xif x * x pow m + rp_xin x * x pow (r + D) =\n     (x pow m + rp_hval D x * x pow r) * rp_xif x","src/catalan_rp_ip_final.ml:10"],["theorem","RP_IP_THM","|- RP_LA_STMT /\\ RP_PICK_STMT ==> RP_INTERP_STMT","src/catalan_rp_ip_final.ml:17"]]);

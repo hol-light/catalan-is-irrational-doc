@@ -1,0 +1,1 @@
+HOLDOC.defs(86,[["value","rp_hol_pick_tac","","src/catalan_rp_hol_asm.ml:5"],["theorem","RP_HOL_PICK_FROM_PARTS","|- RP_HOL_BL_STMT /\\ RP_HOL_GLA_STMT /\\ RP_HOL_GLB_STMT /\\ RP_HOL_CK_STMT\n   ==> RP_PICK_STMT","src/catalan_rp_hol_asm.ml:65"]]);

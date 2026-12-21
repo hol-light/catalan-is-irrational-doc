@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rp_la_final.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rp_la_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rp_la_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-theorem"><a href="#L11" title="RP_LA_THM">RP_LA_THM</a></li>
+<li class="k-theorem"><a href="#L12" title="RP_HAD_THM">RP_HAD_THM</a></li></ul></details>
+<details open><summary>Loads (4)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_rp_defs.ml.html">src/catalan_rp_defs.ml</a></li><li><a href="catalan_rp_la_det.ml.html">src/catalan_rp_la_det.ml</a></li><li><a href="catalan_rp_la_had.ml.html">src/catalan_rp_la_had.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_rp_final.ml.html">src/catalan_rp_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="12"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* rp_la_ final: both statements of part LA of CAT_REAL_PLACE.              *)</c>
+<c>(*   RP_LA_THM  : |- RP_LA_STMT   (src/catalan_rp_la_det.ml)                 *)</c>
+<c>(*   RP_HAD_THM : |- RP_HAD_STMT  (src/catalan_rp_la_had.ml)                 *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_rp_defs.ml.html"><g>"src/catalan_rp_defs.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_la_det.ml.html"><g>"src/catalan_rp_la_det.ml"</g></a>;;
+<a s=0>needs</a> <a href="catalan_rp_la_had.ml.html"><g>"src/catalan_rp_la_had.ml"</g></a>;;
+
+<k>let</k> <d s=1>RP_LA_THM</d> = <a s=2>prove</a>(<t>`<a s=3>RP_LA_STMT</a>`</t>, <a s=4>ACCEPT_TAC</a> <m c=0>RP_LA_THM</m>);;
+<k>let</k> <d s=6>RP_HAD_THM</d> = <a s=2>prove</a>(<t>`<a s=7>RP_HAD_STMT</a>`</t>, <a s=4>ACCEPT_TAC</a> <m c=1>RP_HAD_THM</m>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[111,""],[210,"../../hol-light/tactics.ml.html"],[75,"catalan_rp_defs.ml.html"],[110,"catalan_rp_la_det.ml.html"],[112,"catalan_rp_la_had.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,11,0],[2,907,115],[3,189,58],[2,337,45],[4,519,24],[1,12,1],[3,178,57],[5,600,43]];window.HOLDOC_SETS=[[1,5],[6,8]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

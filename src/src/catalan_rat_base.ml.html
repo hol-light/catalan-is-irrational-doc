@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_rat_base.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_rat_base.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_rat_base.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (8)</summary><ul class="outline"><li class="k-definition"><a href="#L8" title="rat_g">rat_g</a></li>
+<li class="k-constant"><a href="#L9" title="rat_g">rat_g</a></li>
+<li class="k-definition"><a href="#L12" title="rat_M">rat_M</a></li>
+<li class="k-constant"><a href="#L13" title="rat_M">rat_M</a></li>
+<li class="k-definition"><a href="#L15" title="rat_Z">rat_Z</a></li>
+<li class="k-constant"><a href="#L16" title="rat_Z">rat_Z</a></li>
+<li class="k-definition"><a href="#L19" title="rat_kappa">rat_kappa</a></li>
+<li class="k-constant"><a href="#L20" title="rat_kappa">rat_kappa</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_defs.ml.html">src/catalan_defs.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="catalan_rat_final.ml.html">src/catalan_rat_final.ml</a></li><li><a href="catalan_rat_kvals.ml.html">src/catalan_rat_kvals.ml</a></li><li><a href="catalan_rat_mom.ml.html">src/catalan_rat_mom.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="20"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_RATIONALITY: shared basic definitions (prefix rat).                   *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_defs.ml.html"><g>"src/catalan_defs.ml"</g></a>;;
+
+<c>(* Inner integral g_j(t) = int_0^1 s^j / (1 - t s) ds *)</c>
+<k>let</k> <d s=1>rat_g</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>rat_g</d> j t = <a s=5>real_integral</a> (real_interval[<m c=1>&amp;</m>0,<m c=1>&amp;</m>1]) (\<v>s</v>. <v>s</v> <m c=2>pow</m> j <m c=3>/</m> (<m c=1>&amp;</m>1 <m c=4>-</m> t <m c=5>*</m> <v>s</v>))`</t>;;
+
+<c>(* Monomial moments M(i,j), Z(i,j) of Equation (6) *)</c>
+<k>let</k> <d s=20>rat_M</d> = <m c=0>new_definition</m>
+ <t>`<d s=21>rat_M</d> i j = <a s=22>cat_mixed</a> (\<v>t</v>. <v>t</v> <m c=2>pow</m> i) (\<v>s</v>. <v>s</v> <m c=2>pow</m> j)`</t>;;
+
+<k>let</k> <d s=23>rat_Z</d> = <m c=0>new_definition</m>
+ <t>`<d s=24>rat_Z</d> i j = <a s=25>cat_zeta</a> (\<v>t</v>. <v>t</v> <m c=2>pow</m> i) (\<v>s</v>. <v>s</v> <m c=2>pow</m> j)`</t>;;
+
+<c>(* zeta(2), realised as Z(0,0) *)</c>
+<k>let</k> <d s=26>rat_kappa</d> = <m c=0>new_definition</m>
+ <t>`<d s=27>rat_kappa</d> = <a s=24>rat_Z</a> 0 0`</t>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[51,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[155,"../../hol-light/arith.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[2,"catalan_defs.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[2,575,19],[3,150,27],[1,9,4],[4,8554,1434],[5,87,568],[6,397,242],[5,173,577],[6,1779,260],[7,65,376],[6,1783,261],[7,62,375],[5,122,571],[6,1764,255],[8,842,281],[9,2662,1254],[5,130,572],[8,146,271],[7,54,373],[1,12,1],[1,13,5],[10,95,42],[1,15,2],[1,16,6],[10,101,43],[1,19,3],[1,20,7]];window.HOLDOC_SETS=[[2,3],[6,7],[8,9,10],[11,12],[13,14,15,16],[17,18,19]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

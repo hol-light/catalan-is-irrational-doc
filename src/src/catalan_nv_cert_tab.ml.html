@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_nv_cert_tab.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_nv_cert_tab.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_nv_cert_tab.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (21)</summary><ul class="outline"><li class="k-value"><a href="#L8" title="nv_cert_thash">nv_cert_thash</a></li>
+<li class="k-value"><a href="#L15" title="nv_cert_tsize">nv_cert_tsize</a></li>
+<li class="k-value"><a href="#L16" title="nv_cert_tbl">nv_cert_tbl</a></li>
+<li class="k-value"><a href="#L17" title="nv_cert_tcount">nv_cert_tcount</a></li>
+<li class="k-value"><a href="#L19" title="nv_cert_find">nv_cert_find</a></li>
+<li class="k-value"><a href="#L23" title="nv_cert_store">nv_cert_store</a></li>
+<li class="k-value"><a href="#L27" title="nv_cert_arith_consts">nv_cert_arith_consts</a></li>
+<li class="k-value"><a href="#L31" title="nv_cert_isnum">nv_cert_isnum</a></li>
+<li class="k-value"><a href="#L37" title="nv_cert_normc">nv_cert_normc</a></li>
+<li class="k-value"><a href="#L41" title="nv_cert_norm">nv_cert_norm</a></li>
+<li class="k-value"><a href="#L43" title="nv_cert_ival">nv_cert_ival</a></li>
+<li class="k-value"><a href="#L45" title="nv_cert_ne_th">nv_cert_ne_th</a></li>
+<li class="k-value"><a href="#L48" title="nv_cert_real_div_conv">nv_cert_real_div_conv</a></li>
+<li class="k-value"><a href="#L50" title="nv_cert_step_spec">nv_cert_step_spec</a></li>
+<li class="k-value"><a href="#L54" title="nv_cert_le_tbl">nv_cert_le_tbl</a></li>
+<li class="k-value"><a href="#L56" title="nv_cert_le_th">nv_cert_le_th</a></li>
+<li class="k-value"><a href="#L61" title="nv_cert_cong">nv_cert_cong</a></li>
+<li class="k-value"><a href="#L66" title="nv_cert_via">nv_cert_via</a></li>
+<li class="k-value"><a href="#L68" title="nv_cert_cong_raw">nv_cert_cong_raw</a></li>
+<li class="k-value"><a href="#L141" title="nv_cert_fold">nv_cert_fold</a></li>
+<li class="k-value"><a href="#L155" title="nv_cert_entry">nv_cert_entry</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_nv_cert_lem.ml.html">src/catalan_nv_cert_lem.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="catalan_nv_cert.ml.html">src/catalan_nv_cert.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="168"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_NONVANISHING, part C: congruences modulo 101 for all the rational     *)</c>
+<c>(* data at N = 1, computed lazily and memoized.                              *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_nv_cert_lem.ml.html"><g>"src/catalan_nv_cert_lem.ml"</g></a>;;
+
+<k>let</k> <k>rec</k> <d s=1>nv_cert_thash</d> tm =
+  <k>match</k> <a href="#L8">tm</a> <k>with</k>
+    Var(n,_) -&gt; Hashtbl.hash <a href="#L10">n</a>
+  | Const(n,_) -&gt; Hashtbl.hash <a href="#L11">n</a>
+  | Comb(s,t) -&gt; (<a s=1>nv_cert_thash</a> <a href="#L12">s</a> * 65599 + <a s=1>nv_cert_thash</a> <a href="#L12">t</a> + 1) <k>land</k> 0x3FFFFFFF
+  | Abs(v,b) -&gt; (<a s=1>nv_cert_thash</a> <a href="#L13">v</a> * 31 + <a s=1>nv_cert_thash</a> <a href="#L13">b</a> + 7) <k>land</k> 0x3FFFFFFF;;
+
+<k>let</k> <d s=2>nv_cert_tsize</d> = 262144;;
+<k>let</k> <d s=3>nv_cert_tbl</d> : (term * thm) list array = Array.make <a s=2>nv_cert_tsize</a> [];;
+<k>let</k> <d s=4>nv_cert_tcount</d> = ref 0;;
+
+<k>let</k> <d s=5>nv_cert_find</d> tm =
+  <k>let</k> h = <a s=1>nv_cert_thash</a> <a href="#L19">tm</a> <k>land</k> (<a s=2>nv_cert_tsize</a> - 1) <k>in</k>
+  snd(List.find (<k>fun</k> (t,_) -&gt; <a href="#L21">t</a> = <a href="#L19">tm</a>) nv_cert_tbl.(<a href="#L20">h</a>));;
+
+<k>let</k> <d s=6>nv_cert_store</d> tm th =
+  <k>let</k> h = <a s=1>nv_cert_thash</a> <a href="#L23">tm</a> <k>land</k> (<a s=2>nv_cert_tsize</a> - 1) <k>in</k>
+  nv_cert_tbl.(<a href="#L24">h</a>) &lt;- (<a href="#L23">tm</a>,<a href="#L23">th</a>) :: nv_cert_tbl.(<a href="#L24">h</a>); incr <a s=4>nv_cert_tcount</a>;;
+
+<k>let</k> <d s=7>nv_cert_arith_consts</d> =
+  [<g>"real_add"</g>; <g>"real_sub"</g>; <g>"real_mul"</g>; <g>"real_div"</g>; <g>"real_inv"</g>; <g>"real_neg"</g>;
+   <g>"real_pow"</g>; <g>"real_of_num"</g>; <g>"NUMERAL"</g>; <g>"BIT0"</g>; <g>"BIT1"</g>; <g>"_0"</g>];;
+
+<k>let</k> <k>rec</k> <d s=8>nv_cert_isnum</d> tm =
+  <k>match</k> <a href="#L31">tm</a> <k>with</k>
+    Const(c,_) -&gt; <a s=9>mem</a> <a href="#L33">c</a> <a s=7>nv_cert_arith_consts</a>
+  | Comb(s,t) -&gt; <a s=8>nv_cert_isnum</a> <a href="#L34">s</a> &amp;&amp; <a s=8>nv_cert_isnum</a> <a href="#L34">t</a>
+  | _ -&gt; <k>false</k>;;
+
+<k>let</k> <d s=10>nv_cert_normc</d> =
+  <a s=11>NUM_REDUCE_CONV</a> <a s=12>THENC</a> <a s=13>DEPTH_CONV</a> <a s=14>NUM_BINOM_CONV</a> <a s=12>THENC</a>
+  <a s=15>REWRITE_CONV</a>[] <a s=12>THENC</a> <a s=11>NUM_REDUCE_CONV</a>;;
+
+<k>let</k> <d s=16>nv_cert_norm</d> th = <a s=17>CONV_RULE</a> <a s=10>nv_cert_normc</a> <a href="#L41">th</a>;;
+
+<k>let</k> <d s=18>nv_cert_ival</d> tm = <a s=19>nv_cert_numval</a> <a href="#L43">tm</a>;;
+
+<k>let</k> <d s=20>nv_cert_ne_th</d> m n =
+  <a s=21>EQF_ELIM</a>(<a s=22>NUM_EQ_CONV</a>(<a s=23>mk_eq</a>(<a s=24>nv_cert_mk_num</a> <a href="#L45">m</a>,<a s=24>nv_cert_mk_num</a> <a href="#L45">n</a>)));;
+
+<k>let</k> <d s=25>nv_cert_real_div_conv</d> = <a s=26>REWR_CONV</a> <a s=27>real_div</a>;;
+
+<k>let</k> <d s=28>nv_cert_step_spec</d> =
+  Array.map (<k>fun</k> th -&gt; <k>if</k> <a href="#L51">th</a> = <a s=29>TRUTH</a> <k>then</k> <a href="#L51">th</a> <k>else</k>
+     <a s=30>SPEC_ALL</a> <a href="#L51">th</a>) <a s=31>nv_cert_step_tab</a>;;
+
+<k>let</k> <d s=32>nv_cert_le_tbl</d> : (int * int, thm) Hashtbl.t = Hashtbl.create 5000;;
+
+<k>let</k> <d s=33>nv_cert_le_th</d> a k =
+  <k>try</k> Hashtbl.find <a s=32>nv_cert_le_tbl</a> (<a href="#L56">a</a>,<a href="#L56">k</a>) <k>with</k> Not_found -&gt;
+  <k>let</k> th = <a s=34>nv_cert_arith</a> (<a s=35>mk_binop</a> <t>`(<m c=0>&lt;=</m>):num-&gt;num-&gt;bool`</t> (<a s=24>nv_cert_mk_num</a> <a href="#L56">a</a>) (<a s=24>nv_cert_mk_num</a> <a href="#L56">k</a>)) <k>in</k>
+  Hashtbl.replace <a s=32>nv_cert_le_tbl</a> (<a href="#L56">a</a>,<a href="#L56">k</a>) <a href="#L58">th</a>; <a href="#L58">th</a>;;
+
+<k>let</k> <k>rec</k> <d s=39>nv_cert_cong</d> tm =
+  <k>try</k> <a s=5>nv_cert_find</a> <a href="#L61">tm</a> <k>with</k> Not_found -&gt;
+  <k>let</k> th = <a s=40>nv_cert_cong_raw</a> <a href="#L61">tm</a> <k>in</k>
+  <a s=6>nv_cert_store</a> <a href="#L61">tm</a> <a href="#L63">th</a>; <a href="#L63">th</a>
+
+<k>and</k> <d s=41>nv_cert_via</d> eth = <a s=42>nv_cert_eq</a> <a href="#L66">eth</a> (<a s=39>nv_cert_cong</a> (<a s=43>rand</a>(<a s=44>concl</a> <a href="#L66">eth</a>)))
+
+<k>and</k> <d s=40>nv_cert_cong_raw</d> tm =
+  <k>if</k> <a s=8>nv_cert_isnum</a> <a href="#L68">tm</a> <k>then</k>
+    (<k>if</k> <a s=45>is_comb</a> <a href="#L68">tm</a> &amp;&amp; <a s=46>rator</a> <a href="#L68">tm</a> = <t>`real_of_num`</t> &amp;&amp; <a s=47>is_numeral</a> (<a s=43>rand</a> <a href="#L68">tm</a>) &amp;&amp;
+        <a s=19>nv_cert_numval</a> (<a s=43>rand</a> <a href="#L68">tm</a>) &lt; 101
+     <k>then</k> <a s=48>nv_cert_refl</a> (<a s=43>rand</a> <a href="#L68">tm</a>) <k>else</k> <a s=49>nv_cert_rat</a> <a href="#L68">tm</a>)
+  <k>else</k>
+  <k>let</k> hd,args = <a s=50>strip_comb</a> <a href="#L68">tm</a> <k>in</k>
+  <k>match</k> <a href="#L74">hd</a>,args <k>with</k>
+    Const(<g>"real_add"</g>,_),[x;y] -&gt; <a s=51>nv_cert_add</a> (<a s=39>nv_cert_cong</a> <a href="#L76">x</a>) (<a s=39>nv_cert_cong</a> <a href="#L76">y</a>)
+  | Const(<g>"real_sub"</g>,_),[x;y] -&gt; <a s=52>nv_cert_sub</a> (<a s=39>nv_cert_cong</a> <a href="#L77">x</a>) (<a s=39>nv_cert_cong</a> <a href="#L77">y</a>)
+  | Const(<g>"real_mul"</g>,_),[x;y] -&gt; <a s=53>nv_cert_mul</a> (<a s=39>nv_cert_cong</a> <a href="#L78">x</a>) (<a s=39>nv_cert_cong</a> <a href="#L78">y</a>)
+  | Const(<g>"real_neg"</g>,_),[x] -&gt; <a s=54>nv_cert_neg</a> (<a s=39>nv_cert_cong</a> <a href="#L79">x</a>)
+  | Const(<g>"real_div"</g>,_),[x;y] -&gt; <a s=41>nv_cert_via</a> (<a s=25>nv_cert_real_div_conv</a> <a href="#L68">tm</a>)
+  | _ -&gt;
+  <k>if</k> <a s=55>exists</a> (<k>fun</k> a -&gt; <a s=56>type_of</a> <a href="#L82">a</a> = <t>`:num`</t> &amp;&amp; not (<a s=47>is_numeral</a> <a href="#L82">a</a>)) args <k>then</k>
+    <k>let</k> eth = <a s=11>NUM_REDUCE_CONV</a> <a href="#L68">tm</a> <k>in</k>
+    <k>if</k> <a s=43>rand</a>(<a s=44>concl</a> <a href="#L83">eth</a>) = <a href="#L68">tm</a> <k>then</k> failwith (<g>"nv_cert_cong: "</g> ^ <a s=57>string_of_term</a> <a href="#L68">tm</a>)
+    <k>else</k> <a s=41>nv_cert_via</a> <a href="#L83">eth</a>
+  <k>else</k>
+  <k>match</k> <a href="#L74">hd</a>,args <k>with</k>
+    Const(<g>"cheb_T"</g>,_),[d;k] -&gt;
+      <k>let</k> dv = <a s=18>nv_cert_ival</a> <a href="#L88">d</a> <k>and</k> kv = <a s=18>nv_cert_ival</a> <a href="#L88">k</a> <k>in</k>
+      <k>if</k> <a href="#L89">dv</a> &lt; <a href="#L89">kv</a> <k>then</k>
+        <a s=41>nv_cert_via</a> (<a s=58>MP</a> (<a s=59>SPECL</a> [<a href="#L88">d</a>;<a href="#L88">k</a>] <a s=60>NV_CERT_CHEB_T_ZERO</a>)
+                        (<a s=61>EQT_ELIM</a>(<a s=62>NUM_LT_CONV</a>(<a s=35>mk_binop</a> <t>`(<m c=1>&lt;</m>):num-&gt;num-&gt;bool`</t> <a href="#L88">d</a> <a href="#L88">k</a>))))
+      <k>else</k> <k>if</k> <a href="#L89">dv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> <a href="#L88">k</a> (<a s=67>CONJUNCT1</a> <a s=68>NV_CERT_CHEB_T_01</a>)))
+      <k>else</k> <k>if</k> <a href="#L89">dv</a> = 1 <k>then</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> <a href="#L88">k</a> (<a s=69>CONJUNCT2</a> <a s=68>NV_CERT_CHEB_T_01</a>)))
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=59>SPECL</a> [<a s=24>nv_cert_mk_num</a> (<a href="#L89">dv</a> - 2); <a href="#L88">k</a>] <a s=70>NV_CERT_CHEB_T_STEP</a>))
+  | Const(<g>"cheb_U"</g>,_),[d;k] -&gt;
+      <k>let</k> dv = <a s=18>nv_cert_ival</a> <a href="#L96">d</a> <k>and</k> kv = <a s=18>nv_cert_ival</a> <a href="#L96">k</a> <k>in</k>
+      <k>if</k> <a href="#L97">dv</a> &lt; <a href="#L97">kv</a> <k>then</k>
+        <a s=41>nv_cert_via</a> (<a s=58>MP</a> (<a s=59>SPECL</a> [<a href="#L96">d</a>;<a href="#L96">k</a>] <a s=71>NV_CERT_CHEB_U_ZERO</a>)
+                        (<a s=61>EQT_ELIM</a>(<a s=62>NUM_LT_CONV</a>(<a s=35>mk_binop</a> <t>`(<m c=1>&lt;</m>):num-&gt;num-&gt;bool`</t> <a href="#L96">d</a> <a href="#L96">k</a>))))
+      <k>else</k> <k>if</k> <a href="#L97">dv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> <a href="#L96">k</a> (<a s=67>CONJUNCT1</a> <a s=72>NV_CERT_CHEB_U_01</a>)))
+      <k>else</k> <k>if</k> <a href="#L97">dv</a> = 1 <k>then</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> <a href="#L96">k</a> (<a s=69>CONJUNCT2</a> <a s=72>NV_CERT_CHEB_U_01</a>)))
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=59>SPECL</a> [<a s=24>nv_cert_mk_num</a> (<a href="#L97">dv</a> - 2); <a href="#L96">k</a>] <a s=73>NV_CERT_CHEB_U_STEP</a>))
+  | Const(<g>"cat_m"</g>,_),[i] -&gt; <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> <a href="#L104">i</a> <a s=74>NV_CERT_M_EVEN</a>))
+  | Const(<g>"cat_kminus"</g>,_),[d] -&gt;
+      <k>let</k> dv = <a s=18>nv_cert_ival</a> <a href="#L105">d</a> <k>in</k>
+      <k>if</k> <a href="#L106">dv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=67>CONJUNCT1</a> <a s=75>NV_CERT_K01</a>)
+      <k>else</k> <k>if</k> <a href="#L106">dv</a> = 1 <k>then</k> <a s=41>nv_cert_via</a> (<a s=67>CONJUNCT1</a>(<a s=69>CONJUNCT2</a> <a s=75>NV_CERT_K01</a>))
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> (<a s=24>nv_cert_mk_num</a> (<a href="#L106">dv</a> - 2)) <a s=76>NV_CERT_KM_STEP</a>))
+  | Const(<g>"cat_kplus"</g>,_),[d] -&gt;
+      <k>let</k> dv = <a s=18>nv_cert_ival</a> <a href="#L110">d</a> <k>in</k>
+      <k>if</k> <a href="#L111">dv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=67>CONJUNCT1</a>(<a s=69>CONJUNCT2</a>(<a s=69>CONJUNCT2</a> <a s=75>NV_CERT_K01</a>)))
+      <k>else</k> <k>if</k> <a href="#L111">dv</a> = 1 <k>then</k> <a s=41>nv_cert_via</a> (<a s=69>CONJUNCT2</a>(<a s=69>CONJUNCT2</a>(<a s=69>CONJUNCT2</a> <a s=75>NV_CERT_K01</a>)))
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=66>SPEC</a> (<a s=24>nv_cert_mk_num</a> (<a href="#L111">dv</a> - 2)) <a s=77>NV_CERT_KP_STEP</a>))
+  | Const(<g>"cat_M0"</g>,_),[i;j] -&gt;
+      <k>let</k> iv = <a s=18>nv_cert_ival</a> <a href="#L115">i</a> <k>and</k> jv = <a s=18>nv_cert_ival</a> <a href="#L115">j</a> <k>in</k>
+      <k>if</k> <a href="#L116">jv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=66>SPEC</a> <a href="#L115">i</a> <a s=78>NV_CERT_M0_I0</a>)
+      <k>else</k> <k>if</k> <a href="#L116">iv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=66>SPEC</a> <a href="#L115">j</a> <a s=79>NV_CERT_M0_0J</a>)
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=59>SPECL</a> [<a s=24>nv_cert_mk_num</a> (<a href="#L116">iv</a> - 1); <a s=24>nv_cert_mk_num</a> (<a href="#L116">jv</a> - 1)]
+                                        <a s=80>NV_CERT_M0_REC</a>))
+  | Const(<g>"cat_harm"</g>,_),[d;n] -&gt;
+      <k>let</k> nv = <a s=18>nv_cert_ival</a> <a href="#L121">n</a> <k>in</k>
+      <k>if</k> <a href="#L122">nv</a> = 0 <k>then</k> <a s=41>nv_cert_via</a> (<a s=66>SPEC</a> <a href="#L121">d</a> <a s=81>NV_CERT_HARM_0</a>)
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=59>SPECL</a> [<a href="#L121">d</a>; <a s=24>nv_cert_mk_num</a> (<a href="#L122">nv</a> - 1)] <a s=82>NV_CERT_HARM_STEP</a>))
+  | Const(<g>"cat_Z0"</g>,_),[i;j] -&gt;
+      <k>let</k> iv = <a s=18>nv_cert_ival</a> <a href="#L125">i</a> <k>and</k> jv = <a s=18>nv_cert_ival</a> <a href="#L125">j</a> <k>in</k>
+      <k>if</k> <a href="#L126">iv</a> = <a href="#L126">jv</a> <k>then</k> <a s=41>nv_cert_via</a> (<a s=66>SPEC</a> <a href="#L125">i</a> <a s=83>NV_CERT_Z0_EQ</a>)
+      <k>else</k> <a s=41>nv_cert_via</a> (<a s=58>MP</a> (<a s=59>SPECL</a> [<a href="#L125">i</a>;<a href="#L125">j</a>] <a s=84>NV_CERT_Z0_NE</a>) (<a s=20>nv_cert_ne_th</a> <a href="#L126">iv</a> <a href="#L126">jv</a>))
+  | Const(<g>"nv_cert_mt"</g>,_),[k;i] -&gt; <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=59>SPECL</a> [<a href="#L129">k</a>;<a href="#L129">i</a>] <a s=85>NV_CERT_MT_EXP</a>))
+  | Const(<g>"nv_cert_zt"</g>,_),[k;i] -&gt; <a s=41>nv_cert_via</a> (<a s=16>nv_cert_norm</a> (<a s=59>SPECL</a> [<a href="#L130">k</a>;<a href="#L130">i</a>] <a s=86>NV_CERT_ZT_EXP</a>))
+  | Const(<g>"cat_pcoef"</g>,_),[n;r;i] <k>when</k> n = <t>`1`</t> -&gt;
+      <a s=41>nv_cert_via</a> ((<a s=15>REWRITE_CONV</a>[<a s=87>NV_CERT_PCOEF</a>; <a s=88>NV_CERT_MULFAC2</a>; <a s=89>NV_CERT_REVC63</a>; <a s=90>cat_dist</a>]
+                    <a s=12>THENC</a> <a s=10>nv_cert_normc</a>) <a href="#L68">tm</a>)
+  | Const(<g>"cat_dcoef"</g>,_),[n;r;i] <k>when</k> n = <t>`1`</t> -&gt;
+      <a s=41>nv_cert_via</a> ((<a s=15>REWRITE_CONV</a>[<a s=91>NV_CERT_DCOEF</a>; <a s=88>NV_CERT_MULFAC2</a>; <a s=89>NV_CERT_REVC63</a>; <a s=90>cat_dist</a>;
+                                 <a s=92>cat_sgn</a>] <a s=12>THENC</a> <a s=10>nv_cert_normc</a>) <a href="#L68">tm</a>)
+  | Const(<g>"cat_entryq"</g>,_),[z;n;r;k] <k>when</k> z = <t>`<m c=2>&amp;</m>0`</t> &amp;&amp; n = <t>`1`</t> -&gt; <a s=95>nv_cert_entry</a> <a href="#L137">r</a> <a href="#L137">k</a>
+  | _ -&gt; failwith (<g>"nv_cert_cong: no rule for "</g> ^ <a s=57>string_of_term</a> <a href="#L68">tm</a>)
+
+<c>(* cong theorem for sum(a..n) f, f a lambda whose body is a product x * y *)</c>
+<k>and</k> <d s=96>nv_cert_fold</d> a n f =
+  <k>let</k> atm = <a s=24>nv_cert_mk_num</a> <a href="#L141">a</a> <k>in</k>
+  <k>let</k> fv = <a s=97>mk_var</a>(<g>"f"</g>,<a s=56>type_of</a> <a href="#L141">f</a>) <k>in</k>
+  <k>let</k> th0 = <a s=17>CONV_RULE</a> (<a s=98>RAND_CONV</a> <a s=99>BETA_CONV</a>) (<a s=100>ISPECL</a> [<a href="#L141">f</a>; <a href="#L142">atm</a>] <a s=101>SUM_SING_NUMSEG</a>) <k>in</k>
+  <k>let</k> <k>rec</k> go k acc =
+    <k>if</k> <a href="#L145">k</a> &gt; <a href="#L141">n</a> <k>then</k> <a href="#L145">acc</a> <k>else</k>
+    <k>let</k> th = <a s=102>INST</a> [<a href="#L142">atm</a>,<a s=103>nv_cert_va</a>; <a href="#L141">f</a>,<a href="#L143">fv</a>] nv_cert_step_spec.(<a href="#L145">k</a>) <k>in</k>
+    <k>let</k> th = <a s=58>MP</a> <a href="#L147">th</a> (<a s=33>nv_cert_le_th</a> <a href="#L141">a</a> <a href="#L145">k</a>) <k>in</k>
+    <k>let</k> th = <a s=17>CONV_RULE</a> (<a s=98>RAND_CONV</a> (<a s=98>RAND_CONV</a> <a s=99>BETA_CONV</a>)) <a href="#L148">th</a> <k>in</k>
+    <k>let</k> xy = <a s=43>rand</a>(<a s=43>rand</a>(<a s=44>concl</a> <a href="#L149">th</a>)) <k>in</k>
+    <k>let</k> c = <a s=104>nv_cert_muladd</a> <a href="#L145">acc</a> (<a s=39>nv_cert_cong</a> (<a s=105>lhand</a> <a href="#L150">xy</a>)) (<a s=39>nv_cert_cong</a> (<a s=43>rand</a> <a href="#L150">xy</a>)) <k>in</k>
+    <a href="#L145">go</a> (<a href="#L145">k</a> + 1) (<a s=42>nv_cert_eq</a> <a href="#L149">th</a> <a href="#L151">c</a>) <k>in</k>
+  <a href="#L145">go</a> (<a href="#L141">a</a> + 1) (<a s=42>nv_cert_eq</a> <a href="#L144">th0</a> (<a s=39>nv_cert_cong</a> (<a s=43>rand</a>(<a s=44>concl</a> <a href="#L144">th0</a>))))
+
+<k>and</k> <d s=95>nv_cert_entry</d> r k =
+  <k>let</k> rv = <a s=18>nv_cert_ival</a> <a href="#L155">r</a> <k>in</k>
+  <k>let</k> d = <k>if</k> <a href="#L156">rv</a> &lt; 4 <k>then</k> 4 - <a href="#L156">rv</a> <k>else</k> <a href="#L156">rv</a> - 4 <k>in</k>
+  <k>let</k> a = 62 - <a href="#L157">d</a> <k>in</k>
+  <k>let</k> atm = <a s=24>nv_cert_mk_num</a> <a href="#L158">a</a> <k>in</k>
+  <k>let</k> skip lem g =
+    <k>let</k> th = <a s=59>SPECL</a> [<a href="#L155">r</a>; <a href="#L159">atm</a>; <a href="#L160">g</a>] <a href="#L160">lem</a> <k>in</k>
+    <a s=58>MP</a> <a href="#L161">th</a> (<a s=61>EQT_ELIM</a>((<a s=15>REWRITE_CONV</a>[<a s=90>cat_dist</a>] <a s=12>THENC</a> <a s=11>NUM_REDUCE_CONV</a>) (<a s=105>lhand</a>(<a s=44>concl</a> <a href="#L161">th</a>)))) <k>in</k>
+  <k>let</k> th = <a s=59>SPECL</a> [<a href="#L155">r</a>; <a href="#L155">k</a>] <a s=106>NV_CERT_ENTRY</a> <k>in</k>
+  <k>let</k> mtk = <a s=107>mk_comb</a>(<t>`<a s=108>nv_cert_mt</a>`</t>,<a href="#L155">k</a>) <k>and</k> ztk = <a s=107>mk_comb</a>(<t>`<a s=109>nv_cert_zt</a>`</t>,<a href="#L155">k</a>) <k>in</k>
+  <k>let</k> ps = <a href="#L160">skip</a> <a s=110>NV_CERT_PSKIP</a> <a href="#L164">mtk</a> <k>and</k> ds = <a href="#L160">skip</a> <a s=111>NV_CERT_DSKIP</a> <a href="#L164">ztk</a> <k>in</k>
+  <k>let</k> cp = <a s=42>nv_cert_eq</a> <a href="#L165">ps</a> (<a s=96>nv_cert_fold</a> <a href="#L158">a</a> 65 (<a s=43>rand</a>(<a s=43>rand</a>(<a s=44>concl</a> <a href="#L165">ps</a>))))
+  <k>and</k> cd = <a s=42>nv_cert_eq</a> <a href="#L165">ds</a> (<a s=96>nv_cert_fold</a> <a href="#L158">a</a> 65 (<a s=43>rand</a>(<a s=43>rand</a>(<a s=44>concl</a> <a href="#L165">ds</a>)))) <k>in</k>
+  <a s=42>nv_cert_eq</a> <a href="#L163">th</a> (<a s=112>nv_cert_mulsub</a> <a href="#L166">cp</a> (<a s=39>nv_cert_cong</a> <t>`<m c=2>&amp;</m>3 <m c=3>/</m> <m c=2>&amp;</m>2`</t>) <a href="#L167">cd</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[31,""],[186,"../../hol-light/lib.ml.html"],[160,"../../hol-light/calc_num.ml.html"],[168,"../../hol-light/equal.ml.html"],[117,"../../hol-light/Library/binomial.ml.html"],[207,"../../hol-light/simp.ml.html"],[29,"catalan_nv_cert_base.ml.html"],[158,"../../hol-light/bool.ml.html"],[170,"../../hol-light/fusion.ml.html"],[203,"../../hol-light/realax.ml.html"],[30,"catalan_nv_cert_lem.ml.html"],[156,"../../hol-light/basics.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[195,"../../hol-light/nums.ml.html"],[199,"../../hol-light/printer.ml.html"],[2,"catalan_defs.ml.html"],[185,"../../hol-light/iterate.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[1,15,1],[1,16,2],[1,17,3],[1,19,4],[1,23,5],[1,27,6],[1,31,7],[2,274,48],[1,37,8],[3,1478,40],[4,101,14],[4,215,32],[5,340,28],[6,627,41],[1,41,9],[4,344,40],[1,43,10],[7,140,39],[1,45,11],[8,460,60],[3,220,27],[9,657,72],[7,139,38],[1,48,12],[6,22,0],[10,1782,232],[1,50,13],[8,79,6],[8,277,34],[11,23,2],[1,54,14],[1,56,15],[7,146,42],[12,311,34],[13,75,564],[14,274,273],[15,44795,2797],[1,61,16],[1,68,18],[1,66,17],[7,210,50],[9,410,41],[9,492,52],[9,251,23],[9,405,40],[16,242,29],[7,216,51],[7,258,57],[12,106,12],[7,150,44],[7,159,45],[7,168,46],[7,177,47],[2,205,36],[9,234,19],[17,749,71],[8,163,19],[8,263,32],[11,52,5],[8,81,7],[3,220,25],[13,78,565],[10,1767,256],[14,278,274],[8,249,31],[8,124,13],[11,94,9],[8,136,14],[11,84,7],[11,68,6],[11,99,10],[11,89,8],[11,288,35],[11,267,30],[11,257,28],[11,262,29],[11,236,25],[11,240,26],[11,246,27],[11,271,31],[11,275,32],[11,280,33],[11,284,34],[11,212,23],[11,222,24],[11,128,13],[11,108,11],[11,124,12],[18,51,4],[11,132,14],[18,54,5],[13,87,568],[10,397,242],[1,155,20],[1,141,19],[9,257,24],[4,139,22],[4,46,4],[8,294,36],[19,2711,296],[9,563,61],[7,136,32],[7,186,48],[4,22,0],[11,195,22],[9,269,27],[11,181,42],[11,185,43],[11,158,17],[11,167,18],[7,198,49],[10,1783,261],[20,62,375]];window.HOLDOC_SETS=[[36,37,38],[63,64,65],[93,94],[113,114]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

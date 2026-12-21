@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/catalan_nv_iface.ml — catalan-is-irrational</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">catalan-is-irrational</a>
+<span class="path">src/catalan_nv_iface.ml</span> <a class="upstream" href="https://github.com/hol-light-family/catalan-is-irrational/blob/f9e5ad107e4a3f24387050a9269fc2b3620b897f/src/catalan_nv_iface.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (16)</summary><ul class="outline"><li class="k-definition"><a href="#L8" title="nv_if_pal_p">nv_if_pal_p</a></li>
+<li class="k-constant"><a href="#L9" title="nv_if_pal_p">nv_if_pal_p</a></li>
+<li class="k-definition"><a href="#L16" title="nv_if_pal_d">nv_if_pal_d</a></li>
+<li class="k-constant"><a href="#L17" title="nv_if_pal_d">nv_if_pal_d</a></li>
+<li class="k-definition"><a href="#L22" title="nv_if_binom">nv_if_binom</a></li>
+<li class="k-constant"><a href="#L23" title="nv_if_binom">nv_if_binom</a></li>
+<li class="k-definition"><a href="#L28" title="nv_if_c_pint">nv_if_c_pint</a></li>
+<li class="k-constant"><a href="#L29" title="nv_if_c_pint">nv_if_c_pint</a></li>
+<li class="k-definition"><a href="#L31" title="nv_if_ecoef">nv_if_ecoef</a></li>
+<li class="k-constant"><a href="#L32" title="nv_if_ecoef">nv_if_ecoef</a></li>
+<li class="k-definition"><a href="#L35" title="nv_if_m0">nv_if_m0</a></li>
+<li class="k-constant"><a href="#L36" title="nv_if_m0">nv_if_m0</a></li>
+<li class="k-definition"><a href="#L43" title="nv_if_z0">nv_if_z0</a></li>
+<li class="k-constant"><a href="#L44" title="nv_if_z0">nv_if_z0</a></li>
+<li class="k-definition"><a href="#L50" title="nv_if_cert">nv_if_cert</a></li>
+<li class="k-constant"><a href="#L51" title="nv_if_cert">nv_if_cert</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../../hol-light/100/pnt.ml.html">HOL Light: 100/pnt.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="catalan_nv_base.ml.html">src/catalan_nv_base.ml</a></li></ul></details>
+<details><summary>Loaded by (5)</summary><ul><li><a href="catalan_nv_cert.ml.html">src/catalan_nv_cert.ml</a></li><li><a href="catalan_nv_dig.ml.html">src/catalan_nv_dig.ml</a></li><li><a href="catalan_nv_gather.ml.html">src/catalan_nv_gather.ml</a></li><li><a href="catalan_nv_mz.ml.html">src/catalan_nv_mz.ml</a></li><li><a href="catalan_nv_pal_final.ml.html">src/catalan_nv_pal_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="54"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* CAT_NONVANISHING: the interface statements of the sub-parts, as boolean   *)</c>
+<c>(* constants (so that the gathering can be proved before the parts).         *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="catalan_nv_base.ml.html"><g>"src/catalan_nv_base.ml"</g></a>;;
+
+<k>let</k> <d s=1>nv_if_pal_p</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>nv_if_pal_p</d> &lt;=&gt;
+  forall <v>p</v> <v>r0</v> <v>i</v> <v>l</v> <v>u</v>. <a s=5>prime</a> <v>p</v> <a s=6>/\</a> 260 <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> <v>r0</v> <m c=1>&lt;</m> 48 <a s=6>/\</a> <v>i</v> <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> <v>l</v> <m c=1>&lt;</m> <v>p</v>
+     <a s=10>==&gt;</a> <a s=11>nv_cong</a> <v>p</v>
+          (<a s=12>sum</a> (0<a s=13>..</a><v>p</v> <m c=2>-</m> 1) (\<v>d</v>. <a s=18>nv_Ecoef</a> <v>p</v> <v>d</v> <m c=3>*</m>
+              <a s=22>cat_pcoef</a> <v>p</v> (<v>p</v> <m c=3>*</m> <v>r0</v> <m c=4>+</m> <v>i</v>) (((<v>u</v> <m c=4>+</m> 1) <m c=3>*</m> <v>p</v> <m c=4>+</m> <v>l</v>) <m c=2>-</m> 1 <m c=2>-</m> <v>d</v>)))
+          (<a s=26>nv_a</a> <v>p</v> <v>l</v> <v>i</v> <m c=3>*</m> <a s=22>cat_pcoef</a> 1 <v>r0</v> <v>u</v> <m c=4>+</m> <a s=27>nv_b</a> <v>p</v> <v>l</v> <v>i</v> <m c=3>*</m> <a s=22>cat_pcoef</a> 1 (<v>r0</v> <m c=4>+</m> 1) <v>u</v>)`</t>;;
+
+<k>let</k> <d s=28>nv_if_pal_d</d> = <m c=0>new_definition</m>
+ <t>`<d s=29>nv_if_pal_d</d> &lt;=&gt;
+  forall <v>p</v> <v>r0</v> <v>i</v> <v>l</v> <v>u</v>. <a s=5>prime</a> <v>p</v> <a s=6>/\</a> 260 <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> <v>r0</v> <m c=1>&lt;</m> 48 <a s=6>/\</a> <v>i</v> <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> <v>l</v> <m c=1>&lt;</m> <v>p</v>
+     <a s=10>==&gt;</a> <a s=11>nv_cong</a> <v>p</v> (<a s=30>cat_dcoef</a> <v>p</v> (<v>p</v> <m c=3>*</m> <v>r0</v> <m c=4>+</m> <v>i</v>) (<v>u</v> <m c=3>*</m> <v>p</v> <m c=4>+</m> <v>l</v>))
+          (<a s=26>nv_a</a> <v>p</v> <v>l</v> <v>i</v> <m c=3>*</m> <a s=30>cat_dcoef</a> 1 <v>r0</v> <v>u</v> <m c=4>+</m> <a s=27>nv_b</a> <v>p</v> <v>l</v> <v>i</v> <m c=3>*</m> <a s=30>cat_dcoef</a> 1 (<v>r0</v> <m c=4>+</m> 1) <v>u</v>)`</t>;;
+
+<k>let</k> <d s=31>nv_if_binom</d> = <m c=0>new_definition</m>
+ <t>`<d s=32>nv_if_binom</d> &lt;=&gt;
+  forall <v>p</v> <v>a</v> <v>v</v>. <a s=5>prime</a> <v>p</v>
+     <a s=10>==&gt;</a> <a s=11>nv_cong</a> <v>p</v> (<m c=5>&amp;</m>(<a s=35>binom</a>(<v>a</v> <m c=3>*</m> <v>p</v>,<v>v</v>)))
+                   (if <v>p</v> <m c=6>divides</m> <v>v</v> then <m c=5>&amp;</m>(<a s=35>binom</a>(<v>a</v>,<v>v</v> DIV <v>p</v>)) else <m c=5>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=38>nv_if_c_pint</d> = <m c=0>new_definition</m>
+ <t>`<d s=39>nv_if_c_pint</d> &lt;=&gt; forall <v>p</v> <v>l</v>. <a s=5>prime</a> <v>p</v> <a s=6>/\</a> <a s=40>~</a>(<v>p</v> = 2) <a s=10>==&gt;</a> <a s=41>nv_pint</a> <v>p</v> (<a s=42>cat_c</a> <v>l</v>)`</t>;;
+
+<k>let</k> <d s=43>nv_if_ecoef</d> = <m c=0>new_definition</m>
+ <t>`<d s=44>nv_if_ecoef</d> &lt;=&gt;
+  forall <v>p</v> <v>d</v>. <a s=5>prime</a> <v>p</v> <a s=6>/\</a> <a s=40>~</a>(<v>p</v> = 2) <a s=6>/\</a> <v>d</v> <m c=1>&lt;</m> <v>p</v> <a s=10>==&gt;</a> <a s=11>nv_cong</a> <v>p</v> (<a s=18>nv_Ecoef</a> <v>p</v> <v>d</v>) (<a s=45>nv_E</a> <v>d</v>)`</t>;;
+
+<k>let</k> <d s=46>nv_if_m0</d> = <m c=0>new_definition</m>
+ <t>`<d s=47>nv_if_m0</d> &lt;=&gt;
+  forall <v>p</v> <v>i</v> <v>j</v> <v>d</v>. <a s=5>prime</a> <v>p</v> <a s=6>/\</a> 260 <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> <v>p</v> <m c=7>&lt;=</m> <v>i</v> <a s=6>/\</a> <v>i</v> <m c=1>&lt;</m> 65 <m c=3>*</m> <v>p</v> <a s=6>/\</a> <v>j</v> <m c=1>&lt;</m> 65 <m c=3>*</m> <v>p</v> <a s=6>/\</a>
+            <v>d</v> <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> (<v>i</v> <m c=4>+</m> 1 <m c=4>+</m> <v>d</v>) MOD <v>p</v> = <v>j</v> MOD <v>p</v>
+     <a s=10>==&gt;</a> <a s=41>nv_pint</a> <v>p</v> (<a s=51>cat_M0</a> ((<v>i</v> <m c=4>+</m> 1 <m c=4>+</m> <v>d</v>) DIV <v>p</v> <m c=2>-</m> 1) (<v>j</v> DIV <v>p</v>)) <a s=6>/\</a>
+         <a s=11>nv_cong</a> <v>p</v> (<m c=5>&amp;</m><v>p</v> <m c=8>pow</m> 2 <m c=3>*</m> <a s=51>cat_M0</a> <v>i</v> <v>j</v>)
+           (<a s=45>nv_E</a> <v>d</v> <m c=3>*</m> <a s=51>cat_M0</a> ((<v>i</v> <m c=4>+</m> 1 <m c=4>+</m> <v>d</v>) DIV <v>p</v> <m c=2>-</m> 1) (<v>j</v> DIV <v>p</v>))`</t>;;
+
+<k>let</k> <d s=55>nv_if_z0</d> = <m c=0>new_definition</m>
+ <t>`<d s=56>nv_if_z0</d> &lt;=&gt;
+  forall <v>p</v> <v>i</v> <v>j</v>. <a s=5>prime</a> <v>p</v> <a s=6>/\</a> 260 <m c=1>&lt;</m> <v>p</v> <a s=6>/\</a> <v>i</v> <m c=1>&lt;</m> 65 <m c=3>*</m> <v>p</v> <a s=6>/\</a> <v>j</v> <m c=1>&lt;</m> 65 <m c=3>*</m> <v>p</v>
+     <a s=10>==&gt;</a> <a s=41>nv_pint</a> <v>p</v> (<a s=57>cat_Z0</a> (<v>i</v> DIV <v>p</v>) (<v>j</v> DIV <v>p</v>)) <a s=6>/\</a>
+         <a s=11>nv_cong</a> <v>p</v> (<m c=5>&amp;</m><v>p</v> <m c=8>pow</m> 2 <m c=3>*</m> <a s=57>cat_Z0</a> <v>i</v> <v>j</v>)
+           (if <v>i</v> MOD <v>p</v> = <v>j</v> MOD <v>p</v> then <a s=57>cat_Z0</a> (<v>i</v> DIV <v>p</v>) (<v>j</v> DIV <v>p</v>) else <m c=5>&amp;</m>0)`</t>;;
+
+<k>let</k> <d s=58>nv_if_cert</d> = <m c=0>new_definition</m>
+ <t>`<d s=59>nv_if_cert</d> &lt;=&gt;
+  <a s=40>~</a>(<a s=60>ndet</a> (0<a s=13>..</a>47) (\<v>r</v> <v>k</v>. <a s=61>cat_entryq</a> (<m c=5>&amp;</m>0) 1 <v>r</v> <v>k</v>) = <m c=5>&amp;</m>0) <a s=6>/\</a>
+  <a s=40>~</a>(<a s=60>ndet</a> (0<a s=13>..</a>47) (\<v>r</v> <v>k</v>. <a s=61>cat_entryq</a> (<m c=5>&amp;</m>0) 1 <v>r</v> <v>k</v> <m c=4>+</m> <a s=61>cat_entryq</a> (<m c=5>&amp;</m>0) 1 (<v>r</v> <m c=4>+</m> 1) <v>k</v>) = <m c=5>&amp;</m>0) <a s=6>/\</a>
+  <a s=40>~</a>(<a s=60>ndet</a> (0<a s=13>..</a>47) (\<v>r</v> <v>k</v>. <a s=61>cat_entryq</a> (<m c=5>&amp;</m>0) 1 <v>r</v> <v>k</v> <m c=2>-</m> <a s=61>cat_entryq</a> (<m c=5>&amp;</m>0) 1 (<v>r</v> <m c=4>+</m> 1) <v>k</v>) = <m c=5>&amp;</m>0)`</t>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[39,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[183,"../../hol-light/int.ml.html"],[158,"../../hol-light/bool.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[27,"catalan_nv_base.ml.html"],[185,"../../hol-light/iterate.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[2,"catalan_defs.ml.html"],[117,"../../hol-light/Library/binomial.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[2,575,19],[3,150,27],[1,9,8],[4,2621,590],[5,98,68],[4,78,565],[6,1767,256],[7,278,274],[5,159,69],[8,14,45],[9,2070,351],[9,19,341],[4,122,571],[6,1764,255],[7,842,281],[10,2662,1254],[8,28,49],[4,130,572],[7,146,271],[11,54,373],[12,68,36],[4,105,570],[7,49,270],[10,2659,1253],[8,19,46],[8,22,47],[1,16,1],[1,17,9],[12,72,37],[1,22,2],[1,23,10],[4,87,568],[6,397,242],[13,6,32],[4,1184,580],[4,2121,585],[1,28,3],[1,29,11],[5,429,74],[8,11,44],[12,120,46],[1,31,4],[1,32,12],[8,25,48],[1,35,5],[1,36,13],[4,75,564],[7,274,273],[14,44795,2797],[12,144,51],[4,173,577],[6,1779,260],[11,65,376],[1,43,6],[1,44,14],[12,153,53],[1,50,7],[1,51,15],[12,20,29],[12,165,55]];window.HOLDOC_SETS=[[2,3],[7,8,9],[14,15,16,17],[19,20,21],[23,24,25],[33,34],[36,37],[48,49,50],[52,53,54]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>
