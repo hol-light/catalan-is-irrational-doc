@@ -43,114 +43,114 @@
 <a s=0>needs</a> <a href="../../hol-light/Library/ring_det.ml.html"><g>"Library/ring_det.ml"</g></a>;;
 
 <k>let</k> <d s=1>RP_LA_NDET_RING</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>a</v>:num-&gt;num-&gt;<a s=3>real</a>). <a s=4>ndet</a> <v>s</v> <v>a</v> = <a s=5>ring_det</a> <a s=6>real_ring</a> <v>s</v> <v>a</v>`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=8>ndet</a>; <a s=9>ring_det</a>; <a s=10>ring_sign</a>; <a s=11>sign</a>; <a s=12>REAL_RING_SUM</a>;
-              <a s=13>REAL_RING_PRODUCT</a>; <a s=14>REAL_RING_CLAUSES</a>]);;
+ (<t>`forall <v>s</v> (<v>a</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>). <a s=5>ndet</a> <v>s</v> <v>a</v> = <a s=6>ring_det</a> <a s=7>real_ring</a> <v>s</v> <v>a</v>`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=9>ndet</a>; <a s=10>ring_det</a>; <a s=11>ring_sign</a>; <a s=12>sign</a>; <a s=13>REAL_RING_SUM</a>;
+              <a s=14>REAL_RING_PRODUCT</a>; <a s=15>REAL_RING_CLAUSES</a>]);;
 
-<k>let</k> <d s=15>RP_LA_RR</d> th = <a s=16>REWRITE_RULE</a>[<a s=17>GSYM</a> <a s=1>RP_LA_NDET_RING</a>; <a s=12>REAL_RING_SUM</a>;
-   <a s=13>REAL_RING_PRODUCT</a>; <a s=14>REAL_RING_CLAUSES</a>; <a s=18>REAL_RING_POW</a>; <a s=19>IN_UNIV</a>] (<a s=20>INST_TYPE</a> [<t>`:num`</t>,<t>`:A`</t>] <a href="#L13">th</a>);;
+<k>let</k> <d s=16>RP_LA_RR</d> th = <a s=17>REWRITE_RULE</a>[<a s=18>GSYM</a> <a s=1>RP_LA_NDET_RING</a>; <a s=13>REAL_RING_SUM</a>;
+   <a s=14>REAL_RING_PRODUCT</a>; <a s=15>REAL_RING_CLAUSES</a>; <a s=19>REAL_RING_POW</a>; <a s=20>IN_UNIV</a>] (<a s=21>INST_TYPE</a> [<t>`:<a s=3>num</a>`</t>,<t>`:A`</t>] <a href="#L13">th</a>);;
 
-<k>let</k> <d s=21>RP_LA_NDET_MUL</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>a</v>:num-&gt;num-&gt;<a s=3>real</a>) <v>b</v>.
-        <a s=22>FINITE</a> <v>s</v>
-        <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <a s=24>sum</a> <v>s</v> (\<v>k</v>. <v>a</v> <v>i</v> <v>k</v> <m c=0>*</m> <v>b</v> <v>k</v> <v>j</v>)) = <a s=4>ndet</a> <v>s</v> <v>a</v> <m c=0>*</m> <a s=4>ndet</a> <v>s</v> <v>b</v>`</t>,
-  <a s=28>SIMP_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=30>RING_DET_MUL</a>)]);;
+<k>let</k> <d s=22>RP_LA_NDET_MUL</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>a</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>) <v>b</v>.
+        <a s=23>FINITE</a> <v>s</v>
+        <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <a s=25>sum</a> <v>s</v> (\<v>k</v>. <v>a</v> <v>i</v> <v>k</v> <m c=0>*</m> <v>b</v> <v>k</v> <v>j</v>)) = <a s=5>ndet</a> <v>s</v> <v>a</v> <m c=0>*</m> <a s=5>ndet</a> <v>s</v> <v>b</v>`</t>,
+  <a s=29>SIMP_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=31>RING_DET_MUL</a>)]);;
 
-<k>let</k> <d s=31>RP_LA_NDET_TRANSP</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>a</v>:num-&gt;num-&gt;<a s=3>real</a>). <a s=22>FINITE</a> <v>s</v> <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>a</v> <v>j</v> <v>i</v>) = <a s=4>ndet</a> <v>s</v> <v>a</v>`</t>,
-  <a s=28>SIMP_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=32>RING_DET_TRANSP</a>)]);;
+<k>let</k> <d s=32>RP_LA_NDET_TRANSP</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>a</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>). <a s=23>FINITE</a> <v>s</v> <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>a</v> <v>j</v> <v>i</v>) = <a s=5>ndet</a> <v>s</v> <v>a</v>`</t>,
+  <a s=29>SIMP_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=33>RING_DET_TRANSP</a>)]);;
 
-<k>let</k> <d s=33>RP_LA_NDET_CMUL</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>a</v>:num-&gt;num-&gt;<a s=3>real</a>) <v>c</v>.
-        <a s=22>FINITE</a> <v>s</v> <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>c</v> <m c=0>*</m> <v>a</v> <v>i</v> <v>j</v>) = <v>c</v> <m c=1>pow</m> (<a s=37>CARD</a> <v>s</v>) <m c=0>*</m> <a s=4>ndet</a> <v>s</v> <v>a</v>`</t>,
-  <a s=28>SIMP_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=38>RING_DET_CMUL</a>)]);;
+<k>let</k> <d s=34>RP_LA_NDET_CMUL</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>a</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>) <v>c</v>.
+        <a s=23>FINITE</a> <v>s</v> <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>c</v> <m c=0>*</m> <v>a</v> <v>i</v> <v>j</v>) = <v>c</v> <m c=1>pow</m> (<a s=38>CARD</a> <v>s</v>) <m c=0>*</m> <a s=5>ndet</a> <v>s</v> <v>a</v>`</t>,
+  <a s=29>SIMP_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=39>RING_DET_CMUL</a>)]);;
 
-<k>let</k> <d s=39>RP_LA_NDET_BLOCK</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> <v>t</v> (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>).
-        <a s=22>FINITE</a> <v>s</v> <a s=40>/\</a> <a s=22>FINITE</a> <v>t</v> <a s=40>/\</a> <a s=41>DISJOINT</a> <v>s</v> <v>t</v> <a s=40>/\</a>
-        (forall <v>i</v> <v>j</v>. <v>i</v> <a s=42>IN</a> <v>s</v> <a s=40>/\</a> <v>j</v> <a s=42>IN</a> <v>t</v> <a s=23>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <m c=2>&amp;</m>0)
-        <a s=23>==&gt;</a> <a s=4>ndet</a> (<v>s</v> <a s=45>UNION</a> <v>t</v>) <v>f</v> = <a s=4>ndet</a> <v>s</v> <v>f</v> <m c=0>*</m> <a s=4>ndet</a> <v>t</v> <v>f</v>`</t>,
-  <a s=28>SIMP_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=46>RING_DET_BLOCK_TRIANGULAR</a>)]);;
+<k>let</k> <d s=40>RP_LA_NDET_BLOCK</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> <v>t</v> (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>).
+        <a s=23>FINITE</a> <v>s</v> <a s=41>/\</a> <a s=23>FINITE</a> <v>t</v> <a s=41>/\</a> <a s=42>DISJOINT</a> <v>s</v> <v>t</v> <a s=41>/\</a>
+        (forall <v>i</v> <v>j</v>. <v>i</v> <a s=43>IN</a> <v>s</v> <a s=41>/\</a> <v>j</v> <a s=43>IN</a> <v>t</v> <a s=24>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <m c=2>&amp;</m>0)
+        <a s=24>==&gt;</a> <a s=5>ndet</a> (<v>s</v> <a s=46>UNION</a> <v>t</v>) <v>f</v> = <a s=5>ndet</a> <v>s</v> <v>f</v> <m c=0>*</m> <a s=5>ndet</a> <v>t</v> <v>f</v>`</t>,
+  <a s=29>SIMP_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=47>RING_DET_BLOCK_TRIANGULAR</a>)]);;
 
-<k>let</k> <d s=47>RP_LA_NDET_UPPER</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>).
-        <a s=22>FINITE</a> <v>s</v> <a s=40>/\</a> (forall <v>i</v> <v>j</v>. <v>i</v> <a s=42>IN</a> <v>s</v> <a s=40>/\</a> <v>j</v> <a s=42>IN</a> <v>s</v> <a s=40>/\</a> <v>j</v> <m c=3>&lt;</m> <v>i</v> <a s=23>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <m c=2>&amp;</m>0)
-        <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> <v>f</v> = <a s=51>product</a> <v>s</v> (\<v>i</v>. <v>f</v> <v>i</v> <v>i</v>)`</t>,
-  <a s=28>SIMP_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=52>RING_DET_UPPERTRIANGULAR</a>)]);;
+<k>let</k> <d s=48>RP_LA_NDET_UPPER</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>).
+        <a s=23>FINITE</a> <v>s</v> <a s=41>/\</a> (forall <v>i</v> <v>j</v>. <v>i</v> <a s=43>IN</a> <v>s</v> <a s=41>/\</a> <v>j</v> <a s=43>IN</a> <v>s</v> <a s=41>/\</a> <v>j</v> <m c=3>&lt;</m> <v>i</v> <a s=24>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <m c=2>&amp;</m>0)
+        <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> <v>f</v> = <a s=52>product</a> <v>s</v> (\<v>i</v>. <v>f</v> <v>i</v> <v>i</v>)`</t>,
+  <a s=29>SIMP_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=53>RING_DET_UPPERTRIANGULAR</a>)]);;
 
-<k>let</k> <d s=53>RP_LA_NDET_SING</d> = <a s=2>prove</a>
- (<t>`forall <v>a</v> (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>). <a s=4>ndet</a> {<v>a</v>} <v>f</v> = <v>f</v> <v>a</v> <v>a</v>`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=54>RING_DET_SING</a>)]);;
+<k>let</k> <d s=54>RP_LA_NDET_SING</d> = <a s=2>prove</a>
+ (<t>`forall <v>a</v> (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>). <a s=5>ndet</a> {<v>a</v>} <v>f</v> = <v>f</v> <v>a</v> <v>a</v>`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=55>RING_DET_SING</a>)]);;
 
-<k>let</k> <d s=55>RP_LA_NDET_EMPTY</d> = <a s=2>prove</a>
- (<t>`forall (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>). <a s=4>ndet</a> {} <v>f</v> = <m c=2>&amp;</m>1`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=56>RING_DET_EMPTY</a>)]);;
+<k>let</k> <d s=56>RP_LA_NDET_EMPTY</d> = <a s=2>prove</a>
+ (<t>`forall (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>). <a s=5>ndet</a> {} <v>f</v> = <m c=2>&amp;</m>1`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=57>RING_DET_EMPTY</a>)]);;
 
-<k>let</k> <d s=57>RP_LA_NDET_EQ</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>) <v>g</v>.
-        (forall <v>i</v> <v>j</v>. <v>i</v> <a s=42>IN</a> <v>s</v> <a s=40>/\</a> <v>j</v> <a s=42>IN</a> <v>s</v> <a s=23>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <v>g</v> <v>i</v> <v>j</v>) <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> <v>f</v> = <a s=4>ndet</a> <v>s</v> <v>g</v>`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=58>RING_DET_EQ</a>)]);;
+<k>let</k> <d s=58>RP_LA_NDET_EQ</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>) <v>g</v>.
+        (forall <v>i</v> <v>j</v>. <v>i</v> <a s=43>IN</a> <v>s</v> <a s=41>/\</a> <v>j</v> <a s=43>IN</a> <v>s</v> <a s=24>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <v>g</v> <v>i</v> <v>j</v>) <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> <v>f</v> = <a s=5>ndet</a> <v>s</v> <v>g</v>`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=59>RING_DET_EQ</a>)]);;
 
-<k>let</k> <d s=59>RP_LA_NDET_VANDERMONDE</d> = <a s=2>prove</a>
- (<t>`forall <v>n</v> (<v>x</v>:num-&gt;<a s=3>real</a>).
-        <a s=4>ndet</a> {i | i <m c=3>&lt;</m> <v>n</v>} (\<v>i</v> <v>j</v>. <v>x</v> <v>i</v> <m c=1>pow</m> <v>j</v>) = <a s=60>rp_vdm</a> <v>n</v> <v>x</v>`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=61>rp_vdm</a>; <a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=62>RING_DET_VANDERMONDE</a>);
-              <a s=63>REAL_RING_SUB</a>]);;
+<k>let</k> <d s=60>RP_LA_NDET_VANDERMONDE</d> = <a s=2>prove</a>
+ (<t>`forall <v>n</v> (<v>x</v>:<a s=3>num</a>-&gt;<a s=4>real</a>).
+        <a s=5>ndet</a> {i | i <m c=3>&lt;</m> <v>n</v>} (\<v>i</v> <v>j</v>. <v>x</v> <v>i</v> <m c=1>pow</m> <v>j</v>) = <a s=61>rp_vdm</a> <v>n</v> <v>x</v>`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=62>rp_vdm</a>; <a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=63>RING_DET_VANDERMONDE</a>);
+              <a s=64>REAL_RING_SUB</a>]);;
 
-<k>let</k> <d s=64>RP_LA_NDET_ROWS_MUL</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>c</v>:num-&gt;<a s=3>real</a>) (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>).
-        <a s=22>FINITE</a> <v>s</v>
-        <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>c</v> <v>i</v> <m c=0>*</m> <v>f</v> <v>i</v> <v>j</v>) = <a s=51>product</a> <v>s</v> <v>c</v> <m c=0>*</m> <a s=4>ndet</a> <v>s</v> <v>f</v>`</t>,
-  <a s=28>SIMP_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=65>RING_DET_ROWS_MUL</a>)]);;
+<k>let</k> <d s=65>RP_LA_NDET_ROWS_MUL</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>c</v>:<a s=3>num</a>-&gt;<a s=4>real</a>) (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>).
+        <a s=23>FINITE</a> <v>s</v>
+        <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>c</v> <v>i</v> <m c=0>*</m> <v>f</v> <v>i</v> <v>j</v>) = <a s=52>product</a> <v>s</v> <v>c</v> <m c=0>*</m> <a s=5>ndet</a> <v>s</v> <v>f</v>`</t>,
+  <a s=29>SIMP_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=66>RING_DET_ROWS_MUL</a>)]);;
 
-<k>let</k> <d s=66>RP_LA_NDET_MULTILINEAR</d> = <a s=2>prove</a>
- (<t>`forall <v>s</v> (<v>t</v>:num-&gt;num-&gt;bool) (<v>f</v>:num-&gt;num-&gt;<a s=3>real</a>) (<v>g</v>:num-&gt;num-&gt;num-&gt;<a s=3>real</a>).
-        <a s=22>FINITE</a> <v>s</v> <a s=40>/\</a> (forall <v>i</v>. <v>i</v> <a s=42>IN</a> <v>s</v> <a s=23>==&gt;</a> <a s=22>FINITE</a>(<v>t</v> <v>i</v>)) <a s=40>/\</a>
-        (forall <v>i</v> <v>j</v>. <v>i</v> <a s=42>IN</a> <v>s</v> <a s=40>/\</a> <v>j</v> <a s=42>IN</a> <v>s</v> <a s=23>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <a s=24>sum</a> (<v>t</v> <v>i</v>) (\<v>c</v>. <v>g</v> <v>i</v> <v>c</v> <v>j</v>))
-        <a s=23>==&gt;</a> <a s=4>ndet</a> <v>s</v> <v>f</v> =
-            <a s=24>sum</a> (<a s=67>cartesian_product</a> <v>s</v> <v>t</v>) (\<v>mu</v>. <a s=4>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>g</v> <v>i</v> (<v>mu</v> <v>i</v>) <v>j</v>))`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=20>INST_TYPE</a> [<t>`:num`</t>,<t>`:C`</t>]
-    (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=68>RING_DET_MULTILINEAR</a>))]);;
+<k>let</k> <d s=67>RP_LA_NDET_MULTILINEAR</d> = <a s=2>prove</a>
+ (<t>`forall <v>s</v> (<v>t</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=68>bool</a>) (<v>f</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>) (<v>g</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>).
+        <a s=23>FINITE</a> <v>s</v> <a s=41>/\</a> (forall <v>i</v>. <v>i</v> <a s=43>IN</a> <v>s</v> <a s=24>==&gt;</a> <a s=23>FINITE</a>(<v>t</v> <v>i</v>)) <a s=41>/\</a>
+        (forall <v>i</v> <v>j</v>. <v>i</v> <a s=43>IN</a> <v>s</v> <a s=41>/\</a> <v>j</v> <a s=43>IN</a> <v>s</v> <a s=24>==&gt;</a> <v>f</v> <v>i</v> <v>j</v> = <a s=25>sum</a> (<v>t</v> <v>i</v>) (\<v>c</v>. <v>g</v> <v>i</v> <v>c</v> <v>j</v>))
+        <a s=24>==&gt;</a> <a s=5>ndet</a> <v>s</v> <v>f</v> =
+            <a s=25>sum</a> (<a s=69>cartesian_product</a> <v>s</v> <v>t</v>) (\<v>mu</v>. <a s=5>ndet</a> <v>s</v> (\<v>i</v> <v>j</v>. <v>g</v> <v>i</v> (<v>mu</v> <v>i</v>) <v>j</v>))`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=21>INST_TYPE</a> [<t>`:<a s=3>num</a>`</t>,<t>`:C`</t>]
+    (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=70>RING_DET_MULTILINEAR</a>))]);;
 
-<k>let</k> <d s=69>RP_LA_SUM_PRODUCT_CART</d> = <a s=2>prove</a>
- (<t>`forall (<v>k</v>:num-&gt;bool) (<v>t</v>:num-&gt;num-&gt;bool) (<v>g</v>:num-&gt;num-&gt;<a s=3>real</a>).
-        <a s=22>FINITE</a> <v>k</v> <a s=40>/\</a> (forall <v>i</v>. <v>i</v> <a s=42>IN</a> <v>k</v> <a s=23>==&gt;</a> <a s=22>FINITE</a>(<v>t</v> <v>i</v>))
-        <a s=23>==&gt;</a> <a s=24>sum</a> (<a s=67>cartesian_product</a> <v>k</v> <v>t</v>) (\<v>mu</v>. <a s=51>product</a> <v>k</v> (\<v>i</v>. <v>g</v> <v>i</v> (<v>mu</v> <v>i</v>))) =
-            <a s=51>product</a> <v>k</v> (\<v>i</v>. <a s=24>sum</a> (<v>t</v> <v>i</v>) (<v>g</v> <v>i</v>))`</t>,
-  <a s=7>REWRITE_TAC</a>[<a s=15>RP_LA_RR</a> (<a s=20>INST_TYPE</a> [<t>`:num`</t>,<t>`:K`</t>; <t>`:num`</t>,<t>`:A`</t>]
-    (<a s=29>ISPEC</a> <t>`<a s=6>real_ring</a>`</t> <a s=70>RING_SUM_PRODUCT_CARTESIAN_PRODUCT</a>))]);;
+<k>let</k> <d s=71>RP_LA_SUM_PRODUCT_CART</d> = <a s=2>prove</a>
+ (<t>`forall (<v>k</v>:<a s=3>num</a>-&gt;<a s=68>bool</a>) (<v>t</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=68>bool</a>) (<v>g</v>:<a s=3>num</a>-&gt;<a s=3>num</a>-&gt;<a s=4>real</a>).
+        <a s=23>FINITE</a> <v>k</v> <a s=41>/\</a> (forall <v>i</v>. <v>i</v> <a s=43>IN</a> <v>k</v> <a s=24>==&gt;</a> <a s=23>FINITE</a>(<v>t</v> <v>i</v>))
+        <a s=24>==&gt;</a> <a s=25>sum</a> (<a s=69>cartesian_product</a> <v>k</v> <v>t</v>) (\<v>mu</v>. <a s=52>product</a> <v>k</v> (\<v>i</v>. <v>g</v> <v>i</v> (<v>mu</v> <v>i</v>))) =
+            <a s=52>product</a> <v>k</v> (\<v>i</v>. <a s=25>sum</a> (<v>t</v> <v>i</v>) (<v>g</v> <v>i</v>))`</t>,
+  <a s=8>REWRITE_TAC</a>[<a s=16>RP_LA_RR</a> (<a s=21>INST_TYPE</a> [<t>`:<a s=3>num</a>`</t>,<t>`:K`</t>; <t>`:<a s=3>num</a>`</t>,<t>`:A`</t>]
+    (<a s=30>ISPEC</a> <t>`<a s=7>real_ring</a>`</t> <a s=72>RING_SUM_PRODUCT_CARTESIAN_PRODUCT</a>))]);;
 
 <c>(* arithmetic on the num-only assumptions (avoids failures on real ones)  *)</c>
-<k>let</k> <d s=71>rp_la_numfml</d> tm =
-  not (<a s=72>can</a> (<a s=73>find_term</a> (<k>fun</k> t -&gt; <a s=74>is_abs</a> <a href="#L88">t</a> || <a s=75>type_of</a> <a href="#L88">t</a> = <t>`:<a s=3>real</a>`</t> ||
-                                <a s=75>type_of</a> <a href="#L88">t</a> = <t>`:<a s=76>complex</a>`</t>)) <a href="#L87">tm</a>);;
+<k>let</k> <d s=73>rp_la_numfml</d> tm =
+  not (<a s=74>can</a> (<a s=75>find_term</a> (<k>fun</k> t -&gt; <a s=76>is_abs</a> <a href="#L88">t</a> || <a s=77>type_of</a> <a href="#L88">t</a> = <t>`:<a s=4>real</a>`</t> ||
+                                <a s=77>type_of</a> <a href="#L88">t</a> = <t>`:<a s=78>complex</a>`</t>)) <a href="#L87">tm</a>);;
 
-<k>let</k> <d s=77>RP_LA_ARITH_TAC</d> =
-  <a s=78>W</a>(<k>fun</k> (asl,w) -&gt;
-     <a s=79>MAP_EVERY</a> (<k>fun</k> (_,th) -&gt; <k>if</k> <a s=71>rp_la_numfml</a> (<a s=80>concl</a> <a href="#L93">th</a>) <k>then</k> <a s=81>MP_TAC</a> <a href="#L93">th</a>
-                              <k>else</k> <a s=82>ALL_TAC</a>) <a href="#L92">asl</a> <a s=83>THEN</a> <a s=84>ARITH_TAC</a>);;
+<k>let</k> <d s=79>RP_LA_ARITH_TAC</d> =
+  <a s=80>W</a>(<k>fun</k> (asl,w) -&gt;
+     <a s=81>MAP_EVERY</a> (<k>fun</k> (_,th) -&gt; <k>if</k> <a s=73>rp_la_numfml</a> (<a s=82>concl</a> <a href="#L93">th</a>) <k>then</k> <a s=83>MP_TAC</a> <a href="#L93">th</a>
+                              <k>else</k> <a s=84>ALL_TAC</a>) <a href="#L92">asl</a> <a s=85>THEN</a> <a s=86>ARITH_TAC</a>);;
 
-<k>let</k> <d s=85>RP_LA_CONTR_TAC</d> = <a s=86>MATCH_MP_TAC</a>(<m c=4>TAUT</m> <t>`false <a s=23>==&gt;</a> p`</t>) <a s=83>THEN</a> <a s=77>RP_LA_ARITH_TAC</a>;;
+<k>let</k> <d s=87>RP_LA_CONTR_TAC</d> = <a s=88>MATCH_MP_TAC</a>(<m c=4>TAUT</m> <t>`false <a s=24>==&gt;</a> p`</t>) <a s=85>THEN</a> <a s=79>RP_LA_ARITH_TAC</a>;;
 
 <c>(* swap the two outermost sums of  sum s (\i. sum t (\j. b))  (s, t finite *)</c>
 <c>(* sets of the form {i | i &lt; n} or anything FINITE_NUMSEG_LT/FINITE_* proves) *)</c>
-<k>let</k> <d s=89>RP_LA_SWAP_CONV</d> tm =
-  <k>let</k> s,lam = <a s=90>dest_comb</a> <a href="#L100">tm</a> <k>in</k>
-  <k>let</k> s = <a s=91>rand</a> <a href="#L101">s</a> <k>in</k>
-  <k>let</k> i,body = <a s=92>dest_abs</a> lam <k>in</k>
-  <k>let</k> t,lam2 = <a s=90>dest_comb</a> <a s=93>body</a> <k>in</k>
-  <k>let</k> t = <a s=91>rand</a> <a href="#L104">t</a> <k>in</k>
-  <k>let</k> j,b = <a s=92>dest_abs</a> lam2 <k>in</k>
-  <k>let</k> f = <a s=94>mk_abs</a>(<a href="#L103">i</a>,<a s=94>mk_abs</a>(<a href="#L106">j</a>,<a s=95>b</a>)) <k>in</k>
-  <k>let</k> th = <a s=96>ISPECL</a> [<a href="#L107">f</a>; <a href="#L102">s</a>; <a href="#L105">t</a>] <a s=97>SUM_SWAP</a> <k>in</k>
-  <k>let</k> th = <a s=98>CONV_RULE</a> (<a s=99>DEPTH_CONV</a> <a s=100>BETA_CONV</a>) <a href="#L108">th</a> <k>in</k>
-  <k>let</k> fin = <a s=101>SIMP_CONV</a>[<a s=102>FINITE_NUMSEG_LT</a>; <a s=103>FINITE_NUMSEG</a>; <a s=104>FINITE_INSERT</a>;
-                      <a s=105>FINITE_EMPTY</a>] (<a s=106>lhand</a>(<a s=80>concl</a> <a href="#L109">th</a>)) <k>in</k>
-  <a s=107>MP</a> <a href="#L109">th</a> (<a s=108>EQT_ELIM</a> <a href="#L110">fin</a>);;
+<k>let</k> <d s=91>RP_LA_SWAP_CONV</d> tm =
+  <k>let</k> s,lam = <a s=92>dest_comb</a> <a href="#L100">tm</a> <k>in</k>
+  <k>let</k> s = <a s=93>rand</a> <a href="#L101">s</a> <k>in</k>
+  <k>let</k> i,body = <a s=94>dest_abs</a> lam <k>in</k>
+  <k>let</k> t,lam2 = <a s=92>dest_comb</a> <a s=95>body</a> <k>in</k>
+  <k>let</k> t = <a s=93>rand</a> <a href="#L104">t</a> <k>in</k>
+  <k>let</k> j,b = <a s=94>dest_abs</a> lam2 <k>in</k>
+  <k>let</k> f = <a s=96>mk_abs</a>(<a href="#L103">i</a>,<a s=96>mk_abs</a>(<a href="#L106">j</a>,<a s=97>b</a>)) <k>in</k>
+  <k>let</k> th = <a s=98>ISPECL</a> [<a href="#L107">f</a>; <a href="#L102">s</a>; <a href="#L105">t</a>] <a s=99>SUM_SWAP</a> <k>in</k>
+  <k>let</k> th = <a s=100>CONV_RULE</a> (<a s=101>DEPTH_CONV</a> <a s=102>BETA_CONV</a>) <a href="#L108">th</a> <k>in</k>
+  <k>let</k> fin = <a s=103>SIMP_CONV</a>[<a s=104>FINITE_NUMSEG_LT</a>; <a s=105>FINITE_NUMSEG</a>; <a s=106>FINITE_INSERT</a>;
+                      <a s=107>FINITE_EMPTY</a>] (<a s=108>lhand</a>(<a s=82>concl</a> <a href="#L109">th</a>)) <k>in</k>
+  <a s=109>MP</a> <a href="#L109">th</a> (<a s=110>EQT_ELIM</a> <a href="#L110">fin</a>);;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[109,""],[210,"../../hol-light/tactics.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[2,"catalan_defs.ml.html"],[129,"../../hol-light/Library/ring_det.ml.html"],[130,"../../hol-light/Library/ringtheory.ml.html"],[207,"../../hol-light/simp.ml.html"],[125,"../../hol-light/Library/permutations.ml.html"],[168,"../../hol-light/equal.ml.html"],[206,"../../hol-light/sets.ml.html"],[170,"../../hol-light/fusion.ml.html"],[158,"../../hol-light/bool.ml.html"],[185,"../../hol-light/iterate.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[203,"../../hol-light/realax.ml.html"],[75,"catalan_rp_defs.ml.html"],[186,"../../hol-light/lib.ml.html"],[156,"../../hol-light/basics.ml.html"],[164,"../../hol-light/class.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[2,907,115],[3,1556,379],[4,20,29],[5,45,303],[6,22709,2754],[7,666,55],[4,19,0],[5,44,1],[5,40,0],[8,1046,118],[6,22775,1683],[6,22781,1684],[6,22711,1673],[1,13,1],[7,644,46],[9,373,43],[6,22770,1682],[10,178,30],[11,559,60],[1,16,2],[10,134,696],[12,159,69],[13,2070,351],[14,130,572],[15,146,271],[3,54,373],[7,732,73],[12,286,35],[5,1832,73],[1,22,3],[5,190,19],[1,26,4],[14,173,577],[16,1779,260],[3,65,376],[10,2017,706],[5,2424,84],[1,31,5],[12,98,68],[10,123,694],[10,39,680],[14,87,568],[16,397,242],[10,91,686],[5,2441,85],[1,38,6],[14,78,565],[16,1767,256],[15,278,274],[13,1272,348],[5,2998,91],[1,44,7],[5,2415,83],[1,48,8],[5,183,18],[1,52,9],[5,174,17],[1,57,10],[17,42,38],[17,41,5],[5,4068,120],[6,22752,1679],[1,63,11],[5,485,32],[1,69,12],[10,3063,712],[5,882,39],[1,78,13],[5,803,38],[1,87,14],[18,93,19],[19,259,27],[11,249,22],[11,234,19],[3,41,370],[1,91,15],[18,26,6],[2,192,19],[11,492,52],[2,446,58],[2,177,14],[2,134,8],[14,2190,493],[1,96,16],[2,582,73],[20,171,19],[20,371,52],[1,100,17],[11,285,30],[11,410,41],[11,288,31],[19,98,9],[11,264,26],[2,982,124],[12,294,36],[13,2289,242],[9,344,40],[9,215,32],[9,46,4],[7,720,67],[10,3596,481],[13,21,1],[10,1461,254],[10,1414,248],[9,22,0],[12,163,19],[12,81,7]];window.HOLDOC_SETS=[[25,26,27],[34,35,36],[43,44],[48,49,50],[87,88]];</script>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[109,""],[210,"../../hol-light/tactics.ml.html"],[195,"../../hol-light/nums.ml.html"],[203,"../../hol-light/realax.ml.html"],[2,"catalan_defs.ml.html"],[129,"../../hol-light/Library/ring_det.ml.html"],[130,"../../hol-light/Library/ringtheory.ml.html"],[207,"../../hol-light/simp.ml.html"],[125,"../../hol-light/Library/permutations.ml.html"],[168,"../../hol-light/equal.ml.html"],[206,"../../hol-light/sets.ml.html"],[170,"../../hol-light/fusion.ml.html"],[158,"../../hol-light/bool.ml.html"],[185,"../../hol-light/iterate.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[75,"catalan_rp_defs.ml.html"],[186,"../../hol-light/lib.ml.html"],[156,"../../hol-light/basics.ml.html"],[164,"../../hol-light/class.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[2,907,115],[3,62,38],[4,1694,266],[5,20,29],[6,45,303],[7,22709,2754],[8,666,55],[5,19,0],[6,44,1],[6,40,0],[9,1046,118],[7,22775,1683],[7,22781,1684],[7,22711,1673],[1,13,1],[8,644,46],[10,373,43],[7,22770,1682],[11,178,30],[12,559,60],[1,16,2],[11,134,696],[13,159,69],[14,2070,351],[15,130,572],[16,146,271],[17,54,373],[8,732,73],[13,286,35],[6,1832,73],[1,22,3],[6,190,19],[1,26,4],[15,173,577],[4,1779,260],[17,65,376],[11,2017,706],[6,2424,84],[1,31,5],[13,98,68],[11,123,694],[11,39,680],[15,87,568],[4,397,242],[11,91,686],[6,2441,85],[1,38,6],[15,78,565],[4,1767,256],[16,278,274],[14,1272,348],[6,2998,91],[1,44,7],[6,2415,83],[1,48,8],[6,183,18],[1,52,9],[6,174,17],[1,57,10],[18,42,38],[18,41,5],[6,4068,120],[7,22752,1679],[1,63,11],[6,485,32],[1,69,12],[12,114,75],[11,3063,712],[6,882,39],[1,78,13],[6,803,38],[1,87,14],[19,93,19],[20,259,27],[12,249,22],[12,234,19],[17,12,382],[1,91,15],[19,26,6],[2,192,19],[12,492,52],[2,446,58],[2,177,14],[2,134,8],[15,2190,493],[1,96,16],[2,582,73],[21,171,19],[21,371,52],[1,100,17],[12,285,30],[12,410,41],[12,288,31],[20,98,9],[12,264,26],[2,982,124],[13,294,36],[14,2289,242],[10,344,40],[10,215,32],[10,46,4],[8,720,67],[11,3596,481],[14,21,1],[11,1461,254],[11,1414,248],[10,22,0],[13,163,19],[13,81,7]];window.HOLDOC_SETS=[[26,27,28],[35,36,37],[44,45],[49,50,51],[89,90]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

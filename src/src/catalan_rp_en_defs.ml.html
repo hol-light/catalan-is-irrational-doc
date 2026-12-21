@@ -60,37 +60,37 @@
 
 <c>(* sum over pairs i &lt; j &lt; n *)</c>
 <k>let</k> <d s=32>rp_en_psum</d> = <m c=0>new_definition</m>
- <t>`<d s=33>rp_en_psum</d> n (f:num-&gt;num-&gt;<a s=34>real</a>) =
-    <a s=35>sum</a> {j | j <m c=8>&lt;</m> n} (\<v>j</v>. <a s=35>sum</a> {i | i <m c=8>&lt;</m> <v>j</v>} (\<v>i</v>. f <v>i</v> <v>j</v>))`</t>;;
+ <t>`<d s=33>rp_en_psum</d> n (f:<a s=34>num</a>-&gt;<a s=34>num</a>-&gt;<a s=35>real</a>) =
+    <a s=36>sum</a> {j | j <m c=8>&lt;</m> n} (\<v>j</v>. <a s=36>sum</a> {i | i <m c=8>&lt;</m> <v>j</v>} (\<v>i</v>. f <v>i</v> <v>j</v>))`</t>;;
 
 <c>(* one-variable weights W_kappa, W_s of Equation (76) *)</c>
-<k>let</k> <d s=39>rp_en_W</d> = <m c=0>new_definition</m>
- <t>`<d s=40>rp_en_W</d> kappa x =
+<k>let</k> <d s=40>rp_en_W</d> = <m c=0>new_definition</m>
+ <t>`<d s=41>rp_en_W</d> kappa x =
     <m c=1>&amp;</m>19 <m c=7>/</m> <m c=1>&amp;</m>48 <m c=5>*</m> <a s=24>log</a>(<m c=9>abs</m> x) <m c=2>+</m> <m c=1>&amp;</m>1 <m c=7>/</m> <m c=1>&amp;</m>12 <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> x) <m c=4>-</m>
     (kappa <m c=7>/</m> <m c=1>&amp;</m>2 <m c=2>+</m> <m c=1>&amp;</m>17 <m c=7>/</m> <m c=1>&amp;</m>48) <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=2>+</m> x <m c=3>pow</m> 2)`</t>;;
 
-<k>let</k> <d s=43>rp_en_Ws</d> = <m c=0>new_definition</m>
- <t>`<d s=44>rp_en_Ws</d> s = <m c=1>&amp;</m>7 <m c=7>/</m> <m c=1>&amp;</m>48 <m c=5>*</m> <a s=24>log</a> s <m c=2>+</m> <m c=1>&amp;</m>1 <m c=7>/</m> <m c=1>&amp;</m>12 <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> s)`</t>;;
+<k>let</k> <d s=44>rp_en_Ws</d> = <m c=0>new_definition</m>
+ <t>`<d s=45>rp_en_Ws</d> s = <m c=1>&amp;</m>7 <m c=7>/</m> <m c=1>&amp;</m>48 <m c=5>*</m> <a s=24>log</a> s <m c=2>+</m> <m c=1>&amp;</m>1 <m c=7>/</m> <m c=1>&amp;</m>12 <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> s)`</t>;;
 
 <c>(* right side of the exact identity (80) *)</c>
-<k>let</k> <d s=45>rp_en_F</d> = <m c=0>new_definition</m>
- <t>`<d s=46>rp_en_F</d> kappa N (x:num-&gt;<a s=34>real</a>) (s:num-&gt;<a s=34>real</a>) =
+<k>let</k> <d s=46>rp_en_F</d> = <m c=0>new_definition</m>
+ <t>`<d s=47>rp_en_F</d> kappa N (x:<a s=34>num</a>-&gt;<a s=35>real</a>) (s:<a s=34>num</a>-&gt;<a s=35>real</a>) =
     (<m c=1>&amp;</m>(63 <m c=5>*</m> N) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m> (kappa <m c=4>-</m> <m c=1>&amp;</m>2) <m c=7>/</m> <m c=1>&amp;</m>2 <m c=4>-</m>
      (kappa <m c=2>+</m> <m c=1>&amp;</m>1) <m c=7>/</m> (<m c=1>&amp;</m>2 <m c=5>*</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N))) <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>2) <m c=2>+</m>
-    <a s=35>sum</a> {i | i <m c=8>&lt;</m> 48 <m c=5>*</m> N}
-      (\<v>i</v>. <a s=40>rp_en_W</a> kappa (x <v>i</v>) <m c=2>+</m>
+    <a s=36>sum</a> {i | i <m c=8>&lt;</m> 48 <m c=5>*</m> N}
+      (\<v>i</v>. <a s=41>rp_en_W</a> kappa (x <v>i</v>) <m c=2>+</m>
            (kappa <m c=2>+</m> <m c=1>&amp;</m>2) <m c=7>/</m> (<m c=1>&amp;</m>2 <m c=5>*</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N)) <m c=5>*</m> <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=2>+</m> x <v>i</v> <m c=3>pow</m> 2)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m>
-    <a s=35>sum</a> {j | j <m c=8>&lt;</m> 48 <m c=5>*</m> N} (\<v>j</v>. <a s=44>rp_en_Ws</a> (s <v>j</v>)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m>
+    <a s=36>sum</a> {j | j <m c=8>&lt;</m> 48 <m c=5>*</m> N} (\<v>j</v>. <a s=45>rp_en_Ws</a> (s <v>j</v>)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=2>+</m>
     kappa <m c=5>*</m> <a s=33>rp_en_psum</a> (48 <m c=5>*</m> N) (\<v>i</v> <v>j</v>. <a s=24>log</a>(<m c=9>abs</m>(x <v>j</v> <m c=4>-</m> x <v>i</v>))) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2 <m c=2>+</m>
     <a s=33>rp_en_psum</a> (48 <m c=5>*</m> N) (\<v>i</v> <v>j</v>. <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> x <v>i</v> <m c=5>*</m> x <v>j</v>)) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2 <m c=2>+</m>
     <m c=1>&amp;</m>2 <m c=5>*</m> <a s=33>rp_en_psum</a> (48 <m c=5>*</m> N) (\<v>i</v> <v>j</v>. <a s=24>log</a>(<m c=9>abs</m>(s <v>j</v> <m c=4>-</m> s <v>i</v>))) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2 <m c=4>-</m>
-    <a s=35>sum</a> {i | i <m c=8>&lt;</m> 48 <m c=5>*</m> N}
-      (\<v>i</v>. <a s=35>sum</a> {j | j <m c=8>&lt;</m> 48 <m c=5>*</m> N}
+    <a s=36>sum</a> {i | i <m c=8>&lt;</m> 48 <m c=5>*</m> N}
+      (\<v>i</v>. <a s=36>sum</a> {j | j <m c=8>&lt;</m> 48 <m c=5>*</m> N}
              (\<v>j</v>. <a s=24>log</a>(<m c=1>&amp;</m>1 <m c=4>-</m> <m c=1>&amp;</m>2 <m c=5>*</m> x <v>i</v> <m c=5>*</m> s <v>j</v> <m c=2>+</m> x <v>i</v> <m c=3>pow</m> 2))) <m c=7>/</m> <m c=1>&amp;</m>(48 <m c=5>*</m> N) <m c=3>pow</m> 2`</t>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[77,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[201,"../../hol-light/real.ml.html"],[185,"../../hol-light/iterate.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,575,19],[3,150,27],[1,11,8],[4,87,568],[5,397,242],[4,105,570],[6,49,270],[7,2659,1253],[4,173,577],[5,1779,260],[8,65,376],[4,122,571],[5,1764,255],[6,842,281],[7,2662,1254],[4,130,572],[6,146,271],[8,54,373],[1,16,1],[1,17,9],[4,95,569],[7,2656,1252],[9,954,780],[5,1783,261],[8,62,375],[1,20,2],[1,21,10],[1,23,3],[1,24,11],[10,1618,335],[1,27,4],[1,28,12],[8,1556,379],[11,2070,351],[4,78,565],[5,1767,256],[6,278,274],[1,32,5],[1,33,13],[4,142,573],[5,1776,259],[1,37,6],[1,38,14],[1,41,7],[1,42,15]];window.HOLDOC_SETS=[[2,3],[5,6],[7,8,9],[10,11,12],[13,14,15,16],[17,18,19],[22,23],[25,26],[36,37,38],[41,42]];</script>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[77,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[201,"../../hol-light/real.ml.html"],[195,"../../hol-light/nums.ml.html"],[185,"../../hol-light/iterate.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,575,19],[3,150,27],[1,11,8],[4,87,568],[5,397,242],[4,105,570],[6,49,270],[7,2659,1253],[4,173,577],[5,1779,260],[8,65,376],[4,122,571],[5,1764,255],[6,842,281],[7,2662,1254],[4,130,572],[6,146,271],[8,54,373],[1,16,1],[1,17,9],[4,95,569],[7,2656,1252],[9,954,780],[5,1783,261],[8,62,375],[1,20,2],[1,21,10],[1,23,3],[1,24,11],[10,1618,335],[1,27,4],[1,28,12],[11,62,38],[5,1694,266],[12,2070,351],[4,78,565],[5,1767,256],[6,278,274],[1,32,5],[1,33,13],[4,142,573],[5,1776,259],[1,37,6],[1,38,14],[1,41,7],[1,42,15]];window.HOLDOC_SETS=[[2,3],[5,6],[7,8,9],[10,11,12],[13,14,15,16],[17,18,19],[22,23],[25,26],[37,38,39],[42,43]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

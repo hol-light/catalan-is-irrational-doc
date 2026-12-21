@@ -57,86 +57,86 @@
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <k>let</k> <d s=1>rp_cert_fin</d> = <m c=0>new_definition</m>
- <t>`<d s=4>rp_cert_fin</d> (l:<a s=5>real</a> list) k =
-    if 1 <m c=1>&lt;=</m> k <a s=9>/\</a> k <m c=1>&lt;=</m> <a s=10>LENGTH</a> l then <a s=11>EL</a> (k <m c=2>-</m> 1) l else <m c=3>&amp;</m>0`</t>;;
+ <t>`<d s=4>rp_cert_fin</d> (l:<a s=5>real</a> <a s=6>list</a>) k =
+    if 1 <m c=1>&lt;=</m> k <a s=10>/\</a> k <m c=1>&lt;=</m> <a s=11>LENGTH</a> l then <a s=12>EL</a> (k <m c=2>-</m> 1) l else <m c=3>&amp;</m>0`</t>;;
 
-<k>let</k> <d s=18>rp_cert_tail</d> = <a s=19>define</a>
- <t>`(<d s=20>rp_cert_tail</d> [] k = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=20>rp_cert_tail</a> (CONS (cz:<a s=21>complex</a>#<a s=21>complex</a>) t) k =
-     <a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=27>SND</a> cz <m c=5>pow</m> k) <m c=6>+</m> <a s=20>rp_cert_tail</a> t k)`</t>;;
+<k>let</k> <d s=19>rp_cert_tail</d> = <a s=20>define</a>
+ <t>`(<d s=21>rp_cert_tail</d> [] k = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=21>rp_cert_tail</a> (CONS (cz:<a s=22>complex</a>#<a s=22>complex</a>) t) k =
+     <a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=28>SND</a> cz <m c=5>pow</m> k) <m c=6>+</m> <a s=21>rp_cert_tail</a> t k)`</t>;;
 
-<k>let</k> <d s=34>rp_cert_seq</d> = <m c=0>new_definition</m>
- <t>`<d s=35>rp_cert_seq</d> l t k = <a s=4>rp_cert_fin</a> l k <m c=6>+</m> <a s=20>rp_cert_tail</a> t k`</t>;;
+<k>let</k> <d s=35>rp_cert_seq</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>rp_cert_seq</d> l t k = <a s=4>rp_cert_fin</a> l k <m c=6>+</m> <a s=21>rp_cert_tail</a> t k`</t>;;
 
-<k>let</k> <d s=36>rp_cert_ok</d> = <m c=0>new_definition</m>
- <t>`<d s=37>rp_cert_ok</d> (t:(<a s=21>complex</a>#<a s=21>complex</a>)list) &lt;=&gt; <a s=38>ALL</a> (\<v>cz</v>. <a s=39>norm</a>(<a s=27>SND</a> <v>cz</v>) <m c=7>&lt;</m> <m c=3>&amp;</m>1) t`</t>;;
+<k>let</k> <d s=37>rp_cert_ok</d> = <m c=0>new_definition</m>
+ <t>`<d s=38>rp_cert_ok</d> (t:(<a s=22>complex</a>#<a s=22>complex</a>)<a s=6>list</a>) &lt;=&gt; <a s=39>ALL</a> (\<v>cz</v>. <a s=40>norm</a>(<a s=28>SND</a> <v>cz</v>) <m c=7>&lt;</m> <m c=3>&amp;</m>1) t`</t>;;
 
 <c>(* Chebyshev polynomials of the second kind U_k *)</c>
-<k>let</k> <d s=43>rp_cert_chebu</d> = <a s=19>define</a>
- <t>`<d s=44>rp_cert_chebu</d> 0 x = <m c=3>&amp;</m>1 <a s=9>/\</a>
-  <a s=44>rp_cert_chebu</a> 1 x = <m c=3>&amp;</m>2 <m c=4>*</m> x <a s=9>/\</a>
-  (forall <v>k</v>. <a s=44>rp_cert_chebu</a> (<v>k</v> <m c=6>+</m> 2) x =
-       <m c=3>&amp;</m>2 <m c=4>*</m> x <m c=4>*</m> <a s=44>rp_cert_chebu</a> (<v>k</v> <m c=6>+</m> 1) x <m c=2>-</m> <a s=44>rp_cert_chebu</a> <v>k</v> x)`</t>;;
+<k>let</k> <d s=44>rp_cert_chebu</d> = <a s=20>define</a>
+ <t>`<d s=45>rp_cert_chebu</d> 0 x = <m c=3>&amp;</m>1 <a s=10>/\</a>
+  <a s=45>rp_cert_chebu</a> 1 x = <m c=3>&amp;</m>2 <m c=4>*</m> x <a s=10>/\</a>
+  (forall <v>k</v>. <a s=45>rp_cert_chebu</a> (<v>k</v> <m c=6>+</m> 2) x =
+       <m c=3>&amp;</m>2 <m c=4>*</m> x <m c=4>*</m> <a s=45>rp_cert_chebu</a> (<v>k</v> <m c=6>+</m> 1) x <m c=2>-</m> <a s=45>rp_cert_chebu</a> <v>k</v> x)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Closed forms, Equation (90), and derivative tails, Equation (92).         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=45>rp_cert_ttail</d> = <a s=19>define</a>
- <t>`(<d s=46>rp_cert_ttail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=46>rp_cert_ttail</a> (CONS (cz:<a s=21>complex</a>#<a s=21>complex</a>) t) x =
-     <m c=8>--</m>(<a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=49>clog</a>(<a s=50>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=50>Cx</a>(<m c=3>&amp;</m>2 <m c=4>*</m> x) <m c=4>*</m> <a s=27>SND</a> cz <m c=6>+</m> <a s=27>SND</a> cz <m c=5>pow</m> 2))) <m c=9>/</m> <m c=3>&amp;</m>2 <m c=6>+</m>
-     <a s=46>rp_cert_ttail</a> t x)`</t>;;
+<k>let</k> <d s=46>rp_cert_ttail</d> = <a s=20>define</a>
+ <t>`(<d s=47>rp_cert_ttail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=47>rp_cert_ttail</a> (CONS (cz:<a s=22>complex</a>#<a s=22>complex</a>) t) x =
+     <m c=8>--</m>(<a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=50>clog</a>(<a s=51>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=51>Cx</a>(<m c=3>&amp;</m>2 <m c=4>*</m> x) <m c=4>*</m> <a s=28>SND</a> cz <m c=6>+</m> <a s=28>SND</a> cz <m c=5>pow</m> 2))) <m c=9>/</m> <m c=3>&amp;</m>2 <m c=6>+</m>
+     <a s=47>rp_cert_ttail</a> t x)`</t>;;
 
-<k>let</k> <d s=53>rp_cert_stail</d> = <a s=19>define</a>
- <t>`(<d s=54>rp_cert_stail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=54>rp_cert_stail</a> (CONS (cz:<a s=21>complex</a>#<a s=21>complex</a>) t) x =
-     <m c=8>--</m>(<a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=49>clog</a>(<a s=50>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=50>Cx</a> x <m c=4>*</m> <a s=27>SND</a> cz))) <m c=6>+</m> <a s=54>rp_cert_stail</a> t x)`</t>;;
+<k>let</k> <d s=54>rp_cert_stail</d> = <a s=20>define</a>
+ <t>`(<d s=55>rp_cert_stail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=55>rp_cert_stail</a> (CONS (cz:<a s=22>complex</a>#<a s=22>complex</a>) t) x =
+     <m c=8>--</m>(<a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=50>clog</a>(<a s=51>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=51>Cx</a> x <m c=4>*</m> <a s=28>SND</a> cz))) <m c=6>+</m> <a s=55>rp_cert_stail</a> t x)`</t>;;
 
-<k>let</k> <d s=55>rp_cert_dttail</d> = <a s=19>define</a>
- <t>`(<d s=56>rp_cert_dttail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=56>rp_cert_dttail</a> (CONS (cz:<a s=21>complex</a>#<a s=21>complex</a>) t) x =
-     <a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=27>SND</a> cz <m c=9>/</m> (<a s=50>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=50>Cx</a>(<m c=3>&amp;</m>2 <m c=4>*</m> x) <m c=4>*</m> <a s=27>SND</a> cz <m c=6>+</m> <a s=27>SND</a> cz <m c=5>pow</m> 2)) <m c=6>+</m>
-     <a s=56>rp_cert_dttail</a> t x)`</t>;;
+<k>let</k> <d s=56>rp_cert_dttail</d> = <a s=20>define</a>
+ <t>`(<d s=57>rp_cert_dttail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=57>rp_cert_dttail</a> (CONS (cz:<a s=22>complex</a>#<a s=22>complex</a>) t) x =
+     <a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=28>SND</a> cz <m c=9>/</m> (<a s=51>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=51>Cx</a>(<m c=3>&amp;</m>2 <m c=4>*</m> x) <m c=4>*</m> <a s=28>SND</a> cz <m c=6>+</m> <a s=28>SND</a> cz <m c=5>pow</m> 2)) <m c=6>+</m>
+     <a s=57>rp_cert_dttail</a> t x)`</t>;;
 
-<k>let</k> <d s=57>rp_cert_dstail</d> = <a s=19>define</a>
- <t>`(<d s=58>rp_cert_dstail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=58>rp_cert_dstail</a> (CONS (cz:<a s=21>complex</a>#<a s=21>complex</a>) t) x =
-     <a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=27>SND</a> cz <m c=9>/</m> (<a s=50>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=50>Cx</a> x <m c=4>*</m> <a s=27>SND</a> cz)) <m c=6>+</m> <a s=58>rp_cert_dstail</a> t x)`</t>;;
+<k>let</k> <d s=58>rp_cert_dstail</d> = <a s=20>define</a>
+ <t>`(<d s=59>rp_cert_dstail</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=59>rp_cert_dstail</a> (CONS (cz:<a s=22>complex</a>#<a s=22>complex</a>) t) x =
+     <a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=28>SND</a> cz <m c=9>/</m> (<a s=51>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=51>Cx</a> x <m c=4>*</m> <a s=28>SND</a> cz)) <m c=6>+</m> <a s=59>rp_cert_dstail</a> t x)`</t>;;
 
-<k>let</k> <d s=59>rp_cert_ntail1</d> = <a s=19>define</a>
- <t>`(<d s=60>rp_cert_ntail1</d> (cz:<a s=21>complex</a>#<a s=21>complex</a>) [] = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=60>rp_cert_ntail1</a> cz (CONS (cw:<a s=21>complex</a>#<a s=21>complex</a>) t) =
-     <m c=8>--</m>(<a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=23>FST</a> cw <m c=4>*</m> <a s=49>clog</a>(<a s=50>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=27>SND</a> cz <m c=4>*</m> <a s=27>SND</a> cw)) <m c=6>+</m>
-        <a s=22>Re</a>(<a s=23>FST</a> cz <m c=4>*</m> <a s=61>cnj</a>(<a s=23>FST</a> cw) <m c=4>*</m> <a s=49>clog</a>(<a s=50>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=27>SND</a> cz <m c=4>*</m> <a s=61>cnj</a>(<a s=27>SND</a> cw)))) <m c=9>/</m> <m c=3>&amp;</m>2 <m c=6>+</m>
-     <a s=60>rp_cert_ntail1</a> cz t)`</t>;;
+<k>let</k> <d s=60>rp_cert_ntail1</d> = <a s=20>define</a>
+ <t>`(<d s=61>rp_cert_ntail1</d> (cz:<a s=22>complex</a>#<a s=22>complex</a>) [] = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=61>rp_cert_ntail1</a> cz (CONS (cw:<a s=22>complex</a>#<a s=22>complex</a>) t) =
+     <m c=8>--</m>(<a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=24>FST</a> cw <m c=4>*</m> <a s=50>clog</a>(<a s=51>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=28>SND</a> cz <m c=4>*</m> <a s=28>SND</a> cw)) <m c=6>+</m>
+        <a s=23>Re</a>(<a s=24>FST</a> cz <m c=4>*</m> <a s=62>cnj</a>(<a s=24>FST</a> cw) <m c=4>*</m> <a s=50>clog</a>(<a s=51>Cx</a>(<m c=3>&amp;</m>1) <m c=2>-</m> <a s=28>SND</a> cz <m c=4>*</m> <a s=62>cnj</a>(<a s=28>SND</a> cw)))) <m c=9>/</m> <m c=3>&amp;</m>2 <m c=6>+</m>
+     <a s=61>rp_cert_ntail1</a> cz t)`</t>;;
 
-<k>let</k> <d s=62>rp_cert_ntail</d> = <a s=19>define</a>
- <t>`(<d s=63>rp_cert_ntail</d> [] (t2:(<a s=21>complex</a>#<a s=21>complex</a>)list) = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=63>rp_cert_ntail</a> (CONS (cz:<a s=21>complex</a>#<a s=21>complex</a>) t) t2 =
-     <a s=60>rp_cert_ntail1</a> cz t2 <m c=6>+</m> <a s=63>rp_cert_ntail</a> t t2)`</t>;;
+<k>let</k> <d s=63>rp_cert_ntail</d> = <a s=20>define</a>
+ <t>`(<d s=64>rp_cert_ntail</d> [] (t2:(<a s=22>complex</a>#<a s=22>complex</a>)<a s=6>list</a>) = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=64>rp_cert_ntail</a> (CONS (cz:<a s=22>complex</a>#<a s=22>complex</a>) t) t2 =
+     <a s=61>rp_cert_ntail1</a> cz t2 <m c=6>+</m> <a s=64>rp_cert_ntail</a> t t2)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Polynomials as coefficient lists, lowest degree first (Horner).           *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=64>rp_cert_peval</d> = <a s=19>define</a>
- <t>`(<d s=65>rp_cert_peval</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=9>/\</a>
-  (<a s=65>rp_cert_peval</a> (CONS a p) x = a <m c=6>+</m> x <m c=4>*</m> <a s=65>rp_cert_peval</a> p x)`</t>;;
+<k>let</k> <d s=65>rp_cert_peval</d> = <a s=20>define</a>
+ <t>`(<d s=66>rp_cert_peval</d> [] (x:<a s=5>real</a>) = <m c=3>&amp;</m>0) <a s=10>/\</a>
+  (<a s=66>rp_cert_peval</a> (CONS a p) x = a <m c=6>+</m> x <m c=4>*</m> <a s=66>rp_cert_peval</a> p x)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Utility: sequential tactic application (like interactive e), always on    *)</c>
 <c>(* the first open goal; fails if goals remain.                               *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=66>rp_cert_steps</d> (tm:term) (tacs:tactic list) =
-  <k>let</k> _ = <a s=67>set_goal</a>([],<a href="#L88">tm</a>) <k>in</k>
-  List.iter (<k>fun</k> t -&gt; ignore(<a s=68>refine</a>(<a s=69>by</a>(<a s=70>VALID</a> <a href="#L90">t</a>)))) <a href="#L88">tacs</a>;
-  <a s=71>top_thm</a>();;
+<k>let</k> <d s=67>rp_cert_steps</d> (tm:term) (tacs:tactic list) =
+  <k>let</k> _ = <a s=68>set_goal</a>([],<a href="#L88">tm</a>) <k>in</k>
+  List.iter (<k>fun</k> t -&gt; ignore(<a s=69>refine</a>(<a s=70>by</a>(<a s=71>VALID</a> <a href="#L90">t</a>)))) <a href="#L88">tacs</a>;
+  <a s=72>top_thm</a>();;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[60,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[158,"../../hol-light/bool.ml.html"],[187,"../../hol-light/lists.ml.html"],[203,"../../hol-light/realax.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[166,"../../hol-light/define.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[210,"../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,15,0],[2,575,19],[3,150,27],[1,16,13],[4,1556,379],[5,75,564],[6,274,273],[7,44795,2797],[8,98,68],[9,43,153],[9,104,165],[5,122,571],[10,1764,255],[6,842,281],[11,2662,1254],[5,87,568],[10,397,242],[1,19,1],[12,960,40],[1,20,14],[4,41,370],[4,31,368],[3,68,70],[5,130,572],[6,146,271],[4,54,373],[3,71,71],[5,173,577],[10,1779,260],[4,65,376],[5,105,570],[6,49,270],[11,2659,1253],[1,24,2],[1,25,15],[1,27,3],[1,28,16],[9,66,159],[11,411,1243],[5,78,565],[10,1767,256],[6,278,274],[1,31,4],[1,32,17],[1,41,5],[1,42,18],[5,95,569],[11,2656,1252],[13,3522,786],[4,44,371],[10,1783,261],[4,62,375],[1,47,6],[1,48,19],[1,52,7],[1,53,20],[1,58,8],[1,59,21],[1,63,9],[1,64,22],[4,1034,377],[1,70,10],[1,71,23],[1,79,11],[1,80,24],[1,88,12],[14,969,122],[14,921,117],[14,852,111],[14,114,7],[14,999,128]];window.HOLDOC_SETS=[[2,3],[6,7,8],[12,13,14,15],[16,17],[24,25,26],[28,29,30],[31,32,33],[40,41,42],[47,48],[51,52]];</script>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[60,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[203,"../../hol-light/realax.ml.html"],[181,"../../hol-light/ind_types.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[158,"../../hol-light/bool.ml.html"],[187,"../../hol-light/lists.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[166,"../../hol-light/define.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[210,"../../hol-light/tactics.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,15,0],[2,575,19],[3,150,27],[1,16,13],[4,1694,266],[5,976,92],[6,75,564],[7,274,273],[8,44795,2797],[9,98,68],[10,43,153],[10,104,165],[6,122,571],[4,1764,255],[7,842,281],[11,2662,1254],[6,87,568],[4,397,242],[1,19,1],[12,960,40],[1,20,14],[13,12,382],[13,31,368],[3,68,70],[6,130,572],[7,146,271],[13,54,373],[3,71,71],[6,173,577],[4,1779,260],[13,65,376],[6,105,570],[7,49,270],[11,2659,1253],[1,24,2],[1,25,15],[1,27,3],[1,28,16],[10,66,159],[11,411,1243],[6,78,565],[4,1767,256],[7,278,274],[1,31,4],[1,32,17],[1,41,5],[1,42,18],[6,95,569],[11,2656,1252],[14,3522,786],[13,44,371],[4,1783,261],[13,62,375],[1,47,6],[1,48,19],[1,52,7],[1,53,20],[1,58,8],[1,59,21],[1,63,9],[1,64,22],[13,1034,377],[1,70,10],[1,71,23],[1,79,11],[1,80,24],[1,88,12],[15,969,122],[15,921,117],[15,852,111],[15,114,7],[15,999,128]];window.HOLDOC_SETS=[[2,3],[7,8,9],[13,14,15,16],[17,18],[25,26,27],[29,30,31],[32,33,34],[41,42,43],[48,49],[52,53]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

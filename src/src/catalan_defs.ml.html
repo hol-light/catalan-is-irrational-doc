@@ -94,168 +94,168 @@
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <k>let</k> <d s=1>ndet</d> = <m c=0>new_definition</m>
- <t>`<d s=4>ndet</d> (s:num-&gt;bool) (a:num-&gt;num-&gt;<a s=5>real</a>) =
-    <a s=6>sum</a> {p | p <a s=7>permutes</a> s} (\<v>p</v>. <a s=8>sign</a> <v>p</v> <m c=1>*</m> <a s=12>product</a> s (\<v>i</v>. a <v>i</v> (<v>p</v> <v>i</v>)))`</t>;;
+ <t>`<d s=4>ndet</d> (s:<a s=5>num</a>-&gt;<a s=6>bool</a>) (a:<a s=5>num</a>-&gt;<a s=5>num</a>-&gt;<a s=7>real</a>) =
+    <a s=8>sum</a> {p | p <a s=9>permutes</a> s} (\<v>p</v>. <a s=10>sign</a> <v>p</v> <m c=1>*</m> <a s=14>product</a> s (\<v>i</v>. a <v>i</v> (<v>p</v> <v>i</v>)))`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Chebyshev polynomials T_d and U_d as coefficient arrays: cheb_T d k is    *)</c>
 <c>(* the coefficient of x^k in T_d(x).                                         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=13>cheb_T</d> = <a s=14>define</a>
- <t>`(forall <v>k</v>. <d s=15>cheb_T</d> 0 <v>k</v> = if <v>k</v> = 0 then <m c=2>&amp;</m>1 else <m c=2>&amp;</m>0) <a s=18>/\</a>
-  (forall <v>k</v>. <a s=15>cheb_T</a> (<a s=19>SUC</a> 0) <v>k</v> = if <v>k</v> = 1 then <m c=2>&amp;</m>1 else <m c=2>&amp;</m>0) <a s=18>/\</a>
-  (forall <v>d</v> <v>k</v>. <a s=15>cheb_T</a> (<a s=19>SUC</a>(<a s=19>SUC</a> <v>d</v>)) <v>k</v> =
-         (if <v>k</v> = 0 then <m c=2>&amp;</m>0 else <m c=2>&amp;</m>2 <m c=1>*</m> <a s=15>cheb_T</a> (<a s=19>SUC</a> <v>d</v>) (<v>k</v> <m c=3>-</m> 1)) <m c=3>-</m> <a s=15>cheb_T</a> <v>d</v> <v>k</v>)`</t>;;
+<k>let</k> <d s=15>cheb_T</d> = <a s=16>define</a>
+ <t>`(forall <v>k</v>. <d s=17>cheb_T</d> 0 <v>k</v> = if <v>k</v> = 0 then <m c=2>&amp;</m>1 else <m c=2>&amp;</m>0) <a s=20>/\</a>
+  (forall <v>k</v>. <a s=17>cheb_T</a> (<a s=21>SUC</a> 0) <v>k</v> = if <v>k</v> = 1 then <m c=2>&amp;</m>1 else <m c=2>&amp;</m>0) <a s=20>/\</a>
+  (forall <v>d</v> <v>k</v>. <a s=17>cheb_T</a> (<a s=21>SUC</a>(<a s=21>SUC</a> <v>d</v>)) <v>k</v> =
+         (if <v>k</v> = 0 then <m c=2>&amp;</m>0 else <m c=2>&amp;</m>2 <m c=1>*</m> <a s=17>cheb_T</a> (<a s=21>SUC</a> <v>d</v>) (<v>k</v> <m c=3>-</m> 1)) <m c=3>-</m> <a s=17>cheb_T</a> <v>d</v> <v>k</v>)`</t>;;
 
-<k>let</k> <d s=24>cheb_U</d> = <a s=14>define</a>
- <t>`(forall <v>k</v>. <d s=25>cheb_U</d> 0 <v>k</v> = if <v>k</v> = 0 then <m c=2>&amp;</m>1 else <m c=2>&amp;</m>0) <a s=18>/\</a>
-  (forall <v>k</v>. <a s=25>cheb_U</a> (<a s=19>SUC</a> 0) <v>k</v> = if <v>k</v> = 1 then <m c=2>&amp;</m>2 else <m c=2>&amp;</m>0) <a s=18>/\</a>
-  (forall <v>d</v> <v>k</v>. <a s=25>cheb_U</a> (<a s=19>SUC</a>(<a s=19>SUC</a> <v>d</v>)) <v>k</v> =
-         (if <v>k</v> = 0 then <m c=2>&amp;</m>0 else <m c=2>&amp;</m>2 <m c=1>*</m> <a s=25>cheb_U</a> (<a s=19>SUC</a> <v>d</v>) (<v>k</v> <m c=3>-</m> 1)) <m c=3>-</m> <a s=25>cheb_U</a> <v>d</v> <v>k</v>)`</t>;;
+<k>let</k> <d s=26>cheb_U</d> = <a s=16>define</a>
+ <t>`(forall <v>k</v>. <d s=27>cheb_U</d> 0 <v>k</v> = if <v>k</v> = 0 then <m c=2>&amp;</m>1 else <m c=2>&amp;</m>0) <a s=20>/\</a>
+  (forall <v>k</v>. <a s=27>cheb_U</a> (<a s=21>SUC</a> 0) <v>k</v> = if <v>k</v> = 1 then <m c=2>&amp;</m>2 else <m c=2>&amp;</m>0) <a s=20>/\</a>
+  (forall <v>d</v> <v>k</v>. <a s=27>cheb_U</a> (<a s=21>SUC</a>(<a s=21>SUC</a> <v>d</v>)) <v>k</v> =
+         (if <v>k</v> = 0 then <m c=2>&amp;</m>0 else <m c=2>&amp;</m>2 <m c=1>*</m> <a s=27>cheb_U</a> (<a s=21>SUC</a> <v>d</v>) (<v>k</v> <m c=3>-</m> 1)) <m c=3>-</m> <a s=27>cheb_U</a> <v>d</v> <v>k</v>)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Reversal: coefficients of t^(C-1) F(1/t) for deg F &lt; C.                   *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=26>cat_revc</d> = <m c=0>new_definition</m>
- <t>`<d s=27>cat_revc</d> C (c:num-&gt;<a s=5>real</a>) m = if m <m c=4>&lt;</m> C then c (C <m c=3>-</m> 1 <m c=3>-</m> m) else <m c=2>&amp;</m>0`</t>;;
+<k>let</k> <d s=28>cat_revc</d> = <m c=0>new_definition</m>
+ <t>`<d s=29>cat_revc</d> C (c:<a s=5>num</a>-&gt;<a s=7>real</a>) m = if m <m c=4>&lt;</m> C then c (C <m c=3>-</m> 1 <m c=3>-</m> m) else <m c=2>&amp;</m>0`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Row data: |r - g| and sgn(r - g).                                         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=31>cat_dist</d> = <m c=0>new_definition</m>
- <t>`<d s=32>cat_dist</d> N r = if r <m c=4>&lt;</m> 4 <m c=1>*</m> N then 4 <m c=1>*</m> N <m c=3>-</m> r else r <m c=3>-</m> 4 <m c=1>*</m> N`</t>;;
+<k>let</k> <d s=33>cat_dist</d> = <m c=0>new_definition</m>
+ <t>`<d s=34>cat_dist</d> N r = if r <m c=4>&lt;</m> 4 <m c=1>*</m> N then 4 <m c=1>*</m> N <m c=3>-</m> r else r <m c=3>-</m> 4 <m c=1>*</m> N`</t>;;
 
-<k>let</k> <d s=33>cat_sgn</d> = <m c=0>new_definition</m>
- <t>`<d s=34>cat_sgn</d> N r = if r <m c=4>&lt;</m> 4 <m c=1>*</m> N then <m c=5>--</m>(<m c=2>&amp;</m>1) else if r = 4 <m c=1>*</m> N then <m c=2>&amp;</m>0 else <m c=2>&amp;</m>1`</t>;;
+<k>let</k> <d s=35>cat_sgn</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>cat_sgn</d> N r = if r <m c=4>&lt;</m> 4 <m c=1>*</m> N then <m c=5>--</m>(<m c=2>&amp;</m>1) else if r = 4 <m c=1>*</m> N then <m c=2>&amp;</m>0 else <m c=2>&amp;</m>1`</t>;;
 
 <c>(* Coefficient of t^i in (1 - t)^h * F(t), F given by coefficients c.        *)</c>
 
-<k>let</k> <d s=37>cat_mulfac</d> = <m c=0>new_definition</m>
- <t>`<d s=38>cat_mulfac</d> h (c:num-&gt;<a s=5>real</a>) i =
-    <a s=6>sum</a> (0<a s=39>..</a>h) (\<v>v</v>. if <v>v</v> <m c=6>&lt;=</m> i then (<m c=5>--</m>(<m c=2>&amp;</m>1)) <m c=7>pow</m> <v>v</v> <m c=1>*</m> <m c=2>&amp;</m>(<a s=46>binom</a>(h,<v>v</v>)) <m c=1>*</m> c (i <m c=3>-</m> <v>v</v>)
+<k>let</k> <d s=39>cat_mulfac</d> = <m c=0>new_definition</m>
+ <t>`<d s=40>cat_mulfac</d> h (c:<a s=5>num</a>-&gt;<a s=7>real</a>) i =
+    <a s=8>sum</a> (0<a s=41>..</a>h) (\<v>v</v>. if <v>v</v> <m c=6>&lt;=</m> i then (<m c=5>--</m>(<m c=2>&amp;</m>1)) <m c=7>pow</m> <v>v</v> <m c=1>*</m> <m c=2>&amp;</m>(<a s=48>binom</a>(h,<v>v</v>)) <m c=1>*</m> c (i <m c=3>-</m> <v>v</v>)
                    else <m c=2>&amp;</m>0)`</t>;;
 
 <c>(* Coefficients of P_r = (1-t)^h t^(C-1) T_d(1/t), D_r = sgn (1-t)^h         *)</c>
 <c>(* t^(C-1) U_(d-1)(1/t), d = |r - g|.                                         *)</c>
 
-<k>let</k> <d s=47>cat_pcoef</d> = <m c=0>new_definition</m>
- <t>`<d s=48>cat_pcoef</d> N r i =
-    <a s=38>cat_mulfac</a> (2 <m c=1>*</m> N) (<a s=27>cat_revc</a> (63 <m c=1>*</m> N) (<a s=15>cheb_T</a> (<a s=32>cat_dist</a> N r))) i`</t>;;
+<k>let</k> <d s=49>cat_pcoef</d> = <m c=0>new_definition</m>
+ <t>`<d s=50>cat_pcoef</d> N r i =
+    <a s=40>cat_mulfac</a> (2 <m c=1>*</m> N) (<a s=29>cat_revc</a> (63 <m c=1>*</m> N) (<a s=17>cheb_T</a> (<a s=34>cat_dist</a> N r))) i`</t>;;
 
-<k>let</k> <d s=49>cat_dcoef</d> = <m c=0>new_definition</m>
- <t>`<d s=50>cat_dcoef</d> N r i =
-    <a s=34>cat_sgn</a> N r <m c=1>*</m>
-    <a s=38>cat_mulfac</a> (2 <m c=1>*</m> N) (<a s=27>cat_revc</a> (63 <m c=1>*</m> N) (<a s=25>cheb_U</a> (<a s=32>cat_dist</a> N r <m c=3>-</m> 1))) i`</t>;;
+<k>let</k> <d s=51>cat_dcoef</d> = <m c=0>new_definition</m>
+ <t>`<d s=52>cat_dcoef</d> N r i =
+    <a s=36>cat_sgn</a> N r <m c=1>*</m>
+    <a s=40>cat_mulfac</a> (2 <m c=1>*</m> N) (<a s=29>cat_revc</a> (63 <m c=1>*</m> N) (<a s=27>cheb_U</a> (<a s=34>cat_dist</a> N r <m c=3>-</m> 1))) i`</t>;;
 
-<k>let</k> <d s=51>cat_poly</d> = <m c=0>new_definition</m>
- <t>`<d s=52>cat_poly</d> H (c:num-&gt;<a s=5>real</a>) t = <a s=6>sum</a> (0<a s=39>..</a>H) (\<v>i</v>. c <v>i</v> <m c=1>*</m> t <m c=7>pow</m> <v>i</v>)`</t>;;
+<k>let</k> <d s=53>cat_poly</d> = <m c=0>new_definition</m>
+ <t>`<d s=54>cat_poly</d> H (c:<a s=5>num</a>-&gt;<a s=7>real</a>) t = <a s=8>sum</a> (0<a s=41>..</a>H) (\<v>i</v>. c <v>i</v> <m c=1>*</m> t <m c=7>pow</m> <v>i</v>)`</t>;;
 
-<k>let</k> <d s=53>cat_rowP</d> = <m c=0>new_definition</m>
- <t>`<d s=54>cat_rowP</d> N r t = <a s=52>cat_poly</a> (65 <m c=1>*</m> N) (<a s=48>cat_pcoef</a> N r) t`</t>;;
+<k>let</k> <d s=55>cat_rowP</d> = <m c=0>new_definition</m>
+ <t>`<d s=56>cat_rowP</d> N r t = <a s=54>cat_poly</a> (65 <m c=1>*</m> N) (<a s=50>cat_pcoef</a> N r) t`</t>;;
 
-<k>let</k> <d s=55>cat_rowD</d> = <m c=0>new_definition</m>
- <t>`<d s=56>cat_rowD</d> N r t = <a s=52>cat_poly</a> (65 <m c=1>*</m> N) (<a s=50>cat_dcoef</a> N r) t`</t>;;
+<k>let</k> <d s=57>cat_rowD</d> = <m c=0>new_definition</m>
+ <t>`<d s=58>cat_rowD</d> N r t = <a s=54>cat_poly</a> (65 <m c=1>*</m> N) (<a s=52>cat_dcoef</a> N r) t`</t>;;
 
 <c>(* Filtered column psi_k(s) = s^(b+k) (1-s)^q.                               *)</c>
 
-<k>let</k> <d s=57>cat_psi</d> = <m c=0>new_definition</m>
- <t>`<d s=58>cat_psi</d> N k s = s <m c=7>pow</m> (7 <m c=1>*</m> N <m c=8>+</m> k) <m c=1>*</m> (<m c=2>&amp;</m>1 <m c=3>-</m> s) <m c=7>pow</m> (4 <m c=1>*</m> N)`</t>;;
+<k>let</k> <d s=59>cat_psi</d> = <m c=0>new_definition</m>
+ <t>`<d s=60>cat_psi</d> N k s = s <m c=7>pow</m> (7 <m c=1>*</m> N <m c=8>+</m> k) <m c=1>*</m> (<m c=2>&amp;</m>1 <m c=3>-</m> s) <m c=7>pow</m> (4 <m c=1>*</m> N)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The two moment functionals and the determinant Delta_N, Equation (7).    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=62>cat_mixed</d> = <m c=0>new_definition</m>
- <t>`<d s=63>cat_mixed</d> (P:<a s=5>real</a>-&gt;<a s=5>real</a>) (Q:<a s=5>real</a>-&gt;<a s=5>real</a>) =
-    <a s=64>real_integral</a> (real_interval[<m c=5>--</m>(<m c=2>&amp;</m>1),<m c=2>&amp;</m>1])
-     (\<v>t</v>. <a s=64>real_integral</a> (real_interval[<m c=2>&amp;</m>0,<m c=2>&amp;</m>1])
-           (\<v>s</v>. <m c=9>abs</m> <v>t</v> <m c=10>/</m> <a s=69>sqrt</a>(<m c=2>&amp;</m>1 <m c=3>-</m> <v>t</v> <m c=7>pow</m> 2) <m c=1>*</m> (P <v>t</v> <m c=1>*</m> Q <v>s</v>) <m c=10>/</m> (<m c=2>&amp;</m>1 <m c=3>-</m> <v>t</v> <m c=1>*</m> <v>s</v>)))`</t>;;
+<k>let</k> <d s=64>cat_mixed</d> = <m c=0>new_definition</m>
+ <t>`<d s=65>cat_mixed</d> (P:<a s=7>real</a>-&gt;<a s=7>real</a>) (Q:<a s=7>real</a>-&gt;<a s=7>real</a>) =
+    <a s=66>real_integral</a> (real_interval[<m c=5>--</m>(<m c=2>&amp;</m>1),<m c=2>&amp;</m>1])
+     (\<v>t</v>. <a s=66>real_integral</a> (real_interval[<m c=2>&amp;</m>0,<m c=2>&amp;</m>1])
+           (\<v>s</v>. <m c=9>abs</m> <v>t</v> <m c=10>/</m> <a s=71>sqrt</a>(<m c=2>&amp;</m>1 <m c=3>-</m> <v>t</v> <m c=7>pow</m> 2) <m c=1>*</m> (P <v>t</v> <m c=1>*</m> Q <v>s</v>) <m c=10>/</m> (<m c=2>&amp;</m>1 <m c=3>-</m> <v>t</v> <m c=1>*</m> <v>s</v>)))`</t>;;
 
-<k>let</k> <d s=70>cat_zeta</d> = <m c=0>new_definition</m>
- <t>`<d s=71>cat_zeta</d> (P:<a s=5>real</a>-&gt;<a s=5>real</a>) (Q:<a s=5>real</a>-&gt;<a s=5>real</a>) =
-    <a s=64>real_integral</a> (real_interval[<m c=2>&amp;</m>0,<m c=2>&amp;</m>1])
-     (\<v>t</v>. <a s=64>real_integral</a> (real_interval[<m c=2>&amp;</m>0,<m c=2>&amp;</m>1])
+<k>let</k> <d s=72>cat_zeta</d> = <m c=0>new_definition</m>
+ <t>`<d s=73>cat_zeta</d> (P:<a s=7>real</a>-&gt;<a s=7>real</a>) (Q:<a s=7>real</a>-&gt;<a s=7>real</a>) =
+    <a s=66>real_integral</a> (real_interval[<m c=2>&amp;</m>0,<m c=2>&amp;</m>1])
+     (\<v>t</v>. <a s=66>real_integral</a> (real_interval[<m c=2>&amp;</m>0,<m c=2>&amp;</m>1])
            (\<v>s</v>. (P <v>t</v> <m c=1>*</m> Q <v>s</v>) <m c=10>/</m> (<m c=2>&amp;</m>1 <m c=3>-</m> <v>t</v> <m c=1>*</m> <v>s</v>)))`</t>;;
 
-<k>let</k> <d s=72>cat_entry</d> = <m c=0>new_definition</m>
- <t>`<d s=73>cat_entry</d> N r k =
-    <a s=63>cat_mixed</a> (<a s=54>cat_rowP</a> N r) (<a s=58>cat_psi</a> N k) <m c=3>-</m>
-    <m c=2>&amp;</m>3 <m c=10>/</m> <m c=2>&amp;</m>2 <m c=1>*</m> <a s=71>cat_zeta</a> (<a s=56>cat_rowD</a> N r) (<a s=58>cat_psi</a> N k)`</t>;;
+<k>let</k> <d s=74>cat_entry</d> = <m c=0>new_definition</m>
+ <t>`<d s=75>cat_entry</d> N r k =
+    <a s=65>cat_mixed</a> (<a s=56>cat_rowP</a> N r) (<a s=60>cat_psi</a> N k) <m c=3>-</m>
+    <m c=2>&amp;</m>3 <m c=10>/</m> <m c=2>&amp;</m>2 <m c=1>*</m> <a s=73>cat_zeta</a> (<a s=58>cat_rowD</a> N r) (<a s=60>cat_psi</a> N k)`</t>;;
 
-<k>let</k> <d s=74>cat_det</d> = <m c=0>new_definition</m>
- <t>`<d s=75>cat_det</d> N = <a s=4>ndet</a> (0<a s=39>..</a>48 <m c=1>*</m> N <m c=3>-</m> 1) (<a s=73>cat_entry</a> N)`</t>;;
+<k>let</k> <d s=76>cat_det</d> = <m c=0>new_definition</m>
+ <t>`<d s=77>cat_det</d> N = <a s=4>ndet</a> (0<a s=41>..</a>48 <m c=1>*</m> N <m c=3>-</m> 1) (<a s=75>cat_entry</a> N)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Rational arrays, Equations (9)-(16).                                      *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <c>(* c_l = 4^(-l) binom(2l,l) *)</c>
-<k>let</k> <d s=76>cat_c</d> = <m c=0>new_definition</m>
- <t>`<d s=77>cat_c</d> l = <m c=2>&amp;</m>(<a s=46>binom</a>(2 <m c=1>*</m> l,l)) <m c=10>/</m> <m c=2>&amp;</m>4 <m c=7>pow</m> l`</t>;;
+<k>let</k> <d s=78>cat_c</d> = <m c=0>new_definition</m>
+ <t>`<d s=79>cat_c</d> l = <m c=2>&amp;</m>(<a s=48>binom</a>(2 <m c=1>*</m> l,l)) <m c=10>/</m> <m c=2>&amp;</m>4 <m c=7>pow</m> l`</t>;;
 
 <c>(* c_((i-j)/2), zero unless i - j is a nonnegative even integer *)</c>
-<k>let</k> <d s=78>cat_ckern</d> = <m c=0>new_definition</m>
- <t>`<d s=79>cat_ckern</d> i j = if j <m c=6>&lt;=</m> i <a s=18>/\</a> <a s=80>EVEN</a>(i <m c=3>-</m> j) then <a s=77>cat_c</a> ((i <m c=3>-</m> j) DIV 2) else <m c=2>&amp;</m>0`</t>;;
+<k>let</k> <d s=80>cat_ckern</d> = <m c=0>new_definition</m>
+ <t>`<d s=81>cat_ckern</d> i j = if j <m c=6>&lt;=</m> i <a s=20>/\</a> <a s=82>EVEN</a>(i <m c=3>-</m> j) then <a s=79>cat_c</a> ((i <m c=3>-</m> j) DIV 2) else <m c=2>&amp;</m>0`</t>;;
 
 <c>(* m_i = int_{-1}^{1} |t| t^i / sqrt(1 - t^2) dt *)</c>
-<k>let</k> <d s=81>cat_m</d> = <m c=0>new_definition</m>
- <t>`<d s=82>cat_m</d> i = if <a s=80>EVEN</a> i then <m c=2>&amp;</m>2 <m c=10>/</m> (<m c=2>&amp;</m>(i <m c=8>+</m> 1) <m c=1>*</m> <a s=77>cat_c</a> (i DIV 2)) else <m c=2>&amp;</m>0`</t>;;
+<k>let</k> <d s=83>cat_m</d> = <m c=0>new_definition</m>
+ <t>`<d s=84>cat_m</d> i = if <a s=82>EVEN</a> i then <m c=2>&amp;</m>2 <m c=10>/</m> (<m c=2>&amp;</m>(i <m c=8>+</m> 1) <m c=1>*</m> <a s=79>cat_c</a> (i DIV 2)) else <m c=2>&amp;</m>0`</t>;;
 
-<k>let</k> <d s=83>cat_kminus</d> = <a s=14>define</a>
- <t>`<d s=84>cat_kminus</d> 0 = <m c=2>&amp;</m>0 <a s=18>/\</a>
-  <a s=84>cat_kminus</a> (<a s=19>SUC</a> 0) = <m c=2>&amp;</m>2 <a s=18>/\</a>
-  (forall <v>d</v>. <a s=84>cat_kminus</a> (<a s=19>SUC</a>(<a s=19>SUC</a> <v>d</v>)) =
-       (<m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 1) <m c=1>*</m> <a s=84>cat_kminus</a> <v>d</v> <m c=8>+</m> <a s=82>cat_m</a> <v>d</v> <m c=8>+</m> <a s=82>cat_m</a> (<v>d</v> <m c=8>+</m> 1)) <m c=10>/</m> <m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 2))`</t>;;
+<k>let</k> <d s=85>cat_kminus</d> = <a s=16>define</a>
+ <t>`<d s=86>cat_kminus</d> 0 = <m c=2>&amp;</m>0 <a s=20>/\</a>
+  <a s=86>cat_kminus</a> (<a s=21>SUC</a> 0) = <m c=2>&amp;</m>2 <a s=20>/\</a>
+  (forall <v>d</v>. <a s=86>cat_kminus</a> (<a s=21>SUC</a>(<a s=21>SUC</a> <v>d</v>)) =
+       (<m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 1) <m c=1>*</m> <a s=86>cat_kminus</a> <v>d</v> <m c=8>+</m> <a s=84>cat_m</a> <v>d</v> <m c=8>+</m> <a s=84>cat_m</a> (<v>d</v> <m c=8>+</m> 1)) <m c=10>/</m> <m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 2))`</t>;;
 
-<k>let</k> <d s=85>cat_kplus</d> = <a s=14>define</a>
- <t>`<d s=86>cat_kplus</d> 0 = <m c=2>&amp;</m>0 <a s=18>/\</a>
-  <a s=86>cat_kplus</a> (<a s=19>SUC</a> 0) = <m c=2>&amp;</m>0 <a s=18>/\</a>
-  (forall <v>d</v>. <a s=86>cat_kplus</a> (<a s=19>SUC</a>(<a s=19>SUC</a> <v>d</v>)) =
-       (<m c=2>&amp;</m><v>d</v> <m c=1>*</m> <a s=86>cat_kplus</a> <v>d</v> <m c=8>+</m> <m c=2>&amp;</m>2 <m c=10>/</m> <m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 1)) <m c=10>/</m> <m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 1))`</t>;;
+<k>let</k> <d s=87>cat_kplus</d> = <a s=16>define</a>
+ <t>`<d s=88>cat_kplus</d> 0 = <m c=2>&amp;</m>0 <a s=20>/\</a>
+  <a s=88>cat_kplus</a> (<a s=21>SUC</a> 0) = <m c=2>&amp;</m>0 <a s=20>/\</a>
+  (forall <v>d</v>. <a s=88>cat_kplus</a> (<a s=21>SUC</a>(<a s=21>SUC</a> <v>d</v>)) =
+       (<m c=2>&amp;</m><v>d</v> <m c=1>*</m> <a s=88>cat_kplus</a> <v>d</v> <m c=8>+</m> <m c=2>&amp;</m>2 <m c=10>/</m> <m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 1)) <m c=10>/</m> <m c=2>&amp;</m>(<v>d</v> <m c=8>+</m> 1))`</t>;;
 
 <c>(* M'(i,j), Equation (14) *)</c>
-<k>let</k> <d s=87>cat_M0</d> = <m c=0>new_definition</m>
- <t>`<d s=88>cat_M0</d> i j =
-    if j <m c=6>&lt;=</m> i then <a s=84>cat_kminus</a> (i <m c=3>-</m> j) <m c=3>-</m> <a s=6>sum</a> (1<a s=39>..</a>j) (\<v>k</v>. <a s=82>cat_m</a> (i <m c=3>-</m> j <m c=8>+</m> <v>k</v> <m c=3>-</m> 1) <m c=10>/</m> <m c=2>&amp;</m><v>k</v>)
-    else <a s=86>cat_kplus</a> (j <m c=3>-</m> i) <m c=3>-</m> <a s=6>sum</a> (1<a s=39>..</a>i) (\<v>k</v>. <a s=82>cat_m</a> (<v>k</v> <m c=3>-</m> 1) <m c=10>/</m> <m c=2>&amp;</m>(j <m c=3>-</m> i <m c=8>+</m> <v>k</v>))`</t>;;
+<k>let</k> <d s=89>cat_M0</d> = <m c=0>new_definition</m>
+ <t>`<d s=90>cat_M0</d> i j =
+    if j <m c=6>&lt;=</m> i then <a s=86>cat_kminus</a> (i <m c=3>-</m> j) <m c=3>-</m> <a s=8>sum</a> (1<a s=41>..</a>j) (\<v>k</v>. <a s=84>cat_m</a> (i <m c=3>-</m> j <m c=8>+</m> <v>k</v> <m c=3>-</m> 1) <m c=10>/</m> <m c=2>&amp;</m><v>k</v>)
+    else <a s=88>cat_kplus</a> (j <m c=3>-</m> i) <m c=3>-</m> <a s=8>sum</a> (1<a s=41>..</a>i) (\<v>k</v>. <a s=84>cat_m</a> (<v>k</v> <m c=3>-</m> 1) <m c=10>/</m> <m c=2>&amp;</m>(j <m c=3>-</m> i <m c=8>+</m> <v>k</v>))`</t>;;
 
-<k>let</k> <d s=89>cat_harm</d> = <m c=0>new_definition</m>
- <t>`<d s=90>cat_harm</d> d n = <a s=6>sum</a> (1<a s=39>..</a>n) (\<v>k</v>. <m c=2>&amp;</m>1 <m c=10>/</m> <m c=2>&amp;</m><v>k</v> <m c=7>pow</m> d)`</t>;;
+<k>let</k> <d s=91>cat_harm</d> = <m c=0>new_definition</m>
+ <t>`<d s=92>cat_harm</d> d n = <a s=8>sum</a> (1<a s=41>..</a>n) (\<v>k</v>. <m c=2>&amp;</m>1 <m c=10>/</m> <m c=2>&amp;</m><v>k</v> <m c=7>pow</m> d)`</t>;;
 
 <c>(* Z'(i,j), Equation (16) *)</c>
-<k>let</k> <d s=91>cat_Z0</d> = <m c=0>new_definition</m>
- <t>`<d s=92>cat_Z0</d> i j =
-    if i = j then <m c=5>--</m>(<a s=90>cat_harm</a> 2 i)
-    else (<a s=90>cat_harm</a> 1 i <m c=3>-</m> <a s=90>cat_harm</a> 1 j) <m c=10>/</m> (<m c=2>&amp;</m>i <m c=3>-</m> <m c=2>&amp;</m>j)`</t>;;
+<k>let</k> <d s=93>cat_Z0</d> = <m c=0>new_definition</m>
+ <t>`<d s=94>cat_Z0</d> i j =
+    if i = j then <m c=5>--</m>(<a s=92>cat_harm</a> 2 i)
+    else (<a s=92>cat_harm</a> 1 i <m c=3>-</m> <a s=92>cat_harm</a> 1 j) <m c=10>/</m> (<m c=2>&amp;</m>i <m c=3>-</m> <m c=2>&amp;</m>j)`</t>;;
 
 <c>(* Raw entry F_j(r) with G replaced by z, Equation (20) *)</c>
-<k>let</k> <d s=93>cat_rawq</d> = <m c=0>new_definition</m>
- <t>`<d s=94>cat_rawq</d> z N r j =
-    <a s=6>sum</a> (0<a s=39>..</a>65 <m c=1>*</m> N) (\<v>i</v>. <a s=48>cat_pcoef</a> N r <v>i</v> <m c=1>*</m> (<a s=88>cat_M0</a> <v>i</v> j <m c=8>+</m> <m c=2>&amp;</m>4 <m c=1>*</m> z <m c=1>*</m> <a s=79>cat_ckern</a> <v>i</v> j)) <m c=3>-</m>
-    <m c=2>&amp;</m>3 <m c=10>/</m> <m c=2>&amp;</m>2 <m c=1>*</m> <a s=6>sum</a> (0<a s=39>..</a>65 <m c=1>*</m> N) (\<v>i</v>. <a s=50>cat_dcoef</a> N r <v>i</v> <m c=1>*</m> <a s=92>cat_Z0</a> <v>i</v> j)`</t>;;
+<k>let</k> <d s=95>cat_rawq</d> = <m c=0>new_definition</m>
+ <t>`<d s=96>cat_rawq</d> z N r j =
+    <a s=8>sum</a> (0<a s=41>..</a>65 <m c=1>*</m> N) (\<v>i</v>. <a s=50>cat_pcoef</a> N r <v>i</v> <m c=1>*</m> (<a s=90>cat_M0</a> <v>i</v> j <m c=8>+</m> <m c=2>&amp;</m>4 <m c=1>*</m> z <m c=1>*</m> <a s=81>cat_ckern</a> <v>i</v> j)) <m c=3>-</m>
+    <m c=2>&amp;</m>3 <m c=10>/</m> <m c=2>&amp;</m>2 <m c=1>*</m> <a s=8>sum</a> (0<a s=41>..</a>65 <m c=1>*</m> N) (\<v>i</v>. <a s=52>cat_dcoef</a> N r <v>i</v> <m c=1>*</m> <a s=94>cat_Z0</a> <v>i</v> j)`</t>;;
 
 <c>(* Filtered entry: column k of F T, Equation (8) *)</c>
-<k>let</k> <d s=95>cat_entryq</d> = <m c=0>new_definition</m>
- <t>`<d s=96>cat_entryq</d> z N r k =
-    <a s=6>sum</a> (0<a s=39>..</a>4 <m c=1>*</m> N) (\<v>v</v>. (<m c=5>--</m>(<m c=2>&amp;</m>1)) <m c=7>pow</m> <v>v</v> <m c=1>*</m> <m c=2>&amp;</m>(<a s=46>binom</a>(4 <m c=1>*</m> N,<v>v</v>)) <m c=1>*</m>
-                        <a s=94>cat_rawq</a> z N r (7 <m c=1>*</m> N <m c=8>+</m> k <m c=8>+</m> <v>v</v>))`</t>;;
+<k>let</k> <d s=97>cat_entryq</d> = <m c=0>new_definition</m>
+ <t>`<d s=98>cat_entryq</d> z N r k =
+    <a s=8>sum</a> (0<a s=41>..</a>4 <m c=1>*</m> N) (\<v>v</v>. (<m c=5>--</m>(<m c=2>&amp;</m>1)) <m c=7>pow</m> <v>v</v> <m c=1>*</m> <m c=2>&amp;</m>(<a s=48>binom</a>(4 <m c=1>*</m> N,<v>v</v>)) <m c=1>*</m>
+                        <a s=96>cat_rawq</a> z N r (7 <m c=1>*</m> N <m c=8>+</m> k <m c=8>+</m> <v>v</v>))`</t>;;
 
-<k>let</k> <d s=97>cat_detq</d> = <m c=0>new_definition</m>
- <t>`<d s=98>cat_detq</d> z N = <a s=4>ndet</a> (0<a s=39>..</a>48 <m c=1>*</m> N <m c=3>-</m> 1) (<a s=96>cat_entryq</a> z N)`</t>;;
+<k>let</k> <d s=99>cat_detq</d> = <m c=0>new_definition</m>
+ <t>`<d s=100>cat_detq</d> z N = <a s=4>ndet</a> (0<a s=41>..</a>48 <m c=1>*</m> N <m c=3>-</m> 1) (<a s=98>cat_entryq</a> z N)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The normalized logarithm L_N of Equation (1).                             *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=99>cat_nlog</d> = <m c=0>new_definition</m>
- <t>`<d s=100>cat_nlog</d> N x = <a s=101>log</a>(<m c=9>abs</m> x) <m c=10>/</m> <m c=2>&amp;</m>(48 <m c=1>*</m> N) <m c=7>pow</m> 2 <m c=3>-</m> <a s=101>log</a>(<m c=2>&amp;</m>2) <m c=10>/</m> <m c=2>&amp;</m>2`</t>;;
+<k>let</k> <d s=101>cat_nlog</d> = <m c=0>new_definition</m>
+ <t>`<d s=102>cat_nlog</d> N x = <a s=103>log</a>(<m c=9>abs</m> x) <m c=10>/</m> <m c=2>&amp;</m>(48 <m c=1>*</m> N) <m c=7>pow</m> 2 <m c=3>-</m> <a s=103>log</a>(<m c=2>&amp;</m>2) <m c=10>/</m> <m c=2>&amp;</m>2`</t>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[2,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[185,"../../hol-light/iterate.ml.html"],[125,"../../hol-light/Library/permutations.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[166,"../../hol-light/define.ml.html"],[203,"../../hol-light/realax.ml.html"],[158,"../../hol-light/bool.ml.html"],[195,"../../hol-light/nums.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[117,"../../hol-light/Library/binomial.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[201,"../../hol-light/real.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,19,0],[2,575,19],[3,150,27],[1,20,29],[4,1556,379],[5,2070,351],[6,8,160],[6,1047,167],[7,130,572],[8,146,271],[4,54,373],[5,1272,348],[1,28,1],[9,960,40],[1,29,30],[7,87,568],[10,397,242],[11,98,68],[12,69,36],[7,122,571],[10,1764,255],[8,842,281],[13,2662,1254],[1,34,2],[1,35,31],[1,44,3],[1,45,32],[7,78,565],[10,1767,256],[8,278,274],[1,51,4],[1,52,33],[1,54,5],[1,55,34],[7,95,569],[13,2656,1252],[1,59,6],[1,60,35],[5,19,341],[7,75,564],[8,274,273],[14,44795,2797],[7,173,577],[10,1779,260],[4,65,376],[15,6,32],[1,67,7],[1,68,36],[1,71,8],[1,72,37],[1,76,9],[1,77,38],[1,79,10],[1,80,39],[1,82,11],[1,83,40],[1,87,12],[1,88,41],[7,105,570],[8,49,270],[13,2659,1253],[1,94,13],[1,95,42],[16,8554,1434],[7,142,573],[10,1776,259],[10,1783,261],[4,62,375],[17,1618,335],[1,100,14],[1,101,43],[1,106,15],[1,107,44],[1,111,16],[1,112,45],[1,119,17],[1,120,46],[1,123,18],[1,124,47],[8,717,279],[1,127,19],[1,128,48],[1,130,20],[1,131,49],[1,136,21],[1,137,50],[1,143,22],[1,144,51],[1,148,23],[1,149,52],[1,152,24],[1,153,53],[1,158,25],[1,159,54],[1,164,26],[1,165,55],[1,169,27],[1,170,56],[1,176,28],[1,177,57],[18,954,780]];window.HOLDOC_SETS=[[2,3],[9,10,11],[16,17],[20,21,22,23],[28,29,30],[35,36],[40,41,42],[43,44,45],[59,60,61],[65,66],[67,68]];</script>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[2,""],[167,"../../hol-light/drule.ml.html"],[196,"../../hol-light/pair.ml.html"],[195,"../../hol-light/nums.ml.html"],[170,"../../hol-light/fusion.ml.html"],[203,"../../hol-light/realax.ml.html"],[185,"../../hol-light/iterate.ml.html"],[125,"../../hol-light/Library/permutations.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[166,"../../hol-light/define.ml.html"],[158,"../../hol-light/bool.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[117,"../../hol-light/Library/binomial.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[201,"../../hol-light/real.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,19,0],[2,575,19],[3,150,27],[1,20,29],[4,62,38],[5,114,75],[6,1694,266],[7,2070,351],[8,8,160],[8,1047,167],[9,130,572],[10,146,271],[11,54,373],[7,1272,348],[1,28,1],[12,960,40],[1,29,30],[9,87,568],[6,397,242],[13,98,68],[4,69,36],[9,122,571],[6,1764,255],[10,842,281],[14,2662,1254],[1,34,2],[1,35,31],[1,44,3],[1,45,32],[9,78,565],[6,1767,256],[10,278,274],[1,51,4],[1,52,33],[1,54,5],[1,55,34],[9,95,569],[14,2656,1252],[1,59,6],[1,60,35],[7,19,341],[9,75,564],[10,274,273],[15,44795,2797],[9,173,577],[6,1779,260],[11,65,376],[16,6,32],[1,67,7],[1,68,36],[1,71,8],[1,72,37],[1,76,9],[1,77,38],[1,79,10],[1,80,39],[1,82,11],[1,83,40],[1,87,12],[1,88,41],[9,105,570],[10,49,270],[14,2659,1253],[1,94,13],[1,95,42],[17,8554,1434],[9,142,573],[6,1776,259],[6,1783,261],[11,62,375],[18,1618,335],[1,100,14],[1,101,43],[1,106,15],[1,107,44],[1,111,16],[1,112,45],[1,119,17],[1,120,46],[1,123,18],[1,124,47],[10,717,279],[1,127,19],[1,128,48],[1,130,20],[1,131,49],[1,136,21],[1,137,50],[1,143,22],[1,144,51],[1,148,23],[1,149,52],[1,152,24],[1,153,53],[1,158,25],[1,159,54],[1,164,26],[1,165,55],[1,169,27],[1,170,56],[1,176,28],[1,177,57],[19,954,780]];window.HOLDOC_SETS=[[2,3],[11,12,13],[18,19],[22,23,24,25],[30,31,32],[37,38],[42,43,44],[45,46,47],[61,62,63],[67,68],[69,70]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

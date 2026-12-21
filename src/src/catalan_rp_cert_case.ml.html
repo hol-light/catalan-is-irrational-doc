@@ -60,191 +60,191 @@
     <k>let</k> z = <a s=58>rand</a>(<a s=60>lhand</a> <a href="#L23">c</a>) <k>in</k>
     <k>match</k> <a href="#L24">z</a> <k>with</k>
       Comb(Const(<g>"Cx"</g>,_),r) -&gt; <a s=61>MP</a> (<a s=41>SPEC</a> <a href="#L26">r</a> (<a s=62>CONJUNCT1</a> <a s=1>RP_CERT_CASE_NORM</a>))
-                                 (<a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> (<a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> (<a s=55>mk_comb</a>(<t>`<m c=0>abs</m>:<a s=42>real</a>-&gt;<a s=42>real</a>`</t>, <a href="#L26">r</a>)) <t>`<m c=2>&amp;</m>1`</t>)))
-    | _ -&gt; <k>let</k> a, b = <a s=66>dest_pair</a>(<a s=58>rand</a> <a href="#L24">z</a>) <k>in</k>
-           <k>let</k> h = <a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t>
-                     (<a s=65>mk_binop</a> <t>`(<m c=4>+</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=42>real</a>`</t> (<a s=65>mk_binop</a> <t>`(<m c=3>pow</m>):<a s=42>real</a>-&gt;num-&gt;<a s=42>real</a>`</t> <a href="#L28">a</a> <t>`2`</t>)
-                                                       (<a s=65>mk_binop</a> <t>`(<m c=3>pow</m>):<a s=42>real</a>-&gt;num-&gt;<a s=42>real</a>`</t> <a s=67>b</a> <t>`2`</t>)) <t>`<m c=2>&amp;</m>1`</t> <k>in</k>
-           <a s=61>MP</a> (<a s=68>SPECL</a> [<a href="#L28">a</a>; <a s=67>b</a>] (<a s=69>CONJUNCT2</a> <a s=1>RP_CERT_CASE_NORM</a>)) (<a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> <a href="#L29">h</a>)) <k>in</k>
+                                 (<a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> (<a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> (<a s=55>mk_comb</a>(<t>`<m c=0>abs</m>:<a s=42>real</a>-&gt;<a s=42>real</a>`</t>, <a href="#L26">r</a>)) <t>`<m c=2>&amp;</m>1`</t>)))
+    | _ -&gt; <k>let</k> a, b = <a s=67>dest_pair</a>(<a s=58>rand</a> <a href="#L24">z</a>) <k>in</k>
+           <k>let</k> h = <a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t>
+                     (<a s=65>mk_binop</a> <t>`(<m c=4>+</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=42>real</a>`</t> (<a s=65>mk_binop</a> <t>`(<m c=3>pow</m>):<a s=42>real</a>-&gt;<a s=68>num</a>-&gt;<a s=42>real</a>`</t> <a href="#L28">a</a> <t>`2`</t>)
+                                                       (<a s=65>mk_binop</a> <t>`(<m c=3>pow</m>):<a s=42>real</a>-&gt;<a s=68>num</a>-&gt;<a s=42>real</a>`</t> <a s=69>b</a> <t>`2`</t>)) <t>`<m c=2>&amp;</m>1`</t> <k>in</k>
+           <a s=61>MP</a> (<a s=70>SPECL</a> [<a href="#L28">a</a>; <a s=69>b</a>] (<a s=71>CONJUNCT2</a> <a s=1>RP_CERT_CASE_NORM</a>)) (<a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> <a href="#L29">h</a>)) <k>in</k>
   <k>if</k> <a href="#L22">cs</a> = [<t>`true`</t>] <k>then</k> <a s=63>EQT_ELIM</a> <a href="#L20">th</a> <k>else</k>
-  <a s=70>EQ_MP</a> (<a s=71>SYM</a> <a href="#L20">th</a>) (<a s=72>end_itlist</a> <a s=73>CONJ</a> (<a s=74>map</a> <a href="#L23">pr</a> <a href="#L22">cs</a>));;
+  <a s=72>EQ_MP</a> (<a s=73>SYM</a> <a href="#L20">th</a>) (<a s=74>end_itlist</a> <a s=75>CONJ</a> (<a s=76>map</a> <a href="#L23">pr</a> <a href="#L22">cs</a>));;
 
 <c>(* numeric Chebyshev T values *)</c>
-<k>let</k> <d s=75>rp_cert_case_cheb_thm</d> m n =
+<k>let</k> <d s=77>rp_cert_case_cheb_thm</d> m n =
   <k>let</k> cache = Hashtbl.create 16 <k>in</k>
   <k>let</k> <k>rec</k> go n =
     <k>try</k> Hashtbl.find <a href="#L38">cache</a> <a href="#L39">n</a> <k>with</k> Not_found -&gt;
     <k>let</k> th =
-      <k>if</k> <a href="#L39">n</a> = 0 <k>then</k> <a s=76>INST</a> [<a href="#L37">m</a>,<t>`x:<a s=42>real</a>`</t>] (<a s=62>CONJUNCT1</a> <a s=77>rp_cheb</a>)
-      <k>else</k> <k>if</k> <a href="#L39">n</a> = 1 <k>then</k> <a s=76>INST</a> [<a href="#L37">m</a>,<t>`x:<a s=42>real</a>`</t>] (<a s=62>CONJUNCT1</a>(<a s=69>CONJUNCT2</a> <a s=77>rp_cheb</a>))
+      <k>if</k> <a href="#L39">n</a> = 0 <k>then</k> <a s=78>INST</a> [<a href="#L37">m</a>,<t>`x:<a s=42>real</a>`</t>] (<a s=62>CONJUNCT1</a> <a s=79>rp_cheb</a>)
+      <k>else</k> <k>if</k> <a href="#L39">n</a> = 1 <k>then</k> <a s=78>INST</a> [<a href="#L37">m</a>,<t>`x:<a s=42>real</a>`</t>] (<a s=62>CONJUNCT1</a>(<a s=71>CONJUNCT2</a> <a s=79>rp_cheb</a>))
       <k>else</k>
-        <k>let</k> th = <a s=62>CONJUNCT1</a> (<a s=68>SPECL</a> [<a s=78>mk_small_numeral</a> (<a href="#L39">n</a> - 2); <a href="#L37">m</a>] <a s=79>RP_CERT_SER_CHEB_REC</a>) <k>in</k>
-        <k>let</k> th = <a s=80>CONV_RULE</a> (<a s=81>LAND_CONV</a> (<a s=82>RATOR_CONV</a> (<a s=34>RAND_CONV</a> <a s=83>NUM_REDUCE_CONV</a>)) <a s=50>THENC</a>
-                            <a s=34>RAND_CONV</a> (<a s=84>ONCE_DEPTH_CONV</a> <a s=83>NUM_REDUCE_CONV</a>)) <a href="#L45">th</a> <k>in</k>
+        <k>let</k> th = <a s=62>CONJUNCT1</a> (<a s=70>SPECL</a> [<a s=80>mk_small_numeral</a> (<a href="#L39">n</a> - 2); <a href="#L37">m</a>] <a s=81>RP_CERT_SER_CHEB_REC</a>) <k>in</k>
+        <k>let</k> th = <a s=82>CONV_RULE</a> (<a s=83>LAND_CONV</a> (<a s=84>RATOR_CONV</a> (<a s=34>RAND_CONV</a> <a s=85>NUM_REDUCE_CONV</a>)) <a s=50>THENC</a>
+                            <a s=34>RAND_CONV</a> (<a s=86>ONCE_DEPTH_CONV</a> <a s=85>NUM_REDUCE_CONV</a>)) <a href="#L45">th</a> <k>in</k>
         <k>let</k> t1 = <a href="#L39">go</a> (<a href="#L39">n</a> - 1) <k>and</k> t2 = <a href="#L39">go</a> (<a href="#L39">n</a> - 2) <k>in</k>
-        <a s=80>CONV_RULE</a> (<a s=34>RAND_CONV</a> (<a s=85>PURE_ONCE_REWRITE_CONV</a>[<a href="#L48">t1</a>] <a s=50>THENC</a> <a s=85>PURE_ONCE_REWRITE_CONV</a>[<a href="#L48">t2</a>] <a s=50>THENC</a>
-                              <a s=86>REAL_RAT_REDUCE_CONV</a>)) <a href="#L46">th</a> <k>in</k>
+        <a s=82>CONV_RULE</a> (<a s=34>RAND_CONV</a> (<a s=87>PURE_ONCE_REWRITE_CONV</a>[<a href="#L48">t1</a>] <a s=50>THENC</a> <a s=87>PURE_ONCE_REWRITE_CONV</a>[<a href="#L48">t2</a>] <a s=50>THENC</a>
+                              <a s=88>REAL_RAT_REDUCE_CONV</a>)) <a href="#L46">th</a> <k>in</k>
     Hashtbl.add <a href="#L38">cache</a> <a href="#L39">n</a> <a href="#L41">th</a>; <a href="#L41">th</a> <k>in</k>
   <a href="#L39">go</a> <a href="#L37">n</a>;;
 
-<k>let</k> <d s=87>rp_cert_case_cheb_conv</d> tm =
+<k>let</k> <d s=89>rp_cert_case_cheb_conv</d> tm =
   <k>match</k> <a href="#L54">tm</a> <k>with</k>
-    Comb(Comb(Const(<g>"rp_cheb"</g>,_),n),m) <k>when</k> <a s=88>frees</a> m = [] -&gt;
-      <a s=75>rp_cert_case_cheb_thm</a> <a href="#L56">m</a> (<a s=89>dest_small_numeral</a> <a href="#L56">n</a>)
+    Comb(Comb(Const(<g>"rp_cheb"</g>,_),n),m) <k>when</k> <a s=90>frees</a> m = [] -&gt;
+      <a s=77>rp_cert_case_cheb_thm</a> <a href="#L56">m</a> (<a s=91>dest_small_numeral</a> <a href="#L56">n</a>)
   | _ -&gt; failwith <g>"rp_cert_case_cheb_conv"</g>;;
 
-<k>let</k> <d s=90>RP_CERT_CASE_TAIL_CLAUSES</d> = <a s=2>prove</a>
- (<t>`(forall <v>x</v>. <a s=91>rp_cert_ttail</a> [] <v>x</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
-   (forall <v>c</v> <v>z</v> <v>t</v> <v>x</v>. <a s=91>rp_cert_ttail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>x</v> =
-      <m c=6>--</m>(<a s=94>Re</a>(<v>c</v> <m c=7>*</m> <a s=98>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <a s=12>Cx</a>(<m c=2>&amp;</m>2 <m c=7>*</m> <v>x</v>) <m c=7>*</m> <v>z</v> <m c=4>+</m> <v>z</v> <m c=3>pow</m> 2))) <m c=9>/</m> <m c=2>&amp;</m>2 <m c=4>+</m> <a s=91>rp_cert_ttail</a> <v>t</v> <v>x</v>) <a s=13>/\</a>
-   (forall <v>x</v>. <a s=105>rp_cert_stail</a> [] <v>x</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
-   (forall <v>c</v> <v>z</v> <v>t</v> <v>x</v>. <a s=105>rp_cert_stail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>x</v> =
-      <m c=6>--</m>(<a s=94>Re</a>(<v>c</v> <m c=7>*</m> <a s=98>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <a s=12>Cx</a> <v>x</v> <m c=7>*</m> <v>z</v>))) <m c=4>+</m> <a s=105>rp_cert_stail</a> <v>t</v> <v>x</v>)`</t>,
-  <a s=29>REWRITE_TAC</a>[<a s=106>rp_cert_ttail</a>; <a s=107>rp_cert_stail</a>]);;
+<k>let</k> <d s=92>RP_CERT_CASE_TAIL_CLAUSES</d> = <a s=2>prove</a>
+ (<t>`(forall <v>x</v>. <a s=93>rp_cert_ttail</a> [] <v>x</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
+   (forall <v>c</v> <v>z</v> <v>t</v> <v>x</v>. <a s=93>rp_cert_ttail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>x</v> =
+      <m c=6>--</m>(<a s=96>Re</a>(<v>c</v> <m c=7>*</m> <a s=100>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <a s=12>Cx</a>(<m c=2>&amp;</m>2 <m c=7>*</m> <v>x</v>) <m c=7>*</m> <v>z</v> <m c=4>+</m> <v>z</v> <m c=3>pow</m> 2))) <m c=9>/</m> <m c=2>&amp;</m>2 <m c=4>+</m> <a s=93>rp_cert_ttail</a> <v>t</v> <v>x</v>) <a s=13>/\</a>
+   (forall <v>x</v>. <a s=107>rp_cert_stail</a> [] <v>x</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
+   (forall <v>c</v> <v>z</v> <v>t</v> <v>x</v>. <a s=107>rp_cert_stail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>x</v> =
+      <m c=6>--</m>(<a s=96>Re</a>(<v>c</v> <m c=7>*</m> <a s=100>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <a s=12>Cx</a> <v>x</v> <m c=7>*</m> <v>z</v>))) <m c=4>+</m> <a s=107>rp_cert_stail</a> <v>t</v> <v>x</v>)`</t>,
+  <a s=29>REWRITE_TAC</a>[<a s=108>rp_cert_ttail</a>; <a s=109>rp_cert_stail</a>]);;
 
 <c>(* expand a closed-form value expression to transcendental atoms *)</c>
-<k>let</k> <d s=108>rp_cert_case_expand_conv</d> =
-  <a s=84>ONCE_DEPTH_CONV</a> <a s=109>LENGTH_CONV</a> <a s=50>THENC</a>
-  <a s=84>ONCE_DEPTH_CONV</a> (<a s=110>rp_cert_cplx_sum_conv</a> <a s=50>THENC</a> <a s=84>ONCE_DEPTH_CONV</a> <a s=83>NUM_REDUCE_CONV</a>) <a s=50>THENC</a>
-  <a s=84>ONCE_DEPTH_CONV</a> <a s=111>EL_CONV</a> <a s=50>THENC</a>
-  <a s=112>PURE_REWRITE_CONV</a>[<a s=90>RP_CERT_CASE_TAIL_CLAUSES</a>] <a s=50>THENC</a>
-  <a s=84>ONCE_DEPTH_CONV</a> <a s=87>rp_cert_case_cheb_conv</a>;;
+<k>let</k> <d s=110>rp_cert_case_expand_conv</d> =
+  <a s=86>ONCE_DEPTH_CONV</a> <a s=111>LENGTH_CONV</a> <a s=50>THENC</a>
+  <a s=86>ONCE_DEPTH_CONV</a> (<a s=112>rp_cert_cplx_sum_conv</a> <a s=50>THENC</a> <a s=86>ONCE_DEPTH_CONV</a> <a s=85>NUM_REDUCE_CONV</a>) <a s=50>THENC</a>
+  <a s=86>ONCE_DEPTH_CONV</a> <a s=113>EL_CONV</a> <a s=50>THENC</a>
+  <a s=114>PURE_REWRITE_CONV</a>[<a s=92>RP_CERT_CASE_TAIL_CLAUSES</a>] <a s=50>THENC</a>
+  <a s=86>ONCE_DEPTH_CONV</a> <a s=89>rp_cert_case_cheb_conv</a>;;
 
 <c>(* |- f m &lt;= V  for f = rp_X kappa lam (seq lp tp) (seq lv tv) *)</c>
-<k>let</k> <d s=113>rp_cert_case_xval</d> (kappa, lam, lp, tp, lv, tv) okp okv m =
-  <k>let</k> mt = <a s=114>rp_cert_chk_tm</a> <a href="#L78">m</a> <k>in</k>
-  <k>let</k> p = <a s=55>mk_comb</a>(<a s=55>mk_comb</a>(<t>`<a s=115>rp_cert_seq</a>`</t>, <a href="#L78">lp</a>), <a href="#L78">tp</a>) <k>and</k> v = <a s=55>mk_comb</a>(<a s=55>mk_comb</a>(<t>`<a s=115>rp_cert_seq</a>`</t>, <a href="#L78">lv</a>), <a href="#L78">tv</a>) <k>in</k>
-  <k>let</k> tm = <a s=116>list_mk_comb</a>(<t>`<a s=117>rp_X</a>`</t>, [<a href="#L78">kappa</a>; <a href="#L78">lam</a>; <a href="#L80">p</a>; <a href="#L80">v</a>; <a href="#L79">mt</a>]) <k>in</k>
-  <k>let</k> hyps = <a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> (<a s=118>mk_conj</a>(<a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> <t>`<m c=6>--</m>(<m c=2>&amp;</m>1)`</t> <a href="#L79">mt</a>,
-                                                <a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> <a href="#L79">mt</a> <t>`<m c=2>&amp;</m>1`</t>))) <k>in</k>
-  <k>let</k> ct = <a s=61>MP</a> (<a s=122>ISPECL</a> [<a href="#L78">lp</a>; <a href="#L78">tp</a>; <a href="#L79">mt</a>] <a s=123>RP_CERT_ST_CLOSED</a>) (<a s=73>CONJ</a> <a href="#L78">okp</a> <a href="#L82">hyps</a>) <k>in</k>
-  <k>let</k> cs = <a s=61>MP</a> (<a s=122>ISPECL</a> [<a href="#L78">lv</a>; <a href="#L78">tv</a>; <a href="#L79">mt</a>] <a s=124>RP_CERT_SS_CLOSED</a>) (<a s=73>CONJ</a> <a href="#L78">okv</a> <a href="#L82">hyps</a>) <k>in</k>
-  <k>let</k> th = (<a s=47>REWRITE_CONV</a>[<a s=125>rp_X</a>] <a s=50>THENC</a> <a s=112>PURE_REWRITE_CONV</a>[<a href="#L84">ct</a>; <a href="#L85">cs</a>] <a s=50>THENC</a> <a s=108>rp_cert_case_expand_conv</a>) <a href="#L81">tm</a> <k>in</k>
-  <k>let</k> b = <a s=126>rp_cert_log_ibound</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L86">th</a>)) <k>in</k>
-  <a s=127>TRANS</a> <a href="#L86">th</a> (<a s=128>REFL</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L86">th</a>))) <a s=129>|&gt;</a> <k>fun</k> e -&gt; <a s=130>MATCH_MP</a> <a s=131>RP_CERT_LOG_B_EQ</a> (<a s=73>CONJ</a> <a href="#L88">e</a> <a href="#L87">b</a>) <a s=129>|&gt;</a> <a s=69>CONJUNCT2</a>;;
+<k>let</k> <d s=115>rp_cert_case_xval</d> (kappa, lam, lp, tp, lv, tv) okp okv m =
+  <k>let</k> mt = <a s=116>rp_cert_chk_tm</a> <a href="#L78">m</a> <k>in</k>
+  <k>let</k> p = <a s=55>mk_comb</a>(<a s=55>mk_comb</a>(<t>`<a s=117>rp_cert_seq</a>`</t>, <a href="#L78">lp</a>), <a href="#L78">tp</a>) <k>and</k> v = <a s=55>mk_comb</a>(<a s=55>mk_comb</a>(<t>`<a s=117>rp_cert_seq</a>`</t>, <a href="#L78">lv</a>), <a href="#L78">tv</a>) <k>in</k>
+  <k>let</k> tm = <a s=118>list_mk_comb</a>(<t>`<a s=119>rp_X</a>`</t>, [<a href="#L78">kappa</a>; <a href="#L78">lam</a>; <a href="#L80">p</a>; <a href="#L80">v</a>; <a href="#L79">mt</a>]) <k>in</k>
+  <k>let</k> hyps = <a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> (<a s=120>mk_conj</a>(<a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> <t>`<m c=6>--</m>(<m c=2>&amp;</m>1)`</t> <a href="#L79">mt</a>,
+                                                <a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> <a href="#L79">mt</a> <t>`<m c=2>&amp;</m>1`</t>))) <k>in</k>
+  <k>let</k> ct = <a s=61>MP</a> (<a s=124>ISPECL</a> [<a href="#L78">lp</a>; <a href="#L78">tp</a>; <a href="#L79">mt</a>] <a s=125>RP_CERT_ST_CLOSED</a>) (<a s=75>CONJ</a> <a href="#L78">okp</a> <a href="#L82">hyps</a>) <k>in</k>
+  <k>let</k> cs = <a s=61>MP</a> (<a s=124>ISPECL</a> [<a href="#L78">lv</a>; <a href="#L78">tv</a>; <a href="#L79">mt</a>] <a s=126>RP_CERT_SS_CLOSED</a>) (<a s=75>CONJ</a> <a href="#L78">okv</a> <a href="#L82">hyps</a>) <k>in</k>
+  <k>let</k> th = (<a s=47>REWRITE_CONV</a>[<a s=127>rp_X</a>] <a s=50>THENC</a> <a s=114>PURE_REWRITE_CONV</a>[<a href="#L84">ct</a>; <a href="#L85">cs</a>] <a s=50>THENC</a> <a s=110>rp_cert_case_expand_conv</a>) <a href="#L81">tm</a> <k>in</k>
+  <k>let</k> b = <a s=128>rp_cert_log_ibound</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L86">th</a>)) <k>in</k>
+  <a s=129>TRANS</a> <a href="#L86">th</a> (<a s=130>REFL</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L86">th</a>))) <a s=131>|&gt;</a> <k>fun</k> e -&gt; <a s=132>MATCH_MP</a> <a s=133>RP_CERT_LOG_B_EQ</a> (<a s=75>CONJ</a> <a href="#L88">e</a> <a href="#L87">b</a>) <a s=131>|&gt;</a> <a s=71>CONJUNCT2</a>;;
 
-<k>let</k> <d s=132>rp_cert_case_yval</d> (lv, tv) okv m =
-  <k>let</k> mt = <a s=114>rp_cert_chk_tm</a> <a href="#L90">m</a> <k>in</k>
-  <k>let</k> v = <a s=55>mk_comb</a>(<a s=55>mk_comb</a>(<t>`<a s=115>rp_cert_seq</a>`</t>, <a href="#L90">lv</a>), <a href="#L90">tv</a>) <k>in</k>
-  <k>let</k> tm = <a s=116>list_mk_comb</a>(<t>`<a s=133>rp_Y</a>`</t>, [<a href="#L92">v</a>; <a href="#L91">mt</a>]) <k>in</k>
-  <k>let</k> hyps = <a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> (<a s=118>mk_conj</a>(<a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> <t>`<m c=6>--</m>(<m c=2>&amp;</m>1)`</t> <a href="#L91">mt</a>,
-                                                <a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> <a href="#L91">mt</a> <t>`<m c=2>&amp;</m>1`</t>))) <k>in</k>
-  <k>let</k> ct = <a s=61>MP</a> (<a s=122>ISPECL</a> [<a href="#L90">lv</a>; <a href="#L90">tv</a>; <a href="#L91">mt</a>] <a s=123>RP_CERT_ST_CLOSED</a>) (<a s=73>CONJ</a> <a href="#L90">okv</a> <a href="#L94">hyps</a>) <k>in</k>
-  <k>let</k> th = (<a s=47>REWRITE_CONV</a>[<a s=134>rp_Y</a>] <a s=50>THENC</a> <a s=112>PURE_REWRITE_CONV</a>[<a href="#L96">ct</a>] <a s=50>THENC</a> <a s=108>rp_cert_case_expand_conv</a>) <a href="#L93">tm</a> <k>in</k>
-  <k>let</k> b = <a s=126>rp_cert_log_ibound</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L97">th</a>)) <k>in</k>
-  <a s=69>CONJUNCT2</a> (<a s=130>MATCH_MP</a> <a s=131>RP_CERT_LOG_B_EQ</a> (<a s=73>CONJ</a> <a href="#L97">th</a> <a href="#L98">b</a>));;
+<k>let</k> <d s=134>rp_cert_case_yval</d> (lv, tv) okv m =
+  <k>let</k> mt = <a s=116>rp_cert_chk_tm</a> <a href="#L90">m</a> <k>in</k>
+  <k>let</k> v = <a s=55>mk_comb</a>(<a s=55>mk_comb</a>(<t>`<a s=117>rp_cert_seq</a>`</t>, <a href="#L90">lv</a>), <a href="#L90">tv</a>) <k>in</k>
+  <k>let</k> tm = <a s=118>list_mk_comb</a>(<t>`<a s=135>rp_Y</a>`</t>, [<a href="#L92">v</a>; <a href="#L91">mt</a>]) <k>in</k>
+  <k>let</k> hyps = <a s=63>EQT_ELIM</a>(<a s=64>rp_cert_chk_red</a> (<a s=120>mk_conj</a>(<a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> <t>`<m c=6>--</m>(<m c=2>&amp;</m>1)`</t> <a href="#L91">mt</a>,
+                                                <a s=65>mk_binop</a> <t>`(<m c=10>&lt;=</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> <a href="#L91">mt</a> <t>`<m c=2>&amp;</m>1`</t>))) <k>in</k>
+  <k>let</k> ct = <a s=61>MP</a> (<a s=124>ISPECL</a> [<a href="#L90">lv</a>; <a href="#L90">tv</a>; <a href="#L91">mt</a>] <a s=125>RP_CERT_ST_CLOSED</a>) (<a s=75>CONJ</a> <a href="#L90">okv</a> <a href="#L94">hyps</a>) <k>in</k>
+  <k>let</k> th = (<a s=47>REWRITE_CONV</a>[<a s=136>rp_Y</a>] <a s=50>THENC</a> <a s=114>PURE_REWRITE_CONV</a>[<a href="#L96">ct</a>] <a s=50>THENC</a> <a s=110>rp_cert_case_expand_conv</a>) <a href="#L93">tm</a> <k>in</k>
+  <k>let</k> b = <a s=128>rp_cert_log_ibound</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L97">th</a>)) <k>in</k>
+  <a s=71>CONJUNCT2</a> (<a s=132>MATCH_MP</a> <a s=133>RP_CERT_LOG_B_EQ</a> (<a s=75>CONJ</a> <a href="#L97">th</a> <a href="#L98">b</a>));;
 
 <c>(* ---- assembling segments ---- *)</c>
-<k>let</k> <d s=135>RP_CERT_CASE_NZ</d> = <a s=2>prove</a>
- (<t>`forall <v>e</v> <v>q</v>:<a s=42>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>e</v> <m c=7>*</m> <v>q</v> <a s=10>==&gt;</a> <a s=136>~</a>(<v>q</v> = <m c=2>&amp;</m>0)`</t>,
-  <a s=27>REPEAT</a> <a s=137>GEN_TAC</a> <a s=26>THEN</a> <a s=138>ASM_CASES_TAC</a> <t>`q = <m c=2>&amp;</m>0`</t> <a s=26>THEN</a> <a s=39>ASM_REWRITE_TAC</a>[<a s=139>REAL_MUL_RZERO</a>; <a s=140>REAL_LT_REFL</a>]);;
+<k>let</k> <d s=137>RP_CERT_CASE_NZ</d> = <a s=2>prove</a>
+ (<t>`forall <v>e</v> <v>q</v>:<a s=42>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>e</v> <m c=7>*</m> <v>q</v> <a s=10>==&gt;</a> <a s=138>~</a>(<v>q</v> = <m c=2>&amp;</m>0)`</t>,
+  <a s=27>REPEAT</a> <a s=139>GEN_TAC</a> <a s=26>THEN</a> <a s=140>ASM_CASES_TAC</a> <t>`q = <m c=2>&amp;</m>0`</t> <a s=26>THEN</a> <a s=39>ASM_REWRITE_TAC</a>[<a s=141>REAL_MUL_RZERO</a>; <a s=142>REAL_LT_REFL</a>]);;
 
-<k>let</k> <d s=141>RP_CERT_CASE_ADDPT</d> = <a s=2>prove</a>
+<k>let</k> <d s=143>RP_CERT_CASE_ADDPT</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>a</v>:<a s=42>real</a>) <v>b</v> <v>B</v>. (forall <v>x</v>. <v>a</v> <m c=1>&lt;</m> <v>x</v> <a s=13>/\</a> <v>x</v> <m c=10>&lt;=</m> <v>b</v> <a s=10>==&gt;</a> <v>P</v> <v>x</v> <m c=10>&lt;=</m> <v>B</v>) <a s=13>/\</a> <v>P</v> <v>a</v> <m c=10>&lt;=</m> <v>B</v>
                     <a s=10>==&gt;</a> forall <v>x</v>. <v>a</v> <m c=10>&lt;=</m> <v>x</v> <a s=13>/\</a> <v>x</v> <m c=10>&lt;=</m> <v>b</v> <a s=10>==&gt;</a> <v>P</v> <v>x</v> <m c=10>&lt;=</m> <v>B</v>`</t>,
-  <a s=27>REPEAT</a> <a s=28>STRIP_TAC</a> <a s=26>THEN</a> <a s=138>ASM_CASES_TAC</a> <t>`x:<a s=42>real</a> = a`</t> <a s=26>THEN</a> <a s=142>ASM_SIMP_TAC</a>[] <a s=26>THEN</a>
-  <a s=143>FIRST_X_ASSUM</a> <a s=37>MATCH_MP_TAC</a> <a s=26>THEN</a> <a s=144>ASM_REAL_ARITH_TAC</a>);;
+  <a s=27>REPEAT</a> <a s=28>STRIP_TAC</a> <a s=26>THEN</a> <a s=140>ASM_CASES_TAC</a> <t>`x:<a s=42>real</a> = a`</t> <a s=26>THEN</a> <a s=144>ASM_SIMP_TAC</a>[] <a s=26>THEN</a>
+  <a s=145>FIRST_X_ASSUM</a> <a s=37>MATCH_MP_TAC</a> <a s=26>THEN</a> <a s=146>ASM_REAL_ARITH_TAC</a>);;
 
-<k>let</k> <d s=145>rp_cert_case_fold</d> segs =
+<k>let</k> <d s=147>rp_cert_case_fold</d> segs =
   <k>let</k> ext acc s =
     <k>let</k> c = <a s=59>concl</a> <a href="#L113">acc</a> <k>in</k>
-    <k>let</k> x, body = <a s=146>dest_forall</a> <a href="#L114">c</a> <k>in</k>
-    <k>let</k> h = <a s=60>lhand</a> <a s=147>body</a> <k>in</k>
-    <k>let</k> closed_left = <a s=148>is_binary</a> <g>"real_le"</g> (<a s=60>lhand</a> <a href="#L116">h</a>) <k>in</k>
-    <k>let</k> sh = <a s=60>lhand</a>(snd(<a s=146>dest_forall</a>(<a s=59>concl</a> <a href="#L113">s</a>))) <k>in</k>
-    <k>let</k> open_right = <a s=148>is_binary</a> <g>"real_lt"</g> (<a s=58>rand</a> <a href="#L118">sh</a>) <k>in</k>
+    <k>let</k> x, body = <a s=148>dest_forall</a> <a href="#L114">c</a> <k>in</k>
+    <k>let</k> h = <a s=60>lhand</a> <a s=149>body</a> <k>in</k>
+    <k>let</k> closed_left = <a s=150>is_binary</a> <g>"real_le"</g> (<a s=60>lhand</a> <a href="#L116">h</a>) <k>in</k>
+    <k>let</k> sh = <a s=60>lhand</a>(snd(<a s=148>dest_forall</a>(<a s=59>concl</a> <a href="#L113">s</a>))) <k>in</k>
+    <k>let</k> open_right = <a s=150>is_binary</a> <g>"real_lt"</g> (<a s=58>rand</a> <a href="#L118">sh</a>) <k>in</k>
     <k>let</k> lem = <k>match</k> <a href="#L117">closed_left</a>, <a href="#L119">open_right</a> <k>with</k>
-        <k>false</k>, <k>false</k> -&gt; <a s=149>RP_CERT_SUP_EXTEND</a> | <k>true</k>, <k>false</k> -&gt; <a s=150>RP_CERT_SUP_EXTEND_C</a>
-      | <k>false</k>, <k>true</k> -&gt; <a s=151>RP_CERT_SUP_EXTEND_LAST</a> | <k>true</k>, <k>true</k> -&gt; <a s=152>RP_CERT_SUP_EXTEND_LAST_C</a> <k>in</k>
-    <a s=130>MATCH_MP</a> <a href="#L120">lem</a> (<a s=73>CONJ</a> <a href="#L113">acc</a> <a href="#L113">s</a>) <k>in</k>
-  List.fold_left <a href="#L113">ext</a> (<a s=153>hd</a> <a href="#L112">segs</a>) (<a s=154>tl</a> <a href="#L112">segs</a>);;
+        <k>false</k>, <k>false</k> -&gt; <a s=151>RP_CERT_SUP_EXTEND</a> | <k>true</k>, <k>false</k> -&gt; <a s=152>RP_CERT_SUP_EXTEND_C</a>
+      | <k>false</k>, <k>true</k> -&gt; <a s=153>RP_CERT_SUP_EXTEND_LAST</a> | <k>true</k>, <k>true</k> -&gt; <a s=154>RP_CERT_SUP_EXTEND_LAST_C</a> <k>in</k>
+    <a s=132>MATCH_MP</a> <a href="#L120">lem</a> (<a s=75>CONJ</a> <a href="#L113">acc</a> <a href="#L113">s</a>) <k>in</k>
+  List.fold_left <a href="#L113">ext</a> (<a s=155>hd</a> <a href="#L112">segs</a>) (<a s=156>tl</a> <a href="#L112">segs</a>);;
 
 <c>(* driver for one function on its domain intervals.
    xsetup : (A, Q, s, gth) where gth : !x. H x /\ ~(Q x = 0) ==&gt; deriv
    hfacts x : proves H x given lo &lt; x &lt; hi for the interval *)</c>
-<k>let</k> <d s=155>rp_cert_case_func</d> f a q s gth qpos qneg certs valfn lofn bnd =
+<k>let</k> <d s=157>rp_cert_case_func</d> f a q s gth qpos qneg certs valfn lofn bnd =
   List.map (<k>fun</k> (los, his, pieces, maxes) -&gt;
-    <k>let</k> lo = <a s=156>rp_cert_chk_num</a> <a href="#L130">los</a> <k>and</k> hi = <a s=156>rp_cert_chk_num</a> <a href="#L130">his</a> <k>in</k>
-    <k>let</k> pcs = <a s=74>map</a> (<k>fun</k> (b,c,br) -&gt; (<a s=156>rp_cert_chk_num</a> <a href="#L132">b</a>, <a s=156>rp_cert_chk_num</a> <a href="#L132">c</a>,
+    <k>let</k> lo = <a s=158>rp_cert_chk_num</a> <a href="#L130">los</a> <k>and</k> hi = <a s=158>rp_cert_chk_num</a> <a href="#L130">his</a> <k>in</k>
+    <k>let</k> pcs = <a s=76>map</a> (<k>fun</k> (b,c,br) -&gt; (<a s=158>rp_cert_chk_num</a> <a href="#L132">b</a>, <a s=158>rp_cert_chk_num</a> <a href="#L132">c</a>,
                     <k>match</k> <a href="#L132">br</a> <k>with</k> None -&gt; <a href="#L133">None</a>
-                    | Some(m,w) -&gt; <a href="#L134">Some</a>(<a s=156>rp_cert_chk_num</a> <a href="#L134">m</a>, <a s=156>rp_cert_chk_num</a> <a href="#L134">w</a>))) <a href="#L130">pieces</a> <k>in</k>
-    <k>let</k> qthm, eqt = <k>if</k> <a href="#L131">lo</a> <a s=157>&gt;=/</a> <m c=11>num_of_string</m> <g>"0"</g> <k>then</k> <a href="#L129">qpos</a>, <t>`<m c=2>&amp;</m>1`</t> <k>else</k> <a href="#L129">qneg</a>, <t>`<m c=6>--</m>(<m c=2>&amp;</m>1)`</t> <k>in</k>
-    <k>let</k> lot = <a s=114>rp_cert_chk_tm</a> <a href="#L131">lo</a> <k>and</k> hit = <a s=114>rp_cert_chk_tm</a> <a href="#L131">hi</a> <k>in</k>
+                    | Some(m,w) -&gt; <a href="#L134">Some</a>(<a s=158>rp_cert_chk_num</a> <a href="#L134">m</a>, <a s=158>rp_cert_chk_num</a> <a href="#L134">w</a>))) <a href="#L130">pieces</a> <k>in</k>
+    <k>let</k> qthm, eqt = <k>if</k> <a href="#L131">lo</a> <a s=159>&gt;=/</a> <m c=11>num_of_string</m> <g>"0"</g> <k>then</k> <a href="#L129">qpos</a>, <t>`<m c=2>&amp;</m>1`</t> <k>else</k> <a href="#L129">qneg</a>, <t>`<m c=6>--</m>(<m c=2>&amp;</m>1)`</t> <k>in</k>
+    <k>let</k> lot = <a s=116>rp_cert_chk_tm</a> <a href="#L131">lo</a> <k>and</k> hit = <a s=116>rp_cert_chk_tm</a> <a href="#L131">hi</a> <k>in</k>
     <k>let</k> x = <t>`x:<a s=42>real</a>`</t> <k>in</k>
     <c>(* dthm *)</c>
-    <k>let</k> hyp = <a s=118>mk_conj</a>(<a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> <a href="#L136">lot</a> <a href="#L137">x</a>, <a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;bool`</t> <a href="#L137">x</a> <a href="#L136">hit</a>) <k>in</k>
-    <k>let</k> hth = <a s=160>ASSUME</a> <a href="#L139">hyp</a> <k>in</k>
-    <k>let</k> qnz = <a s=130>MATCH_MP</a> <a s=135>RP_CERT_CASE_NZ</a> (<a s=61>MP</a> (<a s=41>SPEC</a> <a href="#L137">x</a> <a href="#L135">qthm</a>) <a href="#L140">hth</a>) <k>in</k>
+    <k>let</k> hyp = <a s=120>mk_conj</a>(<a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> <a href="#L136">lot</a> <a href="#L137">x</a>, <a s=65>mk_binop</a> <t>`(<m c=1>&lt;</m>):<a s=42>real</a>-&gt;<a s=42>real</a>-&gt;<a s=66>bool</a>`</t> <a href="#L137">x</a> <a href="#L136">hit</a>) <k>in</k>
+    <k>let</k> hth = <a s=162>ASSUME</a> <a href="#L139">hyp</a> <k>in</k>
+    <k>let</k> qnz = <a s=132>MATCH_MP</a> <a s=137>RP_CERT_CASE_NZ</a> (<a s=61>MP</a> (<a s=41>SPEC</a> <a href="#L137">x</a> <a href="#L135">qthm</a>) <a href="#L140">hth</a>) <k>in</k>
     <k>let</k> gx = <a s=41>SPEC</a> <a href="#L137">x</a> <a href="#L129">gth</a> <k>in</k>
     <k>let</k> hconj = <a s=60>lhand</a>(<a s=60>lhand</a>(<a s=59>concl</a> <a href="#L142">gx</a>)) <k>in</k>
-    <k>let</k> hprove = <a s=2>prove</a>(<a s=161>mk_imp</a>(<a href="#L139">hyp</a>, <a href="#L143">hconj</a>),
+    <k>let</k> hprove = <a s=2>prove</a>(<a s=163>mk_imp</a>(<a href="#L139">hyp</a>, <a href="#L143">hconj</a>),
        <a s=28>STRIP_TAC</a> <a s=26>THEN</a> <a s=27>REPEAT</a> <a s=21>CONJ_TAC</a> <a s=26>THEN</a>
-       <a s=162>FIRST</a> [(<k>fun</k> g -&gt; <a s=163>ACCEPT_TAC</a> (<a s=46>rp_cert_case_ok</a> (<a s=58>rand</a>(snd <a href="#L146">g</a>))) <a href="#L146">g</a>);
-              <a s=144>ASM_REAL_ARITH_TAC</a>]) <k>in</k>
-    <k>let</k> dthm = <k>try</k> <a s=164>GEN</a> <a href="#L137">x</a> (<a s=165>DISCH</a> <a href="#L139">hyp</a> (<a s=61>MP</a> <a href="#L142">gx</a> (<a s=73>CONJ</a> (<a s=61>MP</a> <a href="#L144">hprove</a> <a href="#L140">hth</a>) <a href="#L141">qnz</a>))) <k>with</k> Failure e -&gt; failwith (<g>"dthm: "</g>^<a href="#L148">e</a>) <k>in</k>
-    <k>let</k> vals = <k>try</k> <a s=74>map</a> (<k>fun</k> m -&gt; <k>let</k> mm = <a s=156>rp_cert_chk_num</a> <a href="#L149">m</a> <k>in</k> (<a href="#L149">mm</a>, <a href="#L129">valfn</a> <a href="#L149">mm</a>)) <a href="#L130">maxes</a> <k>with</k> Failure e -&gt; failwith (<g>"vals: "</g>^<a href="#L149">e</a>) <k>in</k>
+       <a s=164>FIRST</a> [(<k>fun</k> g -&gt; <a s=165>ACCEPT_TAC</a> (<a s=46>rp_cert_case_ok</a> (<a s=58>rand</a>(snd <a href="#L146">g</a>))) <a href="#L146">g</a>);
+              <a s=146>ASM_REAL_ARITH_TAC</a>]) <k>in</k>
+    <k>let</k> dthm = <k>try</k> <a s=166>GEN</a> <a href="#L137">x</a> (<a s=167>DISCH</a> <a href="#L139">hyp</a> (<a s=61>MP</a> <a href="#L142">gx</a> (<a s=75>CONJ</a> (<a s=61>MP</a> <a href="#L144">hprove</a> <a href="#L140">hth</a>) <a href="#L141">qnz</a>))) <k>with</k> Failure e -&gt; failwith (<g>"dthm: "</g>^<a href="#L148">e</a>) <k>in</k>
+    <k>let</k> vals = <k>try</k> <a s=76>map</a> (<k>fun</k> m -&gt; <k>let</k> mm = <a s=158>rp_cert_chk_num</a> <a href="#L149">m</a> <k>in</k> (<a href="#L149">mm</a>, <a href="#L129">valfn</a> <a href="#L149">mm</a>)) <a href="#L130">maxes</a> <k>with</k> Failure e -&gt; failwith (<g>"vals: "</g>^<a href="#L149">e</a>) <k>in</k>
     <k>let</k> lokind = <k>try</k> <a href="#L129">lofn</a> <a href="#L131">lo</a> <k>with</k> Failure e -&gt; failwith (<g>"lofn: "</g>^<a href="#L150">e</a>) <k>in</k>
-    <k>let</k> segs, _ = <a s=166>rp_cert_chk_run</a> <a href="#L129">f</a> <a href="#L129">a</a> <a href="#L129">q</a> <a href="#L129">s</a> eqt <a href="#L148">dthm</a> <a href="#L135">qthm</a> <a href="#L131">lo</a> <a href="#L131">hi</a> <a href="#L150">lokind</a> <a href="#L132">pcs</a> <a href="#L149">vals</a> <a href="#L129">bnd</a> <k>in</k>
+    <k>let</k> segs, _ = <a s=168>rp_cert_chk_run</a> <a href="#L129">f</a> <a href="#L129">a</a> <a href="#L129">q</a> <a href="#L129">s</a> eqt <a href="#L148">dthm</a> <a href="#L135">qthm</a> <a href="#L131">lo</a> <a href="#L131">hi</a> <a href="#L150">lokind</a> <a href="#L132">pcs</a> <a href="#L149">vals</a> <a href="#L129">bnd</a> <k>in</k>
     <k>let</k> segs = <k>match</k> <a href="#L150">lokind</a> <k>with</k>
         Some(fth, None) -&gt; <c>(* INC from regular lo: add the point *)</c>
-          <k>let</k> s0 = <a s=153>hd</a> <a href="#L151">segs</a> <k>in</k>
-          <k>let</k> fb = <a s=130>MATCH_MP</a> <a s=167>REAL_LE_TRANS</a> (<a s=73>CONJ</a> <a href="#L153">fth</a> (<a s=168>rp_cert_chk_le</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L153">fth</a>)) (<a s=114>rp_cert_chk_tm</a> <a href="#L129">bnd</a>))) <k>in</k>
-          <a s=130>MATCH_MP</a> <a s=141>RP_CERT_CASE_ADDPT</a> (<a s=73>CONJ</a> <a href="#L154">s0</a> <a href="#L155">fb</a>) :: <a s=154>tl</a> <a href="#L151">segs</a>
+          <k>let</k> s0 = <a s=155>hd</a> <a href="#L151">segs</a> <k>in</k>
+          <k>let</k> fb = <a s=132>MATCH_MP</a> <a s=169>REAL_LE_TRANS</a> (<a s=75>CONJ</a> <a href="#L153">fth</a> (<a s=170>rp_cert_chk_le</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L153">fth</a>)) (<a s=116>rp_cert_chk_tm</a> <a href="#L129">bnd</a>))) <k>in</k>
+          <a s=132>MATCH_MP</a> <a s=143>RP_CERT_CASE_ADDPT</a> (<a s=75>CONJ</a> <a href="#L154">s0</a> <a href="#L155">fb</a>) :: <a s=156>tl</a> <a href="#L151">segs</a>
       | _ -&gt; <a href="#L151">segs</a> <k>in</k>
-    <a s=145>rp_cert_case_fold</a> <a href="#L152">segs</a>) <a href="#L129">certs</a>;;
+    <a s=147>rp_cert_case_fold</a> <a href="#L152">segs</a>) <a href="#L129">certs</a>;;
 
 <c>(* ---- norms ---- *)</c>
-<k>let</k> <d s=169>RP_CERT_CASE_NTAIL_CLAUSES</d> = <a s=2>prove</a>
- (<t>`(forall <v>t2</v>. <a s=170>rp_cert_ntail</a> [] <v>t2</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
-   (forall <v>cz</v> <v>t</v> <v>t2</v>. <a s=170>rp_cert_ntail</a> (CONS <v>cz</v> <v>t</v>) <v>t2</v> = <a s=171>rp_cert_ntail1</a> <v>cz</v> <v>t2</v> <m c=4>+</m> <a s=170>rp_cert_ntail</a> <v>t</v> <v>t2</v>) <a s=13>/\</a>
-   (forall <v>cz</v>. <a s=171>rp_cert_ntail1</a> <v>cz</v> [] = <m c=2>&amp;</m>0) <a s=13>/\</a>
-   (forall <v>c</v> <v>z</v> <v>c'</v> <v>z'</v> <v>t</v>. <a s=171>rp_cert_ntail1</a> (<v>c</v>,<v>z</v>) (CONS (<v>c'</v>,<v>z'</v>) <v>t</v>) =
-      <m c=6>--</m>(<a s=94>Re</a>((<v>c</v> <m c=7>*</m> <v>c'</v>) <m c=7>*</m> <a s=98>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <v>z</v> <m c=7>*</m> <v>z'</v>)) <m c=4>+</m>
-         <a s=94>Re</a>((<v>c</v> <m c=7>*</m> <a s=172>cnj</a> <v>c'</v>) <m c=7>*</m> <a s=98>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <v>z</v> <m c=7>*</m> <a s=172>cnj</a> <v>z'</v>))) <m c=9>/</m> <m c=2>&amp;</m>2 <m c=4>+</m> <a s=171>rp_cert_ntail1</a> (<v>c</v>,<v>z</v>) <v>t</v>) <a s=13>/\</a>
-   (forall <v>k</v>. <a s=173>rp_cert_tail</a> [] <v>k</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
-   (forall <v>c</v> <v>z</v> <v>t</v> <v>k</v>. <a s=173>rp_cert_tail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>k</v> = <a s=94>Re</a>(<v>c</v> <m c=7>*</m> <v>z</v> <m c=3>pow</m> <v>k</v>) <m c=4>+</m> <a s=173>rp_cert_tail</a> <v>t</v> <v>k</v>)`</t>,
-  <a s=29>REWRITE_TAC</a>[<a s=174>rp_cert_ntail</a>; <a s=175>rp_cert_ntail1</a>; <a s=176>rp_cert_tail</a>; <a s=177>COMPLEX_MUL_ASSOC</a>]);;
+<k>let</k> <d s=171>RP_CERT_CASE_NTAIL_CLAUSES</d> = <a s=2>prove</a>
+ (<t>`(forall <v>t2</v>. <a s=172>rp_cert_ntail</a> [] <v>t2</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
+   (forall <v>cz</v> <v>t</v> <v>t2</v>. <a s=172>rp_cert_ntail</a> (CONS <v>cz</v> <v>t</v>) <v>t2</v> = <a s=173>rp_cert_ntail1</a> <v>cz</v> <v>t2</v> <m c=4>+</m> <a s=172>rp_cert_ntail</a> <v>t</v> <v>t2</v>) <a s=13>/\</a>
+   (forall <v>cz</v>. <a s=173>rp_cert_ntail1</a> <v>cz</v> [] = <m c=2>&amp;</m>0) <a s=13>/\</a>
+   (forall <v>c</v> <v>z</v> <v>c'</v> <v>z'</v> <v>t</v>. <a s=173>rp_cert_ntail1</a> (<v>c</v>,<v>z</v>) (CONS (<v>c'</v>,<v>z'</v>) <v>t</v>) =
+      <m c=6>--</m>(<a s=96>Re</a>((<v>c</v> <m c=7>*</m> <v>c'</v>) <m c=7>*</m> <a s=100>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <v>z</v> <m c=7>*</m> <v>z'</v>)) <m c=4>+</m>
+         <a s=96>Re</a>((<v>c</v> <m c=7>*</m> <a s=174>cnj</a> <v>c'</v>) <m c=7>*</m> <a s=100>clog</a>(<a s=12>Cx</a>(<m c=2>&amp;</m>1) <m c=8>-</m> <v>z</v> <m c=7>*</m> <a s=174>cnj</a> <v>z'</v>))) <m c=9>/</m> <m c=2>&amp;</m>2 <m c=4>+</m> <a s=173>rp_cert_ntail1</a> (<v>c</v>,<v>z</v>) <v>t</v>) <a s=13>/\</a>
+   (forall <v>k</v>. <a s=175>rp_cert_tail</a> [] <v>k</v> = <m c=2>&amp;</m>0) <a s=13>/\</a>
+   (forall <v>c</v> <v>z</v> <v>t</v> <v>k</v>. <a s=175>rp_cert_tail</a> (CONS (<v>c</v>,<v>z</v>) <v>t</v>) <v>k</v> = <a s=96>Re</a>(<v>c</v> <m c=7>*</m> <v>z</v> <m c=3>pow</m> <v>k</v>) <m c=4>+</m> <a s=175>rp_cert_tail</a> <v>t</v> <v>k</v>)`</t>,
+  <a s=29>REWRITE_TAC</a>[<a s=176>rp_cert_ntail</a>; <a s=177>rp_cert_ntail1</a>; <a s=178>rp_cert_tail</a>; <a s=179>COMPLEX_MUL_ASSOC</a>]);;
 
-<k>let</k> <d s=178>rp_cert_case_reval_conv</d> tm =
+<k>let</k> <d s=180>rp_cert_case_reval_conv</d> tm =
   <k>match</k> <a href="#L172">tm</a> <k>with</k>
-    Comb(Const(<g>"Re"</g>,_),<a s=179>a</a>) <k>when</k> <a s=88>frees</a> <a s=179>a</a> = [] &amp;&amp; not (<a s=180>can</a> (<a s=181>find_term</a> (<k>fun</k> t -&gt; <k>try</k> fst(<a s=182>dest_const</a> t) = <g>"clog"</g> <k>with</k> Failure _ -&gt; <k>false</k>)) <a s=179>a</a>) -&gt;
-      <a s=183>rp_cert_log_cplx_conv</a> tm
+    Comb(Const(<g>"Re"</g>,_),<a s=181>a</a>) <k>when</k> <a s=90>frees</a> <a s=181>a</a> = [] &amp;&amp; not (<a s=182>can</a> (<a s=183>find_term</a> (<k>fun</k> t -&gt; <k>try</k> fst(<a s=184>dest_const</a> t) = <g>"clog"</g> <k>with</k> Failure _ -&gt; <k>false</k>)) <a s=181>a</a>) -&gt;
+      <a s=185>rp_cert_log_cplx_conv</a> tm
   | _ -&gt; failwith <g>"reval"</g>;;
 
 <c>(* |- rp_nsq (rp_cert_seq l t) &lt;= V *)</c>
-<k>let</k> <d s=184>rp_cert_case_nsq</d> l t ok =
-  <k>let</k> th0 = <a s=61>MP</a> (<a s=122>ISPECL</a> [<a href="#L179">l</a>; <a href="#L179">t</a>] <a s=185>RP_CERT_SS_NSQ</a>) <a href="#L179">ok</a> <k>in</k>
-  <k>let</k> th = <a s=80>CONV_RULE</a> (<a s=34>RAND_CONV</a> (<a s=84>ONCE_DEPTH_CONV</a> <a s=109>LENGTH_CONV</a> <a s=50>THENC</a>
-             <a s=84>ONCE_DEPTH_CONV</a> (<a s=110>rp_cert_cplx_sum_conv</a> <a s=50>THENC</a> <a s=84>ONCE_DEPTH_CONV</a> <a s=83>NUM_REDUCE_CONV</a>) <a s=50>THENC</a>
-             <a s=84>ONCE_DEPTH_CONV</a> <a s=111>EL_CONV</a> <a s=50>THENC</a> <a s=112>PURE_REWRITE_CONV</a>[<a s=169>RP_CERT_CASE_NTAIL_CLAUSES</a>] <a s=50>THENC</a>
-             <a s=84>ONCE_DEPTH_CONV</a> <a s=178>rp_cert_case_reval_conv</a>)) <a href="#L180">th0</a> <k>in</k>
-  <k>let</k> b = <a s=126>rp_cert_log_ibound</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L181">th</a>)) <k>in</k>
-  <a s=69>CONJUNCT2</a> (<a s=130>MATCH_MP</a> <a s=131>RP_CERT_LOG_B_EQ</a> (<a s=73>CONJ</a> <a href="#L181">th</a> <a href="#L185">b</a>));;
+<k>let</k> <d s=186>rp_cert_case_nsq</d> l t ok =
+  <k>let</k> th0 = <a s=61>MP</a> (<a s=124>ISPECL</a> [<a href="#L179">l</a>; <a href="#L179">t</a>] <a s=187>RP_CERT_SS_NSQ</a>) <a href="#L179">ok</a> <k>in</k>
+  <k>let</k> th = <a s=82>CONV_RULE</a> (<a s=34>RAND_CONV</a> (<a s=86>ONCE_DEPTH_CONV</a> <a s=111>LENGTH_CONV</a> <a s=50>THENC</a>
+             <a s=86>ONCE_DEPTH_CONV</a> (<a s=112>rp_cert_cplx_sum_conv</a> <a s=50>THENC</a> <a s=86>ONCE_DEPTH_CONV</a> <a s=85>NUM_REDUCE_CONV</a>) <a s=50>THENC</a>
+             <a s=86>ONCE_DEPTH_CONV</a> <a s=113>EL_CONV</a> <a s=50>THENC</a> <a s=114>PURE_REWRITE_CONV</a>[<a s=171>RP_CERT_CASE_NTAIL_CLAUSES</a>] <a s=50>THENC</a>
+             <a s=86>ONCE_DEPTH_CONV</a> <a s=180>rp_cert_case_reval_conv</a>)) <a href="#L180">th0</a> <k>in</k>
+  <k>let</k> b = <a s=128>rp_cert_log_ibound</a> (<a s=58>rand</a>(<a s=59>concl</a> <a href="#L181">th</a>)) <k>in</k>
+  <a s=71>CONJUNCT2</a> (<a s=132>MATCH_MP</a> <a s=133>RP_CERT_LOG_B_EQ</a> (<a s=75>CONJ</a> <a href="#L181">th</a> <a href="#L185">b</a>));;
 
-<k>let</k> <d s=186>RP_CERT_CASE_XALL</d> = <a s=2>prove</a>
+<k>let</k> <d s=188>RP_CERT_CASE_XALL</d> = <a s=2>prove</a>
  (<t>`forall <v>f</v> <v>B</v>. (forall <v>x</v>. <m c=6>--</m>(<m c=2>&amp;</m>1) <m c=10>&lt;=</m> <v>x</v> <a s=13>/\</a> <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0 <a s=10>==&gt;</a> <v>f</v> <v>x</v> <m c=10>&lt;=</m> <v>B</v>) <a s=13>/\</a> (forall <v>x</v>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>x</v> <a s=13>/\</a> <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>1 <a s=10>==&gt;</a> <v>f</v> <v>x</v> <m c=10>&lt;=</m> <v>B</v>)
-         <a s=10>==&gt;</a> forall <v>x</v>. <m c=6>--</m>(<m c=2>&amp;</m>1) <m c=10>&lt;=</m> <v>x</v> <a s=13>/\</a> <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>1 <a s=13>/\</a> <a s=136>~</a>(<v>x</v> = <m c=2>&amp;</m>0) <a s=10>==&gt;</a> <v>f</v> <v>x</v> <m c=10>&lt;=</m> <v>B</v>`</t>,
+         <a s=10>==&gt;</a> forall <v>x</v>. <m c=6>--</m>(<m c=2>&amp;</m>1) <m c=10>&lt;=</m> <v>x</v> <a s=13>/\</a> <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>1 <a s=13>/\</a> <a s=138>~</a>(<v>x</v> = <m c=2>&amp;</m>0) <a s=10>==&gt;</a> <v>f</v> <v>x</v> <m c=10>&lt;=</m> <v>B</v>`</t>,
   <a s=27>REPEAT</a> <a s=28>STRIP_TAC</a> <a s=26>THEN</a>
-  <a s=187>SUBGOAL_THEN</a> <t>`x <m c=1>&lt;</m> <m c=2>&amp;</m>0 <a s=188>\/</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> x`</t> <a s=189>STRIP_ASSUME_TAC</a> <a s=22>THENL</a>
-   [<a s=144>ASM_REAL_ARITH_TAC</a>; <a s=190>ASM_MESON_TAC</a>[]; <a s=190>ASM_MESON_TAC</a>[]]);;
+  <a s=189>SUBGOAL_THEN</a> <t>`x <m c=1>&lt;</m> <m c=2>&amp;</m>0 <a s=190>\/</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> x`</t> <a s=191>STRIP_ASSUME_TAC</a> <a s=22>THENL</a>
+   [<a s=146>ASM_REAL_ARITH_TAC</a>; <a s=192>ASM_MESON_TAC</a>[]; <a s=192>ASM_MESON_TAC</a>[]]);;
 
-<k>let</k> <d s=191>rp_cert_case_final</d> stmt stmt_def lam p v bx by xth yth np nv okp okv =
-  <k>let</k> sp = <a s=61>MP</a> (<a s=122>ISPECL</a> [<a s=58>rand</a>(<a s=192>rator</a> <a href="#L195">p</a>); <a s=58>rand</a> <a href="#L195">p</a>] <a s=193>RP_CERT_SS_SUMMABLE</a>) <a href="#L195">okp</a> <k>in</k>
-  <k>let</k> sv = <a s=61>MP</a> (<a s=122>ISPECL</a> [<a s=58>rand</a>(<a s=192>rator</a> <a href="#L195">v</a>); <a s=58>rand</a> <a href="#L195">v</a>] <a s=193>RP_CERT_SS_SUMMABLE</a>) <a href="#L195">okv</a> <k>in</k>
+<k>let</k> <d s=193>rp_cert_case_final</d> stmt stmt_def lam p v bx by xth yth np nv okp okv =
+  <k>let</k> sp = <a s=61>MP</a> (<a s=124>ISPECL</a> [<a s=58>rand</a>(<a s=194>rator</a> <a href="#L195">p</a>); <a s=58>rand</a> <a href="#L195">p</a>] <a s=195>RP_CERT_SS_SUMMABLE</a>) <a href="#L195">okp</a> <k>in</k>
+  <k>let</k> sv = <a s=61>MP</a> (<a s=124>ISPECL</a> [<a s=58>rand</a>(<a s=194>rator</a> <a href="#L195">v</a>); <a s=58>rand</a> <a href="#L195">v</a>] <a s=195>RP_CERT_SS_SUMMABLE</a>) <a href="#L195">okv</a> <k>in</k>
   <a s=2>prove</a>(<a href="#L195">stmt</a>,
     <a s=29>REWRITE_TAC</a>[<a href="#L195">stmt_def</a>] <a s=26>THEN</a>
-    <a s=194>MAP_EVERY</a> <a s=195>EXISTS_TAC</a> ((<k>if</k> <a href="#L195">lam</a> = <t>`true`</t> <k>then</k> [] <k>else</k> [<a href="#L195">lam</a>]) @ [<a href="#L195">p</a>; <a href="#L195">v</a>; <a s=114>rp_cert_chk_tm</a> <a href="#L195">bx</a>; <a s=114>rp_cert_chk_tm</a> <a href="#L195">by</a>]) <a s=26>THEN</a>
+    <a s=196>MAP_EVERY</a> <a s=197>EXISTS_TAC</a> ((<k>if</k> <a href="#L195">lam</a> = <t>`true`</t> <k>then</k> [] <k>else</k> [<a href="#L195">lam</a>]) @ [<a href="#L195">p</a>; <a href="#L195">v</a>; <a s=116>rp_cert_chk_tm</a> <a href="#L195">bx</a>; <a s=116>rp_cert_chk_tm</a> <a href="#L195">by</a>]) <a s=26>THEN</a>
     <a s=29>REWRITE_TAC</a>[<a href="#L196">sp</a>; <a href="#L197">sv</a>] <a s=26>THEN</a>
     <a s=27>REPEAT</a> <a s=21>CONJ_TAC</a> <a s=26>THEN</a>
-    <a s=196>TRY</a>(<a s=197>CONV_TAC</a> <a s=64>rp_cert_chk_red</a> <a s=26>THEN</a> <a s=198>NO_TAC</a>) <a s=26>THEN</a>
-    <a s=196>TRY</a>(<a s=199>MATCH_ACCEPT_TAC</a> <a href="#L195">xth</a> <a s=26>THEN</a> <a s=198>NO_TAC</a>) <a s=26>THEN</a>
-    <a s=196>TRY</a>(<a s=199>MATCH_ACCEPT_TAC</a> <a href="#L195">yth</a> <a s=26>THEN</a> <a s=198>NO_TAC</a>) <a s=26>THEN</a>
-    <a s=29>REWRITE_TAC</a>[<a s=200>rp_dual</a>] <a s=26>THEN</a>
-    <a s=40>MP_TAC</a> <a href="#L195">np</a> <a s=26>THEN</a> <a s=40>MP_TAC</a> <a href="#L195">nv</a> <a s=26>THEN</a> <a s=40>MP_TAC</a> <a s=201>RP_CERT_LOG_TWO</a> <a s=26>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
+    <a s=198>TRY</a>(<a s=199>CONV_TAC</a> <a s=64>rp_cert_chk_red</a> <a s=26>THEN</a> <a s=200>NO_TAC</a>) <a s=26>THEN</a>
+    <a s=198>TRY</a>(<a s=201>MATCH_ACCEPT_TAC</a> <a href="#L195">xth</a> <a s=26>THEN</a> <a s=200>NO_TAC</a>) <a s=26>THEN</a>
+    <a s=198>TRY</a>(<a s=201>MATCH_ACCEPT_TAC</a> <a href="#L195">yth</a> <a s=26>THEN</a> <a s=200>NO_TAC</a>) <a s=26>THEN</a>
+    <a s=29>REWRITE_TAC</a>[<a s=202>rp_dual</a>] <a s=26>THEN</a>
+    <a s=40>MP_TAC</a> <a href="#L195">np</a> <a s=26>THEN</a> <a s=40>MP_TAC</a> <a href="#L195">nv</a> <a s=26>THEN</a> <a s=40>MP_TAC</a> <a s=203>RP_CERT_LOG_TWO</a> <a s=26>THEN</a> <m c=5>REAL_ARITH_TAC</m>);;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[63,""],[210,"../../hol-light/tactics.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[158,"../../hol-light/bool.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[207,"../../hol-light/simp.ml.html"],[168,"../../hol-light/equal.ml.html"],[201,"../../hol-light/real.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[187,"../../hol-light/lists.ml.html"],[196,"../../hol-light/pair.ml.html"],[170,"../../hol-light/fusion.ml.html"],[156,"../../hol-light/basics.ml.html"],[65,"catalan_rp_cert_check.ml.html"],[186,"../../hol-light/lib.ml.html"],[75,"catalan_rp_defs.ml.html"],[195,"../../hol-light/nums.ml.html"],[73,"catalan_rp_cert_ser.ml.html"],[160,"../../hol-light/calc_num.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[66,"catalan_rp_cert_cplx.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[71,"catalan_rp_cert_log.ml.html"],[167,"../../hol-light/drule.ml.html"],[164,"../../hol-light/class.ml.html"],[159,"../../hol-light/calc_int.ml.html"],[202,"../../hol-light/realarith.ml.html"],[74,"catalan_rp_cert_sup.ml.html"],[157,"../../hol-light/bignum_zarith.ml.html"],[197,"../../hol-light/parser.ml.html"],[191,"../../hol-light/meson.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,907,115],[3,142,573],[4,1776,259],[3,78,565],[4,1767,256],[5,278,274],[3,87,568],[4,397,242],[6,159,69],[7,411,1243],[8,44,371],[6,98,68],[3,173,577],[4,1779,260],[8,65,376],[3,105,570],[5,49,270],[7,2659,1253],[8,41,370],[2,538,67],[2,134,9],[9,732,73],[8,506,106],[2,177,14],[2,134,8],[2,183,16],[2,688,89],[9,666,55],[8,120,20],[8,72,10],[8,76,11],[9,662,53],[10,139,22],[10,373,43],[11,1639,298],[2,582,73],[11,1827,316],[9,675,59],[2,446,58],[6,249,31],[8,1556,379],[11,1209,233],[12,566,41],[11,101,13],[1,19,1],[9,627,41],[13,27,3],[14,65,11],[10,101,14],[10,215,32],[10,46,4],[15,87,18],[15,91,19],[16,269,27],[13,28,16],[17,325,39],[16,410,41],[16,492,52],[10,22,0],[6,163,19],[6,124,13],[6,81,7],[18,17,4],[17,311,34],[15,119,24],[2,982,124],[6,263,32],[6,136,14],[16,545,58],[10,66,7],[19,128,25],[6,103,12],[19,48,12],[1,37,2],[16,563,61],[20,117,14],[21,238,27],[22,40,2],[10,344,40],[10,145,23],[10,133,21],[23,1478,40],[10,214,31],[9,630,42],[12,425,26],[1,54,3],[16,295,32],[21,240,28],[1,60,4],[13,42,18],[3,95,569],[7,2656,1252],[8,31,368],[3,130,572],[5,146,271],[8,54,373],[24,3522,786],[3,122,571],[4,1764,255],[5,842,281],[7,2662,1254],[4,1783,261],[8,62,375],[13,48,19],[13,41,5],[13,47,6],[1,70,5],[14,752,137],[25,61,4],[14,781,138],[9,624,40],[1,78,6],[18,14,1],[13,25,15],[17,102,10],[20,136,51],[6,100,10],[3,75,564],[5,274,273],[26,44795,2797],[6,294,36],[22,349,28],[22,360,29],[20,135,18],[27,585,55],[16,501,54],[16,498,53],[19,32,9],[28,501,17],[27,225,14],[1,90,7],[20,144,52],[20,143,19],[1,102,8],[6,429,74],[2,518,65],[29,165,18],[30,86,10],[31,80,15],[1,106,9],[9,738,76],[2,698,91],[12,617,43],[1,112,10],[17,331,43],[17,98,9],[17,116,14],[32,210,8],[32,217,9],[32,224,10],[32,231,11],[19,38,10],[19,43,11],[1,129,11],[18,8,0],[33,140,43],[19,819,117],[33,91,29],[16,541,57],[6,161,18],[2,189,18],[2,337,45],[6,302,37],[6,181,20],[18,375,34],[4,1723,215],[18,16,3],[1,161,12],[13,71,23],[13,64,22],[8,1034,377],[13,20,14],[13,70,10],[13,63,9],[13,19,1],[8,166,29],[1,172,13],[34,76,12],[19,93,19],[17,259,27],[16,282,29],[25,31,3],[1,179,14],[22,375,30],[1,188,15],[2,705,92],[6,373,72],[2,671,85],[35,979,70],[1,195,16],[16,405,40],[22,415,34],[2,192,19],[2,474,64],[2,180,15],[2,350,46],[2,174,13],[2,574,72],[20,147,20],[27,314,28]];window.HOLDOC_SETS=[[3,4],[5,6,7],[8,9],[14,15,16],[17,18,19],[44,45],[92,93],[95,96,97],[99,100,101,102],[103,104],[119,120,121],[158,159]];</script>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[63,""],[210,"../../hol-light/tactics.ml.html"],[183,"../../hol-light/int.ml.html"],[203,"../../hol-light/realax.ml.html"],[155,"../../hol-light/arith.ml.html"],[158,"../../hol-light/bool.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[207,"../../hol-light/simp.ml.html"],[168,"../../hol-light/equal.ml.html"],[201,"../../hol-light/real.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[187,"../../hol-light/lists.ml.html"],[196,"../../hol-light/pair.ml.html"],[170,"../../hol-light/fusion.ml.html"],[156,"../../hol-light/basics.ml.html"],[65,"catalan_rp_cert_check.ml.html"],[195,"../../hol-light/nums.ml.html"],[186,"../../hol-light/lib.ml.html"],[75,"catalan_rp_defs.ml.html"],[73,"catalan_rp_cert_ser.ml.html"],[160,"../../hol-light/calc_num.ml.html"],[152,"../../hol-light/Multivariate/transcendentals.ml.html"],[66,"catalan_rp_cert_cplx.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[71,"catalan_rp_cert_log.ml.html"],[167,"../../hol-light/drule.ml.html"],[164,"../../hol-light/class.ml.html"],[159,"../../hol-light/calc_int.ml.html"],[202,"../../hol-light/realarith.ml.html"],[74,"catalan_rp_cert_sup.ml.html"],[157,"../../hol-light/bignum_zarith.ml.html"],[197,"../../hol-light/parser.ml.html"],[191,"../../hol-light/meson.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,10,0],[2,907,115],[3,142,573],[4,1776,259],[3,78,565],[4,1767,256],[5,278,274],[3,87,568],[4,397,242],[6,159,69],[7,411,1243],[8,44,371],[6,98,68],[3,173,577],[4,1779,260],[8,65,376],[3,105,570],[5,49,270],[7,2659,1253],[8,41,370],[2,538,67],[2,134,9],[9,732,73],[8,506,106],[2,177,14],[2,134,8],[2,183,16],[2,688,89],[9,666,55],[8,120,20],[8,72,10],[8,76,11],[9,662,53],[10,139,22],[10,373,43],[11,1639,298],[2,582,73],[11,1827,316],[9,675,59],[2,446,58],[6,249,31],[4,1694,266],[11,1209,233],[12,566,41],[11,101,13],[1,19,1],[9,627,41],[13,27,3],[14,65,11],[10,101,14],[10,215,32],[10,46,4],[15,87,18],[15,91,19],[16,269,27],[13,28,16],[17,325,39],[16,410,41],[16,492,52],[10,22,0],[6,163,19],[6,124,13],[6,81,7],[18,17,4],[17,311,34],[16,114,75],[15,119,24],[19,62,38],[2,982,124],[6,263,32],[6,136,14],[16,545,58],[10,66,7],[20,128,25],[6,103,12],[20,48,12],[1,37,2],[16,563,61],[21,117,14],[19,238,27],[22,40,2],[10,344,40],[10,145,23],[10,133,21],[23,1478,40],[10,214,31],[9,630,42],[12,425,26],[1,54,3],[16,295,32],[19,240,28],[1,60,4],[13,42,18],[3,95,569],[7,2656,1252],[8,31,368],[3,130,572],[5,146,271],[8,54,373],[24,3522,786],[3,122,571],[4,1764,255],[5,842,281],[7,2662,1254],[4,1783,261],[8,62,375],[13,48,19],[13,41,5],[13,47,6],[1,70,5],[14,752,137],[25,61,4],[14,781,138],[9,624,40],[1,78,6],[18,14,1],[13,25,15],[17,102,10],[21,136,51],[6,100,10],[3,75,564],[5,274,273],[26,44795,2797],[6,294,36],[22,349,28],[22,360,29],[21,135,18],[27,585,55],[16,501,54],[16,498,53],[20,32,9],[28,501,17],[27,225,14],[1,90,7],[21,144,52],[21,143,19],[1,102,8],[6,429,74],[2,518,65],[29,165,18],[30,86,10],[31,80,15],[1,106,9],[9,738,76],[2,698,91],[12,617,43],[1,112,10],[17,331,43],[17,98,9],[17,116,14],[32,210,8],[32,217,9],[32,224,10],[32,231,11],[20,38,10],[20,43,11],[1,129,11],[18,8,0],[33,140,43],[20,819,117],[33,91,29],[16,541,57],[6,161,18],[2,189,18],[2,337,45],[6,302,37],[6,181,20],[18,375,34],[4,1723,215],[18,16,3],[1,161,12],[13,71,23],[13,64,22],[8,1034,377],[13,20,14],[13,70,10],[13,63,9],[13,19,1],[8,166,29],[1,172,13],[34,76,12],[20,93,19],[17,259,27],[16,282,29],[25,31,3],[1,179,14],[22,375,30],[1,188,15],[2,705,92],[6,373,72],[2,671,85],[35,979,70],[1,195,16],[16,405,40],[22,415,34],[2,192,19],[2,474,64],[2,180,15],[2,350,46],[2,174,13],[2,574,72],[21,147,20],[27,314,28]];window.HOLDOC_SETS=[[3,4],[5,6,7],[8,9],[14,15,16],[17,18,19],[44,45],[94,95],[97,98,99],[101,102,103,104],[105,106],[121,122,123],[160,161]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

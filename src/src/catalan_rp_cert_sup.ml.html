@@ -234,92 +234,92 @@
   (<a s=48>SUBGOAL_THEN</a> <t>`<a s=78>~</a>(<a s=79>rp_cert_peval</a> p y = <m c=2>&amp;</m>0)`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
    [<a s=34>FIRST_X_ASSUM</a> <a s=24>MATCH_MP_TAC</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
   <a s=24>MATCH_MP_TAC</a>(<m c=9>TAUT</m> <t>`(<a s=78>~</a>a <a s=11>==&gt;</a> false) <a s=11>==&gt;</a> a`</t>) <a s=19>THEN</a> <a s=80>DISCH_TAC</a> <a s=19>THEN</a>
-  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> list`</t>; <t>`u:<a s=3>real</a>`</t>; <t>`y:<a s=3>real</a>`</t>] <a s=84>RP_CERT_POLY_IVT</a>) <a s=19>THEN</a>
+  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`u:<a s=3>real</a>`</t>; <t>`y:<a s=3>real</a>`</t>] <a s=85>RP_CERT_POLY_IVT</a>) <a s=19>THEN</a>
   (<a s=42>ANTS_TAC</a> <a s=29>THENL</a>
     [<a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
-     (<a s=48>SUBGOAL_THEN</a> <t>`(<m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> p u <a s=7>/\</a> <a s=79>rp_cert_peval</a> p y <m c=1>&lt;</m> <m c=2>&amp;</m>0) <a s=85>\/</a>
+     (<a s=48>SUBGOAL_THEN</a> <t>`(<m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> p u <a s=7>/\</a> <a s=79>rp_cert_peval</a> p y <m c=1>&lt;</m> <m c=2>&amp;</m>0) <a s=86>\/</a>
                    (<a s=79>rp_cert_peval</a> p u <m c=1>&lt;</m> <m c=2>&amp;</m>0 <a s=7>/\</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> p y)`</t> <a s=39>MP_TAC</a> <a s=29>THENL</a>
       [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
      <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-     <a s=24>MATCH_MP_TAC</a> <a s=86>REAL_LT_IMP_LE</a> <a s=19>THEN</a>
-     <a s=87>ASM_MESON_TAC</a>[<a s=88>REAL_MUL_POS_LT</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v> <v>b</v>:<a s=3>real</a>. <v>a</v> <m c=3>*</m> <v>b</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0 &lt;=&gt; <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m>(<v>a</v> <m c=3>*</m> <v>b</v>)`</t>;
-                   <a s=89>REAL_MUL_RNEG</a>; <a s=90>REAL_MUL_LNEG</a>; <a s=91>REAL_LT_MUL</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>a</v> &lt;=&gt; <v>a</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>];
+     <a s=24>MATCH_MP_TAC</a> <a s=87>REAL_LT_IMP_LE</a> <a s=19>THEN</a>
+     <a s=88>ASM_MESON_TAC</a>[<a s=89>REAL_MUL_POS_LT</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v> <v>b</v>:<a s=3>real</a>. <v>a</v> <m c=3>*</m> <v>b</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0 &lt;=&gt; <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m>(<v>a</v> <m c=3>*</m> <v>b</v>)`</t>;
+                   <a s=90>REAL_MUL_RNEG</a>; <a s=91>REAL_MUL_LNEG</a>; <a s=92>REAL_LT_MUL</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>a</v> &lt;=&gt; <v>a</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>];
      <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
   <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`x:<a s=3>real</a>`</t>) <a s=19>THEN</a>
   (<a s=42>ANTS_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=33>ASM_REWRITE_TAC</a>[]]));;
 
-<k>let</k> <d s=92>RP_CERT_SUP_EXTEND</d> = <a s=2>prove</a>
+<k>let</k> <d s=93>RP_CERT_SUP_EXTEND</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>a</v>:<a s=3>real</a>) <v>b</v> <v>c</v> <v>B</v>.
      (forall <v>x</v>. <v>a</v> <m c=1>&lt;</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>b</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>) <a s=7>/\</a> (forall <v>x</v>. <v>b</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)
      <a s=11>==&gt;</a> (forall <v>x</v>. <v>a</v> <m c=1>&lt;</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=32>ASM_CASES_TAC</a> <t>`x <m c=0>&lt;=</m> b`</t> <a s=19>THEN</a>
-  <a s=87>ASM_MESON_TAC</a>[<a s=93>REAL_LE_TOTAL</a>]);;
+  <a s=88>ASM_MESON_TAC</a>[<a s=94>REAL_LE_TOTAL</a>]);;
 
-<k>let</k> <d s=94>RP_CERT_SUP_EXTEND_C</d> = <a s=2>prove</a>
+<k>let</k> <d s=95>RP_CERT_SUP_EXTEND_C</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>a</v>:<a s=3>real</a>) <v>b</v> <v>c</v> <v>B</v>.
      (forall <v>x</v>. <v>a</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>b</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>) <a s=7>/\</a> (forall <v>x</v>. <v>b</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)
      <a s=11>==&gt;</a> (forall <v>x</v>. <v>a</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=32>ASM_CASES_TAC</a> <t>`x <m c=0>&lt;=</m> b`</t> <a s=19>THEN</a>
-  <a s=87>ASM_MESON_TAC</a>[<a s=93>REAL_LE_TOTAL</a>]);;
+  <a s=88>ASM_MESON_TAC</a>[<a s=94>REAL_LE_TOTAL</a>]);;
 
-<k>let</k> <d s=95>RP_CERT_SUP_EXTEND_LAST</d> = <a s=2>prove</a>
+<k>let</k> <d s=96>RP_CERT_SUP_EXTEND_LAST</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>a</v>:<a s=3>real</a>) <v>b</v> <v>c</v> <v>B</v>.
      (forall <v>x</v>. <v>a</v> <m c=1>&lt;</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>b</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>) <a s=7>/\</a> (forall <v>x</v>. <v>b</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=1>&lt;</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)
      <a s=11>==&gt;</a> (forall <v>x</v>. <v>a</v> <m c=1>&lt;</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=1>&lt;</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=32>ASM_CASES_TAC</a> <t>`x <m c=0>&lt;=</m> b`</t> <a s=19>THEN</a>
-  <a s=87>ASM_MESON_TAC</a>[<a s=93>REAL_LE_TOTAL</a>; <a s=86>REAL_LT_IMP_LE</a>]);;
+  <a s=88>ASM_MESON_TAC</a>[<a s=94>REAL_LE_TOTAL</a>; <a s=87>REAL_LT_IMP_LE</a>]);;
 
-<k>let</k> <d s=96>RP_CERT_SUP_EXTEND_LAST_C</d> = <a s=2>prove</a>
+<k>let</k> <d s=97>RP_CERT_SUP_EXTEND_LAST_C</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>a</v>:<a s=3>real</a>) <v>b</v> <v>c</v> <v>B</v>.
      (forall <v>x</v>. <v>a</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=0>&lt;=</m> <v>b</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>) <a s=7>/\</a> (forall <v>x</v>. <v>b</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=1>&lt;</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)
      <a s=11>==&gt;</a> (forall <v>x</v>. <v>a</v> <m c=0>&lt;=</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=1>&lt;</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>x</v> <m c=0>&lt;=</m> <v>B</v>)`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=32>ASM_CASES_TAC</a> <t>`x <m c=0>&lt;=</m> b`</t> <a s=19>THEN</a>
-  <a s=87>ASM_MESON_TAC</a>[<a s=93>REAL_LE_TOTAL</a>; <a s=86>REAL_LT_IMP_LE</a>]);;
+  <a s=88>ASM_MESON_TAC</a>[<a s=94>REAL_LE_TOTAL</a>; <a s=87>REAL_LT_IMP_LE</a>]);;
 
-<k>let</k> <d s=97>RP_CERT_SUP_EXCL</d> = <a s=2>prove</a>
+<k>let</k> <d s=98>RP_CERT_SUP_EXCL</d> = <a s=2>prove</a>
  (<t>`forall <v>p</v> (<v>b</v>:<a s=3>real</a>) <v>c</v> <v>r</v>.
      (forall <v>x</v> <v>y</v>. <v>b</v> <m c=1>&lt;</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>p</v> <v>x</v> = <m c=2>&amp;</m>0 <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0 <a s=11>==&gt;</a> false) <a s=7>/\</a>
      <v>b</v> <m c=1>&lt;</m> <v>r</v> <a s=7>/\</a> <v>r</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>p</v> <v>r</v> = <m c=2>&amp;</m>0
      <a s=11>==&gt;</a> forall <v>y</v>. <v>b</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> <a s=78>~</a>(<v>y</v> = <v>r</v>) <a s=11>==&gt;</a> <a s=78>~</a>(<a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0)`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=48>SUBGOAL_THEN</a> <t>`y <m c=1>&lt;</m> r <a s=85>\/</a> r <m c=1>&lt;</m> y`</t> <a s=98>STRIP_ASSUME_TAC</a> <a s=29>THENL</a>
-   [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=87>ASM_MESON_TAC</a>[]; <a s=87>ASM_MESON_TAC</a>[]]);;
+  <a s=48>SUBGOAL_THEN</a> <t>`y <m c=1>&lt;</m> r <a s=86>\/</a> r <m c=1>&lt;</m> y`</t> <a s=99>STRIP_ASSUME_TAC</a> <a s=29>THENL</a>
+   [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=88>ASM_MESON_TAC</a>[]; <a s=88>ASM_MESON_TAC</a>[]]);;
 
 
 
 
-<k>let</k> <d s=99>RP_CERT_SUP_BRK_DERIV</d> = <a s=100>rp_cert_steps</a>
+<k>let</k> <d s=100>RP_CERT_SUP_BRK_DERIV</d> = <a s=101>rp_cert_steps</a>
  <t>`forall <v>a</v> <v>q</v> <v>s</v> <v>m</v> <v>w</v> <v>r</v> <v>ka</v> <v>kq</v> <v>q0</v> <v>y</v>.
      <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>s</v> <a s=7>/\</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>w</v> <a s=7>/\</a> <m c=6>--</m>(<m c=2>&amp;</m>1) <m c=0>&lt;=</m> <v>m</v> <a s=7>/\</a> <v>m</v> <m c=7>+</m> <v>w</v> <m c=0>&lt;=</m> <m c=2>&amp;</m>1 <a s=7>/\</a>
      <v>m</v> <m c=0>&lt;=</m> <v>r</v> <a s=7>/\</a> <v>r</v> <m c=0>&lt;=</m> <v>m</v> <m c=7>+</m> <v>w</v> <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>a</v> <v>r</v> = <m c=2>&amp;</m>0 <a s=7>/\</a> <v>m</v> <m c=0>&lt;=</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=0>&lt;=</m> <v>m</v> <m c=7>+</m> <v>w</v> <a s=7>/\</a>
-     <a s=101>rp_cert_poly_dnorm</a> <v>a</v> <m c=0>&lt;=</m> <v>ka</v> <a s=7>/\</a> <a s=101>rp_cert_poly_dnorm</a> <v>q</v> <m c=0>&lt;=</m> <v>kq</v> <a s=7>/\</a>
+     <a s=102>rp_cert_poly_dnorm</a> <v>a</v> <m c=0>&lt;=</m> <v>ka</v> <a s=7>/\</a> <a s=102>rp_cert_poly_dnorm</a> <v>q</v> <m c=0>&lt;=</m> <v>kq</v> <a s=7>/\</a>
      <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>q0</v> <a s=7>/\</a> <v>q0</v> <m c=0>&lt;=</m> <m c=8>abs</m>(<a s=79>rp_cert_peval</a> <v>q</v> <v>m</v>) <m c=4>-</m> <v>kq</v> <m c=3>*</m> <v>w</v>
      <a s=11>==&gt;</a> <m c=8>abs</m>(<a s=79>rp_cert_peval</a> <v>a</v> <v>y</v> <m c=10>/</m> (<v>s</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>q</v> <v>y</v>)) <m c=0>&lt;=</m> (<v>ka</v> <m c=3>*</m> <v>w</v>) <m c=10>/</m> (<v>s</v> <m c=3>*</m> <v>q0</v>)`</t>
  [(<a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
   <a s=48>SUBGOAL_THEN</a> <t>`<m c=8>abs</m> y <m c=0>&lt;=</m> <m c=2>&amp;</m>1 <a s=7>/\</a> <m c=8>abs</m> r <m c=0>&lt;=</m> <m c=2>&amp;</m>1 <a s=7>/\</a> <m c=8>abs</m> m <m c=0>&lt;=</m> <m c=2>&amp;</m>1 <a s=7>/\</a> <m c=8>abs</m>(y <m c=4>-</m> r) <m c=0>&lt;=</m> w <a s=7>/\</a> <m c=8>abs</m>(y <m c=4>-</m> m) <m c=0>&lt;=</m> w`</t>
-    <a s=98>STRIP_ASSUME_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]);
+    <a s=99>STRIP_ASSUME_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]);
   (<a s=48>SUBGOAL_THEN</a> <t>`<m c=8>abs</m>(<a s=79>rp_cert_peval</a> a y) <m c=0>&lt;=</m> ka <m c=3>*</m> w`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
-   [<a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`a:<a s=3>real</a> list`</t>; <t>`y:<a s=3>real</a>`</t>; <t>`r:<a s=3>real</a>`</t>] <a s=104>RP_CERT_POLY_LIPSCHITZ</a>) <a s=19>THEN</a>
-    <a s=33>ASM_REWRITE_TAC</a>[<a s=105>REAL_SUB_RZERO</a>] <a s=19>THEN</a>
-    <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`<a s=101>rp_cert_poly_dnorm</a> a`</t>; <t>`ka:<a s=3>real</a>`</t>; <t>`<m c=8>abs</m>(y <m c=4>-</m> r)`</t>; <t>`w:<a s=3>real</a>`</t>] <a s=70>REAL_LE_MUL2</a>) <a s=19>THEN</a>
-    <a s=33>ASM_REWRITE_TAC</a>[<a s=106>RP_CERT_POLY_DNORM_POS</a>; <a s=107>REAL_ABS_POS</a>] <a s=19>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
+   [<a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`a:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`y:<a s=3>real</a>`</t>; <t>`r:<a s=3>real</a>`</t>] <a s=105>RP_CERT_POLY_LIPSCHITZ</a>) <a s=19>THEN</a>
+    <a s=33>ASM_REWRITE_TAC</a>[<a s=106>REAL_SUB_RZERO</a>] <a s=19>THEN</a>
+    <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`<a s=102>rp_cert_poly_dnorm</a> a`</t>; <t>`ka:<a s=3>real</a>`</t>; <t>`<m c=8>abs</m>(y <m c=4>-</m> r)`</t>; <t>`w:<a s=3>real</a>`</t>] <a s=70>REAL_LE_MUL2</a>) <a s=19>THEN</a>
+    <a s=33>ASM_REWRITE_TAC</a>[<a s=107>RP_CERT_POLY_DNORM_POS</a>; <a s=108>REAL_ABS_POS</a>] <a s=19>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
     <a s=30>ALL_TAC</a>]);
   (<a s=48>SUBGOAL_THEN</a> <t>`q0 <m c=0>&lt;=</m> <m c=8>abs</m>(<a s=79>rp_cert_peval</a> q y)`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
-   [<a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`q:<a s=3>real</a> list`</t>; <t>`y:<a s=3>real</a>`</t>; <t>`m:<a s=3>real</a>`</t>] <a s=104>RP_CERT_POLY_LIPSCHITZ</a>) <a s=19>THEN</a>
+   [<a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`q:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`y:<a s=3>real</a>`</t>; <t>`m:<a s=3>real</a>`</t>] <a s=105>RP_CERT_POLY_LIPSCHITZ</a>) <a s=19>THEN</a>
     <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
-    <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`<a s=101>rp_cert_poly_dnorm</a> q`</t>; <t>`kq:<a s=3>real</a>`</t>; <t>`<m c=8>abs</m>(y <m c=4>-</m> m)`</t>; <t>`w:<a s=3>real</a>`</t>] <a s=70>REAL_LE_MUL2</a>) <a s=19>THEN</a>
-    <a s=33>ASM_REWRITE_TAC</a>[<a s=106>RP_CERT_POLY_DNORM_POS</a>; <a s=107>REAL_ABS_POS</a>] <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>;
+    <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`<a s=102>rp_cert_poly_dnorm</a> q`</t>; <t>`kq:<a s=3>real</a>`</t>; <t>`<m c=8>abs</m>(y <m c=4>-</m> m)`</t>; <t>`w:<a s=3>real</a>`</t>] <a s=70>REAL_LE_MUL2</a>) <a s=19>THEN</a>
+    <a s=33>ASM_REWRITE_TAC</a>[<a s=107>RP_CERT_POLY_DNORM_POS</a>; <a s=108>REAL_ABS_POS</a>] <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>;
     <a s=30>ALL_TAC</a>]);
-  (<a s=20>REWRITE_TAC</a>[<a s=110>REAL_ABS_DIV</a>; <a s=69>REAL_ABS_MUL</a>; <a s=111>real_div</a>] <a s=19>THEN</a>
-  <a s=48>SUBGOAL_THEN</a> <t>`<m c=8>abs</m> s = s`</t> <a s=112>SUBST1_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>] <a s=19>THEN</a>
-  <a s=24>MATCH_MP_TAC</a> <a s=70>REAL_LE_MUL2</a> <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=107>REAL_ABS_POS</a>; <a s=113>REAL_LE_INV_EQ</a>] <a s=19>THEN</a>
+  (<a s=20>REWRITE_TAC</a>[<a s=111>REAL_ABS_DIV</a>; <a s=69>REAL_ABS_MUL</a>; <a s=112>real_div</a>] <a s=19>THEN</a>
+  <a s=48>SUBGOAL_THEN</a> <t>`<m c=8>abs</m> s = s`</t> <a s=113>SUBST1_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=24>MATCH_MP_TAC</a> <a s=70>REAL_LE_MUL2</a> <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[<a s=108>REAL_ABS_POS</a>; <a s=114>REAL_LE_INV_EQ</a>] <a s=19>THEN</a>
   <a s=28>CONJ_TAC</a> <a s=29>THENL</a>
    [<a s=24>MATCH_MP_TAC</a> <a s=56>REAL_LE_MUL</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>;
-    <a s=24>MATCH_MP_TAC</a> <a s=114>REAL_LE_INV2</a> <a s=19>THEN</a> <a s=28>CONJ_TAC</a> <a s=29>THENL</a>
-     [<a s=24>MATCH_MP_TAC</a> <a s=91>REAL_LT_MUL</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>;
-      <a s=24>MATCH_MP_TAC</a> <a s=115>REAL_LE_LMUL</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>]])];;
+    <a s=24>MATCH_MP_TAC</a> <a s=115>REAL_LE_INV2</a> <a s=19>THEN</a> <a s=28>CONJ_TAC</a> <a s=29>THENL</a>
+     [<a s=24>MATCH_MP_TAC</a> <a s=92>REAL_LT_MUL</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>;
+      <a s=24>MATCH_MP_TAC</a> <a s=116>REAL_LE_LMUL</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>]])];;
 
-<k>let</k> <d s=116>RP_CERT_SUP_SIGN_ON_GAP</d> = <a s=2>prove</a>
+<k>let</k> <d s=117>RP_CERT_SUP_SIGN_ON_GAP</d> = <a s=2>prove</a>
  (<t>`forall <v>p</v> (<v>u</v>:<a s=3>real</a>) <v>v</v> <v>c</v>.
      (forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <a s=78>~</a>(<a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0)) <a s=7>/\</a> <v>u</v> <m c=0>&lt;=</m> <v>c</v> <a s=7>/\</a> <v>c</v> <m c=0>&lt;=</m> <v>v</v>
      <a s=11>==&gt;</a> (<m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> <v>p</v> <v>c</v> <a s=11>==&gt;</a> forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> <v>p</v> <v>y</v>) <a s=7>/\</a>
@@ -330,115 +330,115 @@
    [<a s=34>FIRST_X_ASSUM</a> <a s=24>MATCH_MP_TAC</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
   <a s=24>MATCH_MP_TAC</a>(<m c=9>TAUT</m> <t>`(<a s=78>~</a>a <a s=11>==&gt;</a> false) <a s=11>==&gt;</a> a`</t>) <a s=19>THEN</a> <a s=80>DISCH_TAC</a>) <a s=19>THEN</a>
   ((<a s=48>SUBGOAL_THEN</a> <t>`<a s=79>rp_cert_peval</a> p c <m c=3>*</m> <a s=79>rp_cert_peval</a> p y <m c=0>&lt;=</m> <m c=2>&amp;</m>0`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
-   [<a s=24>MATCH_MP_TAC</a> <a s=86>REAL_LT_IMP_LE</a> <a s=19>THEN</a>
-    (<a s=48>SUBGOAL_THEN</a> <t>`(<m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> p c <a s=7>/\</a> <a s=79>rp_cert_peval</a> p y <m c=1>&lt;</m> <m c=2>&amp;</m>0) <a s=85>\/</a>
+   [<a s=24>MATCH_MP_TAC</a> <a s=87>REAL_LT_IMP_LE</a> <a s=19>THEN</a>
+    (<a s=48>SUBGOAL_THEN</a> <t>`(<m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> p c <a s=7>/\</a> <a s=79>rp_cert_peval</a> p y <m c=1>&lt;</m> <m c=2>&amp;</m>0) <a s=86>\/</a>
                    (<a s=79>rp_cert_peval</a> p c <m c=1>&lt;</m> <m c=2>&amp;</m>0 <a s=7>/\</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> p y)`</t> <a s=39>MP_TAC</a> <a s=29>THENL</a>
       [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
-    <a s=87>ASM_MESON_TAC</a>[<a s=88>REAL_MUL_POS_LT</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v> <v>b</v>:<a s=3>real</a>. <v>a</v> <m c=3>*</m> <v>b</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0 &lt;=&gt; <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m>(<v>a</v> <m c=3>*</m> <v>b</v>)`</t>;
-                  <a s=89>REAL_MUL_RNEG</a>; <a s=90>REAL_MUL_LNEG</a>; <a s=91>REAL_LT_MUL</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>a</v> &lt;=&gt; <v>a</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>];
+    <a s=88>ASM_MESON_TAC</a>[<a s=89>REAL_MUL_POS_LT</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v> <v>b</v>:<a s=3>real</a>. <v>a</v> <m c=3>*</m> <v>b</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0 &lt;=&gt; <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m>(<v>a</v> <m c=3>*</m> <v>b</v>)`</t>;
+                  <a s=90>REAL_MUL_RNEG</a>; <a s=91>REAL_MUL_LNEG</a>; <a s=92>REAL_LT_MUL</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>a</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>a</v> &lt;=&gt; <v>a</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>];
     <a s=30>ALL_TAC</a>])) <a s=19>THEN</a>
   (<a s=32>ASM_CASES_TAC</a> <t>`c <m c=0>&lt;=</m> y:<a s=3>real</a>`</t> <a s=29>THENL</a>
-   [<a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> list`</t>; <t>`c:<a s=3>real</a>`</t>; <t>`y:<a s=3>real</a>`</t>] <a s=84>RP_CERT_POLY_IVT</a>);
-    <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> list`</t>; <t>`y:<a s=3>real</a>`</t>; <t>`c:<a s=3>real</a>`</t>] <a s=84>RP_CERT_POLY_IVT</a>)]) <a s=19>THEN</a>
+   [<a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`c:<a s=3>real</a>`</t>; <t>`y:<a s=3>real</a>`</t>] <a s=85>RP_CERT_POLY_IVT</a>);
+    <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`y:<a s=3>real</a>`</t>; <t>`c:<a s=3>real</a>`</t>] <a s=85>RP_CERT_POLY_IVT</a>)]) <a s=19>THEN</a>
   (<a s=42>ANTS_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
   (<a s=18>STRIP_TAC</a> <a s=19>THEN</a>
    (<a s=48>SUBGOAL_THEN</a> <t>`<a s=78>~</a>(x:<a s=3>real</a> = c)`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
-     [<a s=75>DISCH_THEN</a> <a s=117>SUBST_ALL_TAC</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
-   <a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`x:<a s=3>real</a>`</t> <a s=45>o</a> <a s=118>check</a> (<k>fun</k> th -&gt; <a s=119>is_forall</a>(<a s=120>concl</a> <a href="#L306">th</a>) &amp;&amp;
-      <a s=121>can</a> (<a s=122>find_term</a> (<k>fun</k> t -&gt; <a href="#L307">t</a> = <t>`v:<a s=3>real</a>`</t>)) (<a s=120>concl</a> <a href="#L306">th</a>))) <a s=19>THEN</a>
+     [<a s=75>DISCH_THEN</a> <a s=118>SUBST_ALL_TAC</a> <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
+   <a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`x:<a s=3>real</a>`</t> <a s=45>o</a> <a s=119>check</a> (<k>fun</k> th -&gt; <a s=120>is_forall</a>(<a s=121>concl</a> <a href="#L306">th</a>) &amp;&amp;
+      <a s=122>can</a> (<a s=123>find_term</a> (<k>fun</k> t -&gt; <a href="#L307">t</a> = <t>`v:<a s=3>real</a>`</t>)) (<a s=121>concl</a> <a href="#L306">th</a>))) <a s=19>THEN</a>
    <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>));;
 
-<k>let</k> <d s=123>RP_CERT_SUP_POS_FROM_NOROOT</d> = <a s=2>prove</a>
+<k>let</k> <d s=124>RP_CERT_SUP_POS_FROM_NOROOT</d> = <a s=2>prove</a>
  (<t>`forall <v>p</v> (<v>a</v>:<a s=3>real</a>) <v>b</v> <v>c</v>.
      (forall <v>y</v>. <v>a</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>b</v> <a s=11>==&gt;</a> <a s=78>~</a>(<a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0)) <a s=7>/\</a> <v>a</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> <v>c</v> <m c=1>&lt;</m> <v>b</v> <a s=7>/\</a>
      <m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> <v>p</v> <v>c</v>
      <a s=11>==&gt;</a> forall <v>y</v>. <v>a</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>b</v> <a s=11>==&gt;</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <a s=79>rp_cert_peval</a> <v>p</v> <v>y</v>`</t>,
   <a s=17>REPEAT</a> <a s=73>GEN_TAC</a> <a s=19>THEN</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> list`</t>; <t>`a:<a s=3>real</a>`</t>; <t>`b:<a s=3>real</a>`</t>; <t>`c:<a s=3>real</a>`</t>] <a s=116>RP_CERT_SUP_SIGN_ON_GAP</a>) <a s=19>THEN</a>
-  <a s=74>ASM_SIMP_TAC</a>[<a s=86>REAL_LT_IMP_LE</a>]);;
+  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`a:<a s=3>real</a>`</t>; <t>`b:<a s=3>real</a>`</t>; <t>`c:<a s=3>real</a>`</t>] <a s=117>RP_CERT_SUP_SIGN_ON_GAP</a>) <a s=19>THEN</a>
+  <a s=74>ASM_SIMP_TAC</a>[<a s=87>REAL_LT_IMP_LE</a>]);;
 
-<k>let</k> <d s=124>RP_CERT_SUP_QUOT_SIGN</d> = <a s=2>prove</a>
+<k>let</k> <d s=125>RP_CERT_SUP_QUOT_SIGN</d> = <a s=2>prove</a>
  (<t>`forall <v>a</v> <v>q</v> <v>s</v>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>s</v>
      <a s=11>==&gt;</a> (<m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>a</v> <m c=3>*</m> <v>q</v> <a s=11>==&gt;</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>a</v> <m c=10>/</m> (<v>s</v> <m c=3>*</m> <v>q</v>)) <a s=7>/\</a> (<v>a</v> <m c=3>*</m> <v>q</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0 <a s=11>==&gt;</a> <v>a</v> <m c=10>/</m> (<v>s</v> <m c=3>*</m> <v>q</v>) <m c=1>&lt;</m> <m c=2>&amp;</m>0)`</t>,
   <a s=17>REPEAT</a> <a s=73>GEN_TAC</a> <a s=19>THEN</a> <a s=80>DISCH_TAC</a> <a s=19>THEN</a> <a s=28>CONJ_TAC</a> <a s=19>THEN</a> <a s=80>DISCH_TAC</a> <a s=19>THEN</a>
   (<a s=48>SUBGOAL_THEN</a> <t>`<a s=78>~</a>(q:<a s=3>real</a> = <m c=2>&amp;</m>0)`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
-    [<a s=75>DISCH_THEN</a> <a s=117>SUBST_ALL_TAC</a> <a s=19>THEN</a> <a s=125>POP_ASSUM</a> <a s=39>MP_TAC</a> <a s=19>THEN</a> <m c=11>REAL_ARITH_TAC</m>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
-  (<a s=48>SUBGOAL_THEN</a> <t>`(a:<a s=3>real</a>) <m c=10>/</m> ((s:<a s=3>real</a>) <m c=3>*</m> (q:<a s=3>real</a>)) = (a <m c=3>*</m> q) <m c=10>/</m> (s <m c=3>*</m> q <m c=12>pow</m> 2)`</t> <a s=112>SUBST1_TAC</a> <a s=29>THENL</a>
-    [<a s=129>UNDISCH_TAC</a> <t>`<a s=78>~</a>(q:<a s=3>real</a> = <m c=2>&amp;</m>0)`</t> <a s=19>THEN</a> <a s=129>UNDISCH_TAC</a> <t>`<m c=2>&amp;</m>0 <m c=1>&lt;</m> (s:<a s=3>real</a>)`</t> <a s=19>THEN</a> <a s=130>CONV_TAC</a> <a s=131>REAL_FIELD</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
+    [<a s=75>DISCH_THEN</a> <a s=118>SUBST_ALL_TAC</a> <a s=19>THEN</a> <a s=126>POP_ASSUM</a> <a s=39>MP_TAC</a> <a s=19>THEN</a> <m c=11>REAL_ARITH_TAC</m>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
+  (<a s=48>SUBGOAL_THEN</a> <t>`(a:<a s=3>real</a>) <m c=10>/</m> ((s:<a s=3>real</a>) <m c=3>*</m> (q:<a s=3>real</a>)) = (a <m c=3>*</m> q) <m c=10>/</m> (s <m c=3>*</m> q <m c=12>pow</m> 2)`</t> <a s=113>SUBST1_TAC</a> <a s=29>THENL</a>
+    [<a s=130>UNDISCH_TAC</a> <t>`<a s=78>~</a>(q:<a s=3>real</a> = <m c=2>&amp;</m>0)`</t> <a s=19>THEN</a> <a s=130>UNDISCH_TAC</a> <t>`<m c=2>&amp;</m>0 <m c=1>&lt;</m> (s:<a s=3>real</a>)`</t> <a s=19>THEN</a> <a s=131>CONV_TAC</a> <a s=132>REAL_FIELD</a>; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
   (<a s=48>SUBGOAL_THEN</a> <t>`<m c=2>&amp;</m>0 <m c=1>&lt;</m> (s:<a s=3>real</a>) <m c=3>*</m> (q:<a s=3>real</a>) <m c=12>pow</m> 2`</t> <a s=81>ASSUME_TAC</a> <a s=29>THENL</a>
-    [<a s=24>MATCH_MP_TAC</a> <a s=91>REAL_LT_MUL</a> <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
-     <a s=74>ASM_SIMP_TAC</a>[<a s=132>REAL_LT_POW_2</a>]; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
-  <a s=74>ASM_SIMP_TAC</a>[<a s=133>REAL_LT_DIV</a>; <a s=134>REAL_LT_LDIV_EQ</a>; <a s=135>REAL_MUL_LZERO</a>]);;
+    [<a s=24>MATCH_MP_TAC</a> <a s=92>REAL_LT_MUL</a> <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+     <a s=74>ASM_SIMP_TAC</a>[<a s=133>REAL_LT_POW_2</a>]; <a s=30>ALL_TAC</a>]) <a s=19>THEN</a>
+  <a s=74>ASM_SIMP_TAC</a>[<a s=134>REAL_LT_DIV</a>; <a s=135>REAL_LT_LDIV_EQ</a>; <a s=136>REAL_MUL_LZERO</a>]);;
 
-<k>let</k> <d s=136>RP_CERT_SUP_BRK_DERIV2</d> = <a s=2>prove</a>
+<k>let</k> <d s=137>RP_CERT_SUP_BRK_DERIV2</d> = <a s=2>prove</a>
  (<t>`forall <v>a</v> <v>q</v> <v>s</v> <v>m</v> <v>w</v> <v>ka</v> <v>kq</v> <v>q0</v> <v>y</v>.
      <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>s</v> <a s=7>/\</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>w</v> <a s=7>/\</a> <m c=6>--</m>(<m c=2>&amp;</m>1) <m c=0>&lt;=</m> <v>m</v> <a s=7>/\</a> <v>m</v> <m c=7>+</m> <v>w</v> <m c=0>&lt;=</m> <m c=2>&amp;</m>1 <a s=7>/\</a>
      <a s=79>rp_cert_peval</a> <v>a</v> <v>m</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>a</v> (<v>m</v> <m c=7>+</m> <v>w</v>) <m c=0>&lt;=</m> <m c=2>&amp;</m>0 <a s=7>/\</a> <v>m</v> <m c=0>&lt;=</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=0>&lt;=</m> <v>m</v> <m c=7>+</m> <v>w</v> <a s=7>/\</a>
-     <a s=101>rp_cert_poly_dnorm</a> <v>a</v> <m c=0>&lt;=</m> <v>ka</v> <a s=7>/\</a> <a s=101>rp_cert_poly_dnorm</a> <v>q</v> <m c=0>&lt;=</m> <v>kq</v> <a s=7>/\</a>
+     <a s=102>rp_cert_poly_dnorm</a> <v>a</v> <m c=0>&lt;=</m> <v>ka</v> <a s=7>/\</a> <a s=102>rp_cert_poly_dnorm</a> <v>q</v> <m c=0>&lt;=</m> <v>kq</v> <a s=7>/\</a>
      <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>q0</v> <a s=7>/\</a> <v>q0</v> <m c=0>&lt;=</m> <m c=8>abs</m>(<a s=79>rp_cert_peval</a> <v>q</v> <v>m</v>) <m c=4>-</m> <v>kq</v> <m c=3>*</m> <v>w</v>
      <a s=11>==&gt;</a> <m c=8>abs</m>(<a s=79>rp_cert_peval</a> <v>a</v> <v>y</v> <m c=10>/</m> (<v>s</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>q</v> <v>y</v>)) <m c=0>&lt;=</m> (<v>ka</v> <m c=3>*</m> <v>w</v>) <m c=10>/</m> (<v>s</v> <m c=3>*</m> <v>q0</v>)`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`a:<a s=3>real</a> list`</t>; <t>`m:<a s=3>real</a>`</t>; <t>`m <m c=7>+</m> w:<a s=3>real</a>`</t>] <a s=84>RP_CERT_POLY_IVT</a>) <a s=19>THEN</a>
+  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`a:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`m:<a s=3>real</a>`</t>; <t>`m <m c=7>+</m> w:<a s=3>real</a>`</t>] <a s=85>RP_CERT_POLY_IVT</a>) <a s=19>THEN</a>
   <a s=42>ANTS_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=18>STRIP_TAC</a>] <a s=19>THEN</a>
-  <a s=24>MATCH_MP_TAC</a>(<a s=40>SPECL</a> [<t>`a:<a s=3>real</a> list`</t>; <t>`q:<a s=3>real</a> list`</t>; <t>`s:<a s=3>real</a>`</t>; <t>`m:<a s=3>real</a>`</t>; <t>`w:<a s=3>real</a>`</t>; <t>`x:<a s=3>real</a>`</t>]
-    <a s=99>RP_CERT_SUP_BRK_DERIV</a>) <a s=19>THEN</a>
+  <a s=24>MATCH_MP_TAC</a>(<a s=40>SPECL</a> [<t>`a:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`q:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`s:<a s=3>real</a>`</t>; <t>`m:<a s=3>real</a>`</t>; <t>`w:<a s=3>real</a>`</t>; <t>`x:<a s=3>real</a>`</t>]
+    <a s=100>RP_CERT_SUP_BRK_DERIV</a>) <a s=19>THEN</a>
   <a s=26>EXISTS_TAC</a> <t>`kq:<a s=3>real</a>`</t> <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[]);;
 
-<k>let</k> <d s=137>RP_CERT_SUP_BRK_EXCL</d> = <a s=2>prove</a>
+<k>let</k> <d s=138>RP_CERT_SUP_BRK_EXCL</d> = <a s=2>prove</a>
  (<t>`forall <v>p</v> (<v>b</v>:<a s=3>real</a>) <v>c</v> <v>m</v> <v>w</v>.
      (forall <v>x</v> <v>y</v>. <v>b</v> <m c=1>&lt;</m> <v>x</v> <a s=7>/\</a> <v>x</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>p</v> <v>x</v> = <m c=2>&amp;</m>0 <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0 <a s=11>==&gt;</a> false) <a s=7>/\</a>
      <v>b</v> <m c=1>&lt;</m> <v>m</v> <a s=7>/\</a> <v>m</v> <m c=7>+</m> <v>w</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>w</v> <a s=7>/\</a> <a s=79>rp_cert_peval</a> <v>p</v> <v>m</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>p</v> (<v>m</v> <m c=7>+</m> <v>w</v>) <m c=1>&lt;</m> <m c=2>&amp;</m>0
-     <a s=11>==&gt;</a> forall <v>y</v>. <v>b</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> (<v>y</v> <m c=1>&lt;</m> <v>m</v> <a s=85>\/</a> <v>m</v> <m c=7>+</m> <v>w</v> <m c=1>&lt;</m> <v>y</v>) <a s=11>==&gt;</a> <a s=78>~</a>(<a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0)`</t>,
+     <a s=11>==&gt;</a> forall <v>y</v>. <v>b</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=7>/\</a> (<v>y</v> <m c=1>&lt;</m> <v>m</v> <a s=86>\/</a> <v>m</v> <m c=7>+</m> <v>w</v> <m c=1>&lt;</m> <v>y</v>) <a s=11>==&gt;</a> <a s=78>~</a>(<a s=79>rp_cert_peval</a> <v>p</v> <v>y</v> = <m c=2>&amp;</m>0)`</t>,
   <a s=17>REPEAT</a> <a s=73>GEN_TAC</a> <a s=19>THEN</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> list`</t>; <t>`m:<a s=3>real</a>`</t>; <t>`m <m c=7>+</m> w:<a s=3>real</a>`</t>] <a s=84>RP_CERT_POLY_IVT</a>) <a s=19>THEN</a>
+  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`m:<a s=3>real</a>`</t>; <t>`m <m c=7>+</m> w:<a s=3>real</a>`</t>] <a s=85>RP_CERT_POLY_IVT</a>) <a s=19>THEN</a>
   <a s=42>ANTS_TAC</a> <a s=29>THENL</a> [<a s=31>ASM_REAL_ARITH_TAC</a>; <a s=18>STRIP_TAC</a>] <a s=19>THEN</a>
-  <a s=48>SUBGOAL_THEN</a> <t>`<a s=78>~</a>(x:<a s=3>real</a> = m) <a s=7>/\</a> <a s=78>~</a>(x = m <m c=7>+</m> w)`</t> <a s=98>STRIP_ASSUME_TAC</a> <a s=29>THENL</a>
-   [<a s=28>CONJ_TAC</a> <a s=19>THEN</a> <a s=75>DISCH_THEN</a> <a s=117>SUBST_ALL_TAC</a> <a s=19>THEN</a>
-    <a s=129>UNDISCH_TAC</a> <t>`<a s=79>rp_cert_peval</a> p m <m c=3>*</m> <a s=79>rp_cert_peval</a> p (m <m c=7>+</m> w) <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t> <a s=19>THEN</a>
-    <a s=33>ASM_REWRITE_TAC</a>[<a s=135>REAL_MUL_LZERO</a>; <a s=138>REAL_MUL_RZERO</a>; <a s=139>REAL_LT_REFL</a>]; <a s=30>ALL_TAC</a>] <a s=19>THEN</a>
-  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> list`</t>; <t>`b:<a s=3>real</a>`</t>; <t>`c:<a s=3>real</a>`</t>; <t>`x:<a s=3>real</a>`</t>] <a s=97>RP_CERT_SUP_EXCL</a>) <a s=19>THEN</a>
+  <a s=48>SUBGOAL_THEN</a> <t>`<a s=78>~</a>(x:<a s=3>real</a> = m) <a s=7>/\</a> <a s=78>~</a>(x = m <m c=7>+</m> w)`</t> <a s=99>STRIP_ASSUME_TAC</a> <a s=29>THENL</a>
+   [<a s=28>CONJ_TAC</a> <a s=19>THEN</a> <a s=75>DISCH_THEN</a> <a s=118>SUBST_ALL_TAC</a> <a s=19>THEN</a>
+    <a s=130>UNDISCH_TAC</a> <t>`<a s=79>rp_cert_peval</a> p m <m c=3>*</m> <a s=79>rp_cert_peval</a> p (m <m c=7>+</m> w) <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t> <a s=19>THEN</a>
+    <a s=33>ASM_REWRITE_TAC</a>[<a s=136>REAL_MUL_LZERO</a>; <a s=139>REAL_MUL_RZERO</a>; <a s=140>REAL_LT_REFL</a>]; <a s=30>ALL_TAC</a>] <a s=19>THEN</a>
+  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`p:<a s=3>real</a> <a s=84>list</a>`</t>; <t>`b:<a s=3>real</a>`</t>; <t>`c:<a s=3>real</a>`</t>; <t>`x:<a s=3>real</a>`</t>] <a s=98>RP_CERT_SUP_EXCL</a>) <a s=19>THEN</a>
   <a s=42>ANTS_TAC</a> <a s=29>THENL</a> [<a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>; <a s=30>ALL_TAC</a>] <a s=19>THEN</a>
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`y:<a s=3>real</a>`</t>) <a s=19>THEN</a>
   <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a> <a s=31>ASM_REAL_ARITH_TAC</a>);;
 
-<k>let</k> <d s=140>RP_CERT_SUP_COMB</d> = <a s=2>prove</a>
+<k>let</k> <d s=141>RP_CERT_SUP_COMB</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>u</v>:<a s=3>real</a>) <v>c</v> <v>v</v>.
      (forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>y</v>) <a s=7>/\</a> <v>P</v> <v>c</v> <a s=7>/\</a> (forall <v>y</v>. <v>c</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <v>P</v> <v>y</v>)
      <a s=11>==&gt;</a> forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <v>P</v> <v>y</v>`</t>,
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=48>SUBGOAL_THEN</a> <t>`y <m c=1>&lt;</m> c <a s=85>\/</a> y = c <a s=85>\/</a> c <m c=1>&lt;</m> y`</t> <a s=98>STRIP_ASSUME_TAC</a> <a s=29>THENL</a>
-   [<m c=11>REAL_ARITH_TAC</m>; <a s=87>ASM_MESON_TAC</a>[]; <a s=87>ASM_MESON_TAC</a>[]; <a s=87>ASM_MESON_TAC</a>[]]);;
+  <a s=48>SUBGOAL_THEN</a> <t>`y <m c=1>&lt;</m> c <a s=86>\/</a> y = c <a s=86>\/</a> c <m c=1>&lt;</m> y`</t> <a s=99>STRIP_ASSUME_TAC</a> <a s=29>THENL</a>
+   [<m c=11>REAL_ARITH_TAC</m>; <a s=88>ASM_MESON_TAC</a>[]; <a s=88>ASM_MESON_TAC</a>[]; <a s=88>ASM_MESON_TAC</a>[]]);;
 
-<k>let</k> <d s=141>RP_CERT_SUP_WEAKEN</d> = <a s=2>prove</a>
+<k>let</k> <d s=142>RP_CERT_SUP_WEAKEN</d> = <a s=2>prove</a>
  (<t>`forall <v>P</v> (<v>b</v>:<a s=3>real</a>) <v>c</v> <v>u</v> <v>v</v>. (forall <v>y</v>. <v>b</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>c</v> <a s=11>==&gt;</a> <v>P</v> <v>y</v>) <a s=7>/\</a> <v>b</v> <m c=0>&lt;=</m> <v>u</v> <a s=7>/\</a> <v>v</v> <m c=0>&lt;=</m> <v>c</v>
      <a s=11>==&gt;</a> forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <v>P</v> <v>y</v>`</t>,
-  <a s=142>MESON_TAC</a>[<a s=143>REAL_LET_TRANS</a>; <a s=144>REAL_LTE_TRANS</a>]);;
+  <a s=143>MESON_TAC</a>[<a s=144>REAL_LET_TRANS</a>; <a s=145>REAL_LTE_TRANS</a>]);;
 
-<k>let</k> <d s=145>RP_CERT_SUP_GSIGN</d> = <a s=2>prove</a>
+<k>let</k> <d s=146>RP_CERT_SUP_GSIGN</d> = <a s=2>prove</a>
  (<t>`forall <v>a</v> <v>q</v> <v>s</v> <v>u</v> <v>v</v> <v>ea</v> <v>eq</v>.
      <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>s</v> <a s=7>/\</a> (forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>ea</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>a</v> <v>y</v>) <a s=7>/\</a>
      (forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a> <m c=2>&amp;</m>0 <m c=1>&lt;</m> <v>eq</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>q</v> <v>y</v>) <a s=7>/\</a>
-     (<v>ea</v> = <m c=2>&amp;</m>1 <a s=85>\/</a> <v>ea</v> = <m c=6>--</m>(<m c=2>&amp;</m>1)) <a s=7>/\</a> (<v>eq</v> = <m c=2>&amp;</m>1 <a s=85>\/</a> <v>eq</v> = <m c=6>--</m>(<m c=2>&amp;</m>1))
+     (<v>ea</v> = <m c=2>&amp;</m>1 <a s=86>\/</a> <v>ea</v> = <m c=6>--</m>(<m c=2>&amp;</m>1)) <a s=7>/\</a> (<v>eq</v> = <m c=2>&amp;</m>1 <a s=86>\/</a> <v>eq</v> = <m c=6>--</m>(<m c=2>&amp;</m>1))
      <a s=11>==&gt;</a> forall <v>y</v>. <v>u</v> <m c=1>&lt;</m> <v>y</v> <a s=7>/\</a> <v>y</v> <m c=1>&lt;</m> <v>v</v> <a s=11>==&gt;</a>
              <m c=2>&amp;</m>0 <m c=1>&lt;</m> (<v>ea</v> <m c=3>*</m> <v>eq</v>) <m c=3>*</m> (<a s=79>rp_cert_peval</a> <v>a</v> <v>y</v> <m c=10>/</m> (<v>s</v> <m c=3>*</m> <a s=79>rp_cert_peval</a> <v>q</v> <v>y</v>))`</t>,
   <a s=17>REPEAT</a> <a s=73>GEN_TAC</a> <a s=19>THEN</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a> <a s=22>X_GEN_TAC</a> <t>`y:<a s=3>real</a>`</t> <a s=19>THEN</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=17>REPEAT</a>(<a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`y:<a s=3>real</a>`</t> <a s=45>o</a> <a s=118>check</a> (<a s=119>is_forall</a> <a s=45>o</a> <a s=120>concl</a>))) <a s=19>THEN</a>
+  <a s=17>REPEAT</a>(<a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=46>SPEC</a> <t>`y:<a s=3>real</a>`</t> <a s=45>o</a> <a s=119>check</a> (<a s=120>is_forall</a> <a s=45>o</a> <a s=121>concl</a>))) <a s=19>THEN</a>
   <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
-  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`<a s=79>rp_cert_peval</a> a y`</t>; <t>`<a s=79>rp_cert_peval</a> q y`</t>; <t>`s:<a s=3>real</a>`</t>] <a s=124>RP_CERT_SUP_QUOT_SIGN</a>) <a s=19>THEN</a>
+  <a s=39>MP_TAC</a>(<a s=40>SPECL</a> [<t>`<a s=79>rp_cert_peval</a> a y`</t>; <t>`<a s=79>rp_cert_peval</a> q y`</t>; <t>`s:<a s=3>real</a>`</t>] <a s=125>RP_CERT_SUP_QUOT_SIGN</a>) <a s=19>THEN</a>
   <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
-  <a s=17>REPEAT</a>(<a s=34>FIRST_X_ASSUM</a> <a s=146>DISJ_CASES_TAC</a>) <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
-  <a s=20>REWRITE_TAC</a>[<a s=147>REAL_MUL_LID</a>; <a s=90>REAL_MUL_LNEG</a>; <a s=89>REAL_MUL_RNEG</a>; <a s=148>REAL_NEG_NEG</a>; <a s=149>REAL_MUL_RID</a>] <a s=19>THEN</a>
+  <a s=17>REPEAT</a>(<a s=34>FIRST_X_ASSUM</a> <a s=147>DISJ_CASES_TAC</a>) <a s=19>THEN</a> <a s=33>ASM_REWRITE_TAC</a>[] <a s=19>THEN</a>
+  <a s=20>REWRITE_TAC</a>[<a s=148>REAL_MUL_LID</a>; <a s=91>REAL_MUL_LNEG</a>; <a s=90>REAL_MUL_RNEG</a>; <a s=149>REAL_NEG_NEG</a>; <a s=150>REAL_MUL_RID</a>] <a s=19>THEN</a>
   <a s=17>REPEAT</a> <a s=18>STRIP_TAC</a> <a s=19>THEN</a>
-  <a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=118>check</a> (<a s=150>is_imp</a> <a s=45>o</a> <a s=120>concl</a>)) <a s=19>THEN</a>
-  <a s=74>ASM_SIMP_TAC</a>[<a s=91>REAL_LT_MUL</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>x</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>x</v> &lt;=&gt; <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>] <a s=19>THEN</a>
-  <a s=151>TRY</a>(<a s=75>DISCH_THEN</a> <a s=24>MATCH_MP_TAC</a>) <a s=19>THEN</a>
-  <a s=17>REPEAT</a>(<a s=125>POP_ASSUM</a> <a s=39>MP_TAC</a>) <a s=19>THEN</a>
-  <a s=142>MESON_TAC</a>[<a s=91>REAL_LT_MUL</a>; <a s=90>REAL_MUL_LNEG</a>; <a s=89>REAL_MUL_RNEG</a>; <a s=148>REAL_NEG_NEG</a>;
-            <m c=5>REAL_ARITH</m> <t>`forall <v>x</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>x</v> &lt;=&gt; <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>; <a s=152>REAL_NEG_MUL2</a>]);;
+  <a s=34>FIRST_X_ASSUM</a>(<a s=39>MP_TAC</a> <a s=45>o</a> <a s=119>check</a> (<a s=151>is_imp</a> <a s=45>o</a> <a s=121>concl</a>)) <a s=19>THEN</a>
+  <a s=74>ASM_SIMP_TAC</a>[<a s=92>REAL_LT_MUL</a>; <m c=5>REAL_ARITH</m> <t>`forall <v>x</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>x</v> &lt;=&gt; <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>] <a s=19>THEN</a>
+  <a s=152>TRY</a>(<a s=75>DISCH_THEN</a> <a s=24>MATCH_MP_TAC</a>) <a s=19>THEN</a>
+  <a s=17>REPEAT</a>(<a s=126>POP_ASSUM</a> <a s=39>MP_TAC</a>) <a s=19>THEN</a>
+  <a s=143>MESON_TAC</a>[<a s=92>REAL_LT_MUL</a>; <a s=91>REAL_MUL_LNEG</a>; <a s=90>REAL_MUL_RNEG</a>; <a s=149>REAL_NEG_NEG</a>;
+            <m c=5>REAL_ARITH</m> <t>`forall <v>x</v>:<a s=3>real</a>. <m c=2>&amp;</m>0 <m c=1>&lt;</m> <m c=6>--</m><v>x</v> &lt;=&gt; <v>x</v> <m c=1>&lt;</m> <m c=2>&amp;</m>0`</t>; <a s=153>REAL_NEG_MUL2</a>]);;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[74,""],[210,"../../hol-light/tactics.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[158,"../../hol-light/bool.ml.html"],[203,"../../hol-light/realax.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[207,"../../hol-light/simp.ml.html"],[146,"../../hol-light/Multivariate/misc.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[164,"../../hol-light/class.ml.html"],[186,"../../hol-light/lib.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[202,"../../hol-light/realarith.ml.html"],[201,"../../hol-light/real.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[72,"catalan_rp_cert_poly.ml.html"],[191,"../../hol-light/meson.ml.html"],[159,"../../hol-light/calc_int.ml.html"],[156,"../../hol-light/basics.ml.html"],[170,"../../hol-light/fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[2,907,115],[3,1556,379],[4,75,564],[5,274,273],[6,44795,2797],[7,98,68],[4,78,565],[8,1767,256],[5,278,274],[7,159,69],[9,2810,1420],[9,1391,1416],[9,1912,1417],[6,10781,2710],[9,2381,1418],[2,183,16],[2,688,89],[2,134,8],[10,666,55],[9,2387,299],[2,472,62],[11,354,39],[2,582,73],[9,2003,249],[2,474,64],[11,457,56],[2,538,67],[2,134,9],[2,177,14],[12,617,43],[13,165,18],[10,675,59],[2,698,91],[1,25,1],[4,87,568],[8,397,242],[8,1723,213],[2,446,58],[7,263,32],[9,4993,601],[2,762,100],[9,1997,248],[9,3312,411],[14,28,7],[7,249,31],[10,732,73],[2,705,92],[4,130,572],[5,146,271],[3,54,373],[4,122,571],[8,1764,255],[5,842,281],[15,2662,1254],[8,1724,218],[1,57,2],[12,557,40],[16,536,31],[16,690,33],[4,95,569],[15,2656,1252],[1,90,3],[4,105,570],[5,49,270],[15,2659,1253],[4,142,573],[8,1776,259],[17,605,132],[17,962,194],[1,123,4],[1,141,5],[2,518,65],[10,738,76],[2,639,79],[1,163,6],[1,187,7],[7,429,74],[18,80,24],[2,432,57],[2,249,32],[13,171,19],[13,371,52],[19,363,31],[7,373,72],[16,24,2],[20,979,70],[17,894,182],[21,99,13],[21,104,14],[17,93,12],[1,210,8],[8,1723,216],[1,217,9],[1,224,10],[1,231,11],[1,238,12],[2,671,85],[1,250,13],[18,88,12],[19,379,74],[8,1783,261],[3,62,375],[19,391,35],[17,323,68],[19,620,64],[17,423,92],[12,566,41],[17,101,13],[17,778,161],[8,1782,232],[2,404,53],[17,720,150],[17,1009,200],[17,639,136],[1,281,14],[2,407,54],[14,95,20],[22,330,42],[23,492,52],[14,93,19],[22,259,27],[1,310,15],[1,319,16],[2,259,34],[4,173,577],[8,1779,260],[3,65,376],[2,458,60],[2,350,46],[12,645,47],[17,1213,234],[17,1160,223],[17,929,187],[21,90,11],[1,332,17],[1,346,18],[21,86,10],[16,80,15],[1,363,19],[1,371,20],[20,981,71],[16,32,4],[16,28,3],[1,376,21],[2,556,70],[8,1721,211],[21,94,12],[16,116,22],[22,327,40],[2,180,15],[17,131,20]];window.HOLDOC_SETS=[[4,5,6],[8,9,10],[36,37],[49,50,51],[52,53,54,55],[58,59,60],[61,62],[64,65,66],[67,68],[82,83],[102,103],[108,109],[126,127,128]];</script>
+<script>window.HOLDOC_FILES=[[178,"../../hol-light/hol_loader.ml.html"],[74,""],[210,"../../hol-light/tactics.ml.html"],[203,"../../hol-light/realax.ml.html"],[183,"../../hol-light/int.ml.html"],[155,"../../hol-light/arith.ml.html"],[145,"../../hol-light/Multivariate/metric.ml.html"],[158,"../../hol-light/bool.ml.html"],[150,"../../hol-light/Multivariate/realanalysis.ml.html"],[207,"../../hol-light/simp.ml.html"],[146,"../../hol-light/Multivariate/misc.ml.html"],[161,"../../hol-light/calc_rat.ml.html"],[164,"../../hol-light/class.ml.html"],[186,"../../hol-light/lib.ml.html"],[134,"../../hol-light/Multivariate/complex_algebra.ml.html"],[153,"../../hol-light/Multivariate/vectors.ml.html"],[202,"../../hol-light/realarith.ml.html"],[201,"../../hol-light/real.ml.html"],[60,"catalan_rp_cert_base.ml.html"],[181,"../../hol-light/ind_types.ml.html"],[72,"catalan_rp_cert_poly.ml.html"],[191,"../../hol-light/meson.ml.html"],[159,"../../hol-light/calc_int.ml.html"],[156,"../../hol-light/basics.ml.html"],[170,"../../hol-light/fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,8,0],[2,907,115],[3,1694,266],[4,75,564],[5,274,273],[6,44795,2797],[7,98,68],[4,78,565],[3,1767,256],[5,278,274],[7,159,69],[8,2810,1420],[8,1391,1416],[8,1912,1417],[6,10781,2710],[8,2381,1418],[2,183,16],[2,688,89],[2,134,8],[9,666,55],[8,2387,299],[2,472,62],[10,354,39],[2,582,73],[8,2003,249],[2,474,64],[10,457,56],[2,538,67],[2,134,9],[2,177,14],[11,617,43],[12,165,18],[9,675,59],[2,698,91],[1,25,1],[4,87,568],[3,397,242],[3,1723,213],[2,446,58],[7,263,32],[8,4993,601],[2,762,100],[8,1997,248],[8,3312,411],[13,28,7],[7,249,31],[9,732,73],[2,705,92],[4,130,572],[5,146,271],[14,54,373],[4,122,571],[3,1764,255],[5,842,281],[15,2662,1254],[3,1724,218],[1,57,2],[11,557,40],[16,536,31],[16,690,33],[4,95,569],[15,2656,1252],[1,90,3],[4,105,570],[5,49,270],[15,2659,1253],[4,142,573],[3,1776,259],[17,605,132],[17,962,194],[1,123,4],[1,141,5],[2,518,65],[9,738,76],[2,639,79],[1,163,6],[1,187,7],[7,429,74],[18,80,24],[2,432,57],[2,249,32],[12,171,19],[12,371,52],[19,976,92],[20,363,31],[7,373,72],[16,24,2],[21,979,70],[17,894,182],[22,99,13],[22,104,14],[17,93,12],[1,210,8],[3,1723,216],[1,217,9],[1,224,10],[1,231,11],[1,238,12],[2,671,85],[1,250,13],[18,88,12],[20,379,74],[3,1783,261],[14,62,375],[20,391,35],[17,323,68],[20,620,64],[17,423,92],[11,566,41],[17,101,13],[17,778,161],[3,1782,232],[2,404,53],[17,720,150],[17,1009,200],[17,639,136],[1,281,14],[2,407,54],[13,95,20],[23,330,42],[24,492,52],[13,93,19],[23,259,27],[1,310,15],[1,319,16],[2,259,34],[4,173,577],[3,1779,260],[14,65,376],[2,458,60],[2,350,46],[11,645,47],[17,1213,234],[17,1160,223],[17,929,187],[22,90,11],[1,332,17],[1,346,18],[22,86,10],[16,80,15],[1,363,19],[1,371,20],[21,981,71],[16,32,4],[16,28,3],[1,376,21],[2,556,70],[3,1721,211],[22,94,12],[16,116,22],[23,327,40],[2,180,15],[17,131,20]];window.HOLDOC_SETS=[[4,5,6],[8,9,10],[36,37],[49,50,51],[52,53,54,55],[58,59,60],[61,62],[64,65,66],[67,68],[82,83],[103,104],[109,110],[127,128,129]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>
